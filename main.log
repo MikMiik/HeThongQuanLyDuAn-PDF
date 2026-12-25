@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.27)  25 DEC 2026 20:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.27)  25 DEC 2026 23:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1094,12 +1094,12 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 166
 (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<hust.png, id=316, 268.00125pt x 401.5pt>
+<hust.png, id=319, 268.00125pt x 401.5pt>
 File: hust.png Graphic file (type png)
 <use hust.png>
 Package pdftex.def Info: hust.png  used on input line 167.
 (pdftex.def)             Requested size: 53.17809pt x 79.6678pt.
-<fami.png, id=318, 448.67625pt x 448.67625pt>
+<fami.png, id=321, 448.67625pt x 448.67625pt>
 File: fami.png Graphic file (type png)
 <use fami.png>
 Package pdftex.def Info: fami.png  used on input line 168.
@@ -1227,7 +1227,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 [12
 
 ]
-<diagrams/fdd_he_thong.pdf, id=479, 975.645pt x 272.93968pt>
+<diagrams/fdd_he_thong.pdf, id=483, 975.645pt x 272.93968pt>
 File: diagrams/fdd_he_thong.pdf Graphic file (type pdf)
 <use diagrams/fdd_he_thong.pdf>
 Package pdftex.def Info: diagrams/fdd_he_thong.pdf  used on input line 63.
@@ -1259,12 +1259,12 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [15]
-<diagrams/uc_dieu_huong.pdf, id=509, 572.1375pt x 218.7372pt>
+<diagrams/uc_dieu_huong.pdf, id=513, 572.1375pt x 218.7372pt>
 File: diagrams/uc_dieu_huong.pdf Graphic file (type pdf)
 <use diagrams/uc_dieu_huong.pdf>
 Package pdftex.def Info: diagrams/uc_dieu_huong.pdf  used on input line 186.
 (pdftex.def)             Requested size: 418.82375pt x 160.12405pt.
-<diagrams/uc_phan_he_1.pdf, id=510, 602.25pt x 425.67029pt>
+<diagrams/uc_phan_he_1.pdf, id=514, 602.25pt x 425.67029pt>
 File: diagrams/uc_phan_he_1.pdf Graphic file (type pdf)
 <use diagrams/uc_phan_he_1.pdf>
 Package pdftex.def Info: diagrams/uc_phan_he_1.pdf  used on input line 192.
@@ -1279,7 +1279,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [16 <./diagrams/uc_dieu_huong.pdf>]
-<diagrams/uc_phan_he_2.pdf, id=527, 602.25pt x 492.88138pt>
+<diagrams/uc_phan_he_2.pdf, id=531, 602.25pt x 492.88138pt>
 File: diagrams/uc_phan_he_2.pdf Graphic file (type pdf)
 <use diagrams/uc_phan_he_2.pdf>
 Package pdftex.def Info: diagrams/uc_phan_he_2.pdf  used on input line 198.
@@ -1402,7 +1402,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [29]
-<diagrams/act_uc01_chon_vai_tro.pdf, id=619, 572.1375pt x 410.49359pt>
+<diagrams/act_uc01_chon_vai_tro.pdf, id=623, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc01_chon_vai_tro.pdf Graphic file (type pdf)
 <use diagrams/act_uc01_chon_vai_tro.pdf>
 Package pdftex.def Info: diagrams/act_uc01_chon_vai_tro.pdf  used on input line
@@ -1418,13 +1418,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [30]
-<diagrams/act_uc02_doi_tac.pdf, id=624, 572.1375pt x 410.49359pt>
+<diagrams/act_uc02_doi_tac.pdf, id=628, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc02_doi_tac.pdf Graphic file (type pdf)
 <use diagrams/act_uc02_doi_tac.pdf>
 Package pdftex.def Info: diagrams/act_uc02_doi_tac.pdf  used on input line 604.
 
 (pdftex.def)             Requested size: 400.62447pt x 287.4375pt.
-<diagrams/act_uc03_du_an.pdf, id=625, 572.1375pt x 410.49359pt>
+<diagrams/act_uc03_du_an.pdf, id=629, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc03_du_an.pdf Graphic file (type pdf)
 <use diagrams/act_uc03_du_an.pdf>
 Package pdftex.def Info: diagrams/act_uc03_du_an.pdf  used on input line 611.
@@ -1439,13 +1439,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [31 <./diagrams/act_uc01_chon_vai_tro.pdf> <./diagrams/act_uc02_doi_tac.pdf>]
-<diagrams/act_uc04_phe_duyet.pdf, id=662, 572.1375pt x 410.49359pt>
+<diagrams/act_uc04_phe_duyet.pdf, id=666, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc04_phe_duyet.pdf Graphic file (type pdf)
 <use diagrams/act_uc04_phe_duyet.pdf>
 Package pdftex.def Info: diagrams/act_uc04_phe_duyet.pdf  used on input line 61
 8.
 (pdftex.def)             Requested size: 400.62447pt x 287.4375pt.
-<diagrams/act_uc05_nhan_su.pdf, id=663, 572.1375pt x 410.49359pt>
+<diagrams/act_uc05_nhan_su.pdf, id=667, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc05_nhan_su.pdf Graphic file (type pdf)
 <use diagrams/act_uc05_nhan_su.pdf>
 Package pdftex.def Info: diagrams/act_uc05_nhan_su.pdf  used on input line 625.
@@ -1461,13 +1461,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [32 <./diagrams/act_uc03_du_an.pdf> <./diagrams/act_uc04_phe_duyet.pdf>]
-<diagrams/act_uc06_hop_dong.pdf, id=700, 572.1375pt x 410.49359pt>
+<diagrams/act_uc06_hop_dong.pdf, id=704, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc06_hop_dong.pdf Graphic file (type pdf)
 <use diagrams/act_uc06_hop_dong.pdf>
 Package pdftex.def Info: diagrams/act_uc06_hop_dong.pdf  used on input line 632
 .
 (pdftex.def)             Requested size: 400.62447pt x 287.4375pt.
-<diagrams/act_uc07_hang_muc.pdf, id=701, 572.1375pt x 410.49359pt>
+<diagrams/act_uc07_hang_muc.pdf, id=705, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc07_hang_muc.pdf Graphic file (type pdf)
 <use diagrams/act_uc07_hang_muc.pdf>
 Package pdftex.def Info: diagrams/act_uc07_hang_muc.pdf  used on input line 639
@@ -1483,7 +1483,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [33 <./diagrams/act_uc05_nhan_su.pdf> <./diagrams/act_uc06_hop_dong.pdf>]
-<diagrams/act_uc08_nhat_ky.pdf, id=739, 572.1375pt x 455.78279pt>
+<diagrams/act_uc08_nhat_ky.pdf, id=743, 572.1375pt x 455.78279pt>
 File: diagrams/act_uc08_nhat_ky.pdf Graphic file (type pdf)
 <use diagrams/act_uc08_nhat_ky.pdf>
 Package pdftex.def Info: diagrams/act_uc08_nhat_ky.pdf  used on input line 646.
@@ -1499,7 +1499,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [34 <./diagrams/act_uc07_hang_muc.pdf>]
-<diagrams/act_uc09_nghiem_thu.pdf, id=760, 572.1375pt x 455.78279pt>
+<diagrams/act_uc09_nghiem_thu.pdf, id=764, 572.1375pt x 455.78279pt>
 File: diagrams/act_uc09_nghiem_thu.pdf Graphic file (type pdf)
 <use diagrams/act_uc09_nghiem_thu.pdf>
 Package pdftex.def Info: diagrams/act_uc09_nghiem_thu.pdf  used on input line 6
@@ -1515,7 +1515,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [35 <./diagrams/act_uc08_nhat_ky.pdf>]
-<diagrams/act_uc10_ke_hoach_von.pdf, id=781, 572.1375pt x 410.49359pt>
+<diagrams/act_uc10_ke_hoach_von.pdf, id=785, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc10_ke_hoach_von.pdf Graphic file (type pdf)
 <use diagrams/act_uc10_ke_hoach_von.pdf>
 Package pdftex.def Info: diagrams/act_uc10_ke_hoach_von.pdf  used on input line
@@ -1531,13 +1531,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [36 <./diagrams/act_uc09_nghiem_thu.pdf>]
-<diagrams/act_uc11_giai_ngan.pdf, id=802, 572.1375pt x 410.49359pt>
+<diagrams/act_uc11_giai_ngan.pdf, id=806, 572.1375pt x 410.49359pt>
 File: diagrams/act_uc11_giai_ngan.pdf Graphic file (type pdf)
 <use diagrams/act_uc11_giai_ngan.pdf>
 Package pdftex.def Info: diagrams/act_uc11_giai_ngan.pdf  used on input line 66
 7.
 (pdftex.def)             Requested size: 400.62447pt x 287.4375pt.
-<diagrams/act_uc12_bao_cao.pdf, id=803, 572.1375pt x 339.18718pt>
+<diagrams/act_uc12_bao_cao.pdf, id=807, 572.1375pt x 339.18718pt>
 File: diagrams/act_uc12_bao_cao.pdf Graphic file (type pdf)
 <use diagrams/act_uc12_bao_cao.pdf>
 Package pdftex.def Info: diagrams/act_uc12_bao_cao.pdf  used on input line 674.
@@ -1601,13 +1601,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [42]
-<diagrams/class_interfaces.pdf, id=878, 1204.5pt x 338.22359pt>
+<diagrams/class_interfaces.pdf, id=882, 1204.5pt x 338.22359pt>
 File: diagrams/class_interfaces.pdf Graphic file (type pdf)
 <use diagrams/class_interfaces.pdf>
 Package pdftex.def Info: diagrams/class_interfaces.pdf  used on input line 207.
 
 (pdftex.def)             Requested size: 455.25195pt x 127.83473pt.
-<diagrams/class_model_doitac_duan.pdf, id=879, 625.37637pt x 416.5161pt>
+<diagrams/class_model_doitac_duan.pdf, id=883, 625.37637pt x 416.5161pt>
 File: diagrams/class_model_doitac_duan.pdf Graphic file (type pdf)
 <use diagrams/class_model_doitac_duan.pdf>
 Package pdftex.def Info: diagrams/class_model_doitac_duan.pdf  used on input li
@@ -1623,7 +1623,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [43 <./diagrams/class_interfaces.pdf>]
-<diagrams/class_model_nhansu.pdf, id=905, 475.7775pt x 486.85887pt>
+<diagrams/class_model_nhansu.pdf, id=909, 475.7775pt x 486.85887pt>
 File: diagrams/class_model_nhansu.pdf Graphic file (type pdf)
 <use diagrams/class_model_nhansu.pdf>
 Package pdftex.def Info: diagrams/class_model_nhansu.pdf  used on input line 22
@@ -1639,7 +1639,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [44 <./diagrams/class_model_doitac_duan.pdf>]
-<diagrams/class_model_hopdong_thicong.pdf, id=938, 703.66888pt x 602.25pt>
+<diagrams/class_model_hopdong_thicong.pdf, id=942, 703.66888pt x 602.25pt>
 File: diagrams/class_model_hopdong_thicong.pdf Graphic file (type pdf)
 <use diagrams/class_model_hopdong_thicong.pdf>
 Package pdftex.def Info: diagrams/class_model_hopdong_thicong.pdf  used on inpu
@@ -1655,7 +1655,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [45 <./diagrams/class_model_nhansu.pdf>]
-<diagrams/class_model_von_giaingan.pdf, id=960, 625.37637pt x 465.65968pt>
+<diagrams/class_model_von_giaingan.pdf, id=964, 625.37637pt x 465.65968pt>
 File: diagrams/class_model_von_giaingan.pdf Graphic file (type pdf)
 <use diagrams/class_model_von_giaingan.pdf>
 Package pdftex.def Info: diagrams/class_model_von_giaingan.pdf  used on input l
@@ -1671,13 +1671,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [46 <./diagrams/class_model_hopdong_thicong.pdf>]
-<diagrams/class_data_services.pdf, id=985, 888.1983pt x 455.78279pt>
+<diagrams/class_data_services.pdf, id=989, 888.1983pt x 455.78279pt>
 File: diagrams/class_data_services.pdf Graphic file (type pdf)
 <use diagrams/class_data_services.pdf>
 Package pdftex.def Info: diagrams/class_data_services.pdf  used on input line 2
 42.
 (pdftex.def)             Requested size: 455.23846pt x 233.60757pt.
-<diagrams/class_exceptions.pdf, id=986, 790.87468pt x 445.665pt>
+<diagrams/class_exceptions.pdf, id=990, 790.87468pt x 445.665pt>
 File: diagrams/class_exceptions.pdf Graphic file (type pdf)
 <use diagrams/class_exceptions.pdf>
 Package pdftex.def Info: diagrams/class_exceptions.pdf  used on input line 249.
@@ -1694,12 +1694,12 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 [47 <./diagrams/class_model_von_giaingan.pdf> <./diagrams/class_data_services.p
 df>]
-<diagrams/class_view.pdf, id=1023, 1523.6925pt x 562.01968pt>
+<diagrams/class_view.pdf, id=1027, 1523.6925pt x 562.01968pt>
 File: diagrams/class_view.pdf Graphic file (type pdf)
 <use diagrams/class_view.pdf>
 Package pdftex.def Info: diagrams/class_view.pdf  used on input line 256.
 (pdftex.def)             Requested size: 455.22806pt x 167.91257pt.
-<diagrams/class_controller.pdf, id=1024, 1107.17632pt x 616.22218pt>
+<diagrams/class_controller.pdf, id=1028, 1107.17632pt x 616.22218pt>
 File: diagrams/class_controller.pdf Graphic file (type pdf)
 <use diagrams/class_controller.pdf>
 Package pdftex.def Info: diagrams/class_controller.pdf  used on input line 263.
@@ -1715,7 +1715,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [48 <./diagrams/class_exceptions.pdf> <./diagrams/class_view.pdf>]
-<diagrams/seq_uc01_chon_vai_tro.pdf, id=1071, 617.4267pt x 395.55779pt>
+<diagrams/seq_uc01_chon_vai_tro.pdf, id=1075, 617.4267pt x 395.55779pt>
 File: diagrams/seq_uc01_chon_vai_tro.pdf Graphic file (type pdf)
 <use diagrams/seq_uc01_chon_vai_tro.pdf>
 Package pdftex.def Info: diagrams/seq_uc01_chon_vai_tro.pdf  used on input line
@@ -1731,13 +1731,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [49 <./diagrams/class_controller.pdf>]
-<diagrams/seq_uc02_doi_tac.pdf, id=1092, 617.4267pt x 369.29968pt>
+<diagrams/seq_uc02_doi_tac.pdf, id=1096, 617.4267pt x 369.29968pt>
 File: diagrams/seq_uc02_doi_tac.pdf Graphic file (type pdf)
 <use diagrams/seq_uc02_doi_tac.pdf>
 Package pdftex.def Info: diagrams/seq_uc02_doi_tac.pdf  used on input line 281.
 
 (pdftex.def)             Requested size: 455.24931pt x 272.29698pt.
-<diagrams/seq_uc03_du_an.pdf, id=1093, 817.13275pt x 391.4625pt>
+<diagrams/seq_uc03_du_an.pdf, id=1097, 817.13275pt x 391.4625pt>
 File: diagrams/seq_uc03_du_an.pdf Graphic file (type pdf)
 <use diagrams/seq_uc03_du_an.pdf>
 Package pdftex.def Info: diagrams/seq_uc03_du_an.pdf  used on input line 288.
@@ -1752,13 +1752,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [50 <./diagrams/seq_uc01_chon_vai_tro.pdf> <./diagrams/seq_uc02_doi_tac.pdf>]
-<diagrams/seq_uc04_phe_duyet.pdf, id=1130, 722.7pt x 462.76888pt>
+<diagrams/seq_uc04_phe_duyet.pdf, id=1134, 722.7pt x 462.76888pt>
 File: diagrams/seq_uc04_phe_duyet.pdf Graphic file (type pdf)
 <use diagrams/seq_uc04_phe_duyet.pdf>
 Package pdftex.def Info: diagrams/seq_uc04_phe_duyet.pdf  used on input line 29
 5.
 (pdftex.def)             Requested size: 455.24826pt x 291.51062pt.
-<diagrams/seq_uc05_nhan_su.pdf, id=1131, 722.7pt x 391.4625pt>
+<diagrams/seq_uc05_nhan_su.pdf, id=1135, 722.7pt x 391.4625pt>
 File: diagrams/seq_uc05_nhan_su.pdf Graphic file (type pdf)
 <use diagrams/seq_uc05_nhan_su.pdf>
 Package pdftex.def Info: diagrams/seq_uc05_nhan_su.pdf  used on input line 302.
@@ -1774,13 +1774,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [51 <./diagrams/seq_uc03_du_an.pdf> <./diagrams/seq_uc04_phe_duyet.pdf>]
-<diagrams/seq_uc06_ky_hop_dong.pdf, id=1169, 813.0375pt x 440.6061pt>
+<diagrams/seq_uc06_ky_hop_dong.pdf, id=1173, 813.0375pt x 440.6061pt>
 File: diagrams/seq_uc06_ky_hop_dong.pdf Graphic file (type pdf)
 <use diagrams/seq_uc06_ky_hop_dong.pdf>
 Package pdftex.def Info: diagrams/seq_uc06_ky_hop_dong.pdf  used on input line 
 309.
 (pdftex.def)             Requested size: 455.23587pt x 246.7041pt.
-<diagrams/seq_uc07_hang_muc.pdf, id=1170, 801.95605pt x 425.67029pt>
+<diagrams/seq_uc07_hang_muc.pdf, id=1174, 801.95605pt x 425.67029pt>
 File: diagrams/seq_uc07_hang_muc.pdf Graphic file (type pdf)
 <use diagrams/seq_uc07_hang_muc.pdf>
 Package pdftex.def Info: diagrams/seq_uc07_hang_muc.pdf  used on input line 316
@@ -1796,13 +1796,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [52 <./diagrams/seq_uc05_nhan_su.pdf> <./diagrams/seq_uc06_ky_hop_dong.pdf>]
-<diagrams/seq_uc08_nhat_ky.pdf, id=1207, 813.0375pt x 425.67029pt>
+<diagrams/seq_uc08_nhat_ky.pdf, id=1211, 813.0375pt x 425.67029pt>
 File: diagrams/seq_uc08_nhat_ky.pdf Graphic file (type pdf)
 <use diagrams/seq_uc08_nhat_ky.pdf>
 Package pdftex.def Info: diagrams/seq_uc08_nhat_ky.pdf  used on input line 323.
 
 (pdftex.def)             Requested size: 455.23587pt x 238.34125pt.
-<diagrams/seq_uc09_nghiem_thu.pdf, id=1208, 824.11888pt x 417.47968pt>
+<diagrams/seq_uc09_nghiem_thu.pdf, id=1212, 824.11888pt x 417.47968pt>
 File: diagrams/seq_uc09_nghiem_thu.pdf Graphic file (type pdf)
 <use diagrams/seq_uc09_nghiem_thu.pdf>
 Package pdftex.def Info: diagrams/seq_uc09_nghiem_thu.pdf  used on input line 3
@@ -1818,13 +1818,13 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [53 <./diagrams/seq_uc07_hang_muc.pdf> <./diagrams/seq_uc08_nhat_ky.pdf>]
-<diagrams/seq_uc10_ke_hoach_von.pdf, id=1245, 722.7pt x 391.4625pt>
+<diagrams/seq_uc10_ke_hoach_von.pdf, id=1249, 722.7pt x 391.4625pt>
 File: diagrams/seq_uc10_ke_hoach_von.pdf Graphic file (type pdf)
 <use diagrams/seq_uc10_ke_hoach_von.pdf>
 Package pdftex.def Info: diagrams/seq_uc10_ke_hoach_von.pdf  used on input line
  337.
 (pdftex.def)             Requested size: 455.24826pt x 246.5928pt.
-<diagrams/seq_uc11_giai_ngan.pdf, id=1246, 952.51855pt x 440.6061pt>
+<diagrams/seq_uc11_giai_ngan.pdf, id=1250, 952.51855pt x 440.6061pt>
 File: diagrams/seq_uc11_giai_ngan.pdf Graphic file (type pdf)
 <use diagrams/seq_uc11_giai_ngan.pdf>
 Package pdftex.def Info: diagrams/seq_uc11_giai_ngan.pdf  used on input line 34
@@ -1841,7 +1841,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 
 [54 <./diagrams/seq_uc09_nghiem_thu.pdf> <./diagrams/seq_uc10_ke_hoach_von.pdf>
 ]
-<diagrams/seq_uc12_bao_cao.pdf, id=1283, 722.7pt x 354.36388pt>
+<diagrams/seq_uc12_bao_cao.pdf, id=1287, 722.7pt x 354.36388pt>
 File: diagrams/seq_uc12_bao_cao.pdf Graphic file (type pdf)
 <use diagrams/seq_uc12_bao_cao.pdf>
 Package pdftex.def Info: diagrams/seq_uc12_bao_cao.pdf  used on input line 351.
@@ -2005,7 +2005,7 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [66]
-<diagrams/test_runner.png, id=1367, 963.6pt x 622.325pt>
+<diagrams/test_runner.png, id=1371, 963.6pt x 622.325pt>
 File: diagrams/test_runner.png Graphic file (type png)
 <use diagrams/test_runner.png>
 Package pdftex.def Info: diagrams/test_runner.png  used on input line 84.
@@ -2020,12 +2020,12 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [67 <./diagrams/test_runner.png (PNG copy)>]
-<diagrams/test_console.png, id=1373, 963.6pt x 341.275pt>
+<diagrams/test_console.png, id=1377, 963.6pt x 341.275pt>
 File: diagrams/test_console.png Graphic file (type png)
 <use diagrams/test_console.png>
 Package pdftex.def Info: diagrams/test_console.png  used on input line 118.
 (pdftex.def)             Requested size: 427.93057pt x 151.55704pt.
-<diagrams/test_ft02.png, id=1374, 963.6pt x 617.30624pt>
+<diagrams/test_ft02.png, id=1378, 963.6pt x 617.30624pt>
 File: diagrams/test_ft02.png Graphic file (type png)
 <use diagrams/test_ft02.png>
 Package pdftex.def Info: diagrams/test_ft02.png  used on input line 124.
@@ -2040,12 +2040,12 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-3.18001pt}.
 
 [68 <./diagrams/test_console.png (PNG copy)>]
-<diagrams/test_ft06.png, id=1381, 963.6pt x 717.68124pt>
+<diagrams/test_ft06.png, id=1385, 963.6pt x 717.68124pt>
 File: diagrams/test_ft06.png Graphic file (type png)
 <use diagrams/test_ft06.png>
 Package pdftex.def Info: diagrams/test_ft06.png  used on input line 130.
 (pdftex.def)             Requested size: 427.93057pt x 318.71556pt.
-<diagrams/test_baocao.png, id=1382, 963.6pt x 903.375pt>
+<diagrams/test_baocao.png, id=1386, 963.6pt x 903.375pt>
 File: diagrams/test_baocao.png Graphic file (type png)
 <use diagrams/test_baocao.png>
 Package pdftex.def Info: diagrams/test_baocao.png  used on input line 136.
@@ -2117,7 +2117,7 @@ LaTeX2e <2024-11-01>
 L3 programming layer <2024-11-02>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 0C0AFC8ED97358F80DB5281F4B867EDA;18741.
+(rerunfilecheck)             Checksum: 7F9639E45AD2E66F6EDD36E9D6D596C5;18951.
  ) 
 Here is how much of TeX's memory you used:
  29767 strings out of 473682
@@ -2139,9 +2139,9 @@ ex/vnr/vnr12.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/vnr/vnti12.pfb><C:/
 Program Files/MiKTeX/fonts/type1/vntex/vnr/vntt10.pfb><C:/Program Files/MiKTeX/
 fonts/type1/vntex/vnr/vntt12.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/vnr
 /vntt8.pfb>
-Output written on main.pdf (78 pages, 2125468 bytes).
+Output written on main.pdf (78 pages, 2126396 bytes).
 PDF statistics:
- 1512 PDF objects out of 1728 (max. 8388607)
+ 1517 PDF objects out of 1728 (max. 8388607)
  206 named destinations out of 1000 (max. 500000)
- 869 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 877 words of extra memory for PDF output out of 10000 (max. 10000000)
 
