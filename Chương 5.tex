@@ -1,0 +1,144 @@
+\section{Kiểm thử hệ thống}
+
+\subsection{Mục tiêu kiểm thử}
+
+Hoạt động kiểm thử được thực hiện nhằm xác minh rằng chương trình vận hành đúng yêu cầu nghiệp vụ và ổn định trước các dữ liệu bất thường:
+\begin{itemize}[leftmargin=1.5em]
+  \item Kiểm chứng tính chính xác của các công thức tính toán (thành tiền hạng mục, tổng vốn theo chủ đầu tư, tỷ lệ hoàn thành nhà thầu, tổng giải ngân theo quý và tiến độ giải ngân).
+  \item Xác minh khả năng phát hiện và chặn sớm dữ liệu sai ở các tình huống biên (edge cases) như giá trị âm hoặc bằng 0, chuỗi chỉ chứa khoảng trắng, ngày kết thúc nhỏ hơn ngày bắt đầu, năm ngoài miền hợp lệ, trùng mã không phân biệt hoa thường, hoặc vi phạm điều kiện nghiệm thu -- giải ngân.
+  \item Đảm bảo tầng lưu trữ JSON (\texttt{JsonRepository<T>}) hoạt động nhất quán và các thông báo ngoại lệ nghiệp vụ hiển thị rõ ràng trên giao diện Console mà không làm dừng đột ngột chương trình.
+\end{itemize}
+
+\subsection{Phạm vi kiểm thử}
+
+Để chủ động kiểm soát toàn bộ luồng thực thi và ghi nhận kết quả mà không phụ thuộc thư viện kiểm thử bên ngoài, nhóm tự xây dựng bộ kiểm thử thuần C\# trong dự án \texttt{Tests/} gồm lớp điều phối \texttt{TestRunner} (tự cài đặt \texttt{AssertEqual}, \texttt{AssertTrue}, \texttt{AssertThrows<TException>}, đo thời gian thực thi và xuất tệp \texttt{test\_results.log}). Kiểm thử được chia thành hai mức độ:
+\begin{itemize}[leftmargin=1.5em]
+  \item Kiểm thử đơn vị tự động thuần C\#: Thực thi 22 ca kiểm thử cô lập trên thư mục tạm, gồm 10 ca Phân hệ 1 (\texttt{Tests/PhanHe1Tests.cs}: \texttt{UT-01} đến \texttt{UT-10}) và 12 ca Phân hệ 2 (\texttt{Tests/PhanHe2Tests.cs}: \texttt{UT-11} đến \texttt{UT-22}), bao phủ các lớp thực thể, \texttt{JsonRepository<T>} và toàn bộ 6 báo cáo của \texttt{BaoCaoService}.
+  \item Kiểm thử chức năng và tình huống biên trên giao diện Console: Thực hiện 6 kịch bản kiểm thử thủ công (\texttt{FT-01} đến \texttt{FT-06}) nhằm kiểm chứng phân quyền vai trò, chuyển trạng thái dự án, giới hạn giá trị hợp đồng, nghiệm thu lũy kế và các chốt chặn giải ngân.
+\end{itemize}
+
+\subsection{Các trường hợp kiểm thử}
+
+\mucnho{1. Kiểm thử đơn vị tự viết thuần C\# (22 ca kiểm thử)}
+
+{\footnotesize
+\setlength{\extrarowheight}{2pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.08\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.30\textwidth}|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\centering\arraybackslash}p{0.07\textwidth}|}
+\hline
+\textbf{Mã} & \textbf{Ca kiểm thử} & \textbf{Mục đích / Lý do chọn edge case} & \textbf{Đầu vào \& Kỳ vọng} & \textbf{KQ} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Ca kiểm thử} & \textbf{Mục đích / Lý do chọn edge case} & \textbf{Đầu vào \& Kỳ vọng} & \textbf{KQ} \\
+\hline
+\endhead
+UT-01 & \texttt{DuAn\_\allowbreak NgayKetThucNhoHon} & Chặn lỗi nhập ngược mốc thời gian dự án gây sai lệch lịch biểu triển khai và theo dõi hợp đồng. & \texttt{NBD = 01/06}, \texttt{NKT = 01/05} $\rightarrow$ ném \texttt{DuAnKhongHopLeException}. & Đạt \\
+\hline
+UT-02 & \texttt{DuAn\_\allowbreak TongVonBangKhong} & Kiểm tra giá trị biên bằng 0; dự án đầu tư công không thể có tổng mức đầu tư bằng 0. & \texttt{TongVonDuToan = 0} $\rightarrow$ ném \texttt{DuAnKhongHopLeException}. & Đạt \\
+\hline
+UT-03 & \texttt{DuAn\_\allowbreak ThieuMaChuDauTu} & Chặn chuỗi chỉ gồm khoảng trắng ở trường tham chiếu bắt buộc, đảm bảo mọi dự án đều gắn chủ đầu tư. & \texttt{MaChuDauTu = "   "} $\rightarrow$ ném \texttt{DuAnKhongHopLeException}. & Đạt \\
+\hline
+UT-04 & \texttt{DuAn\_\allowbreak ThieuMaPhong} & Đảm bảo mỗi dự án đều có phòng ban giám sát chịu trách nhiệm quản lý. & \texttt{MaPhong = ""} $\rightarrow$ ném \texttt{DuAnKhongHopLeException}. & Đạt \\
+\hline
+UT-05 & \texttt{HopDong\_\allowbreak NgayHetHanTruocKy} & Kiểm tra biên hiệu lực thời gian hợp đồng; hợp đồng không thể hết hạn trước ngày ký kết. & \texttt{NgayKy = 10/05}, \texttt{HetHan = 01/05} $\rightarrow$ ném \texttt{HopDongHetHanException}. & Đạt \\
+\hline
+UT-06 & \texttt{HopDong\_\allowbreak GiaTriAm} & Chặn giá trị hợp đồng âm làm sai lệch phép cộng tổng giá trị hợp đồng của dự án. & \texttt{GiaTriHopDong = -100} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-07 & \texttt{ChuDauTu\_\allowbreak ThieuMaSoThue} & Kiểm tra ràng buộc pháp nhân bắt buộc của đối tác khi nhập chuỗi khoảng trắng. & \texttt{MaSoThue = "  "} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-08 & \texttt{ThanhVien\_\allowbreak ThieuMaPhongBan} & Xác minh ràng buộc mỗi thành viên phải trực thuộc một phòng ban cụ thể. & \texttt{MaPhongBan = "   "} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-09 & \texttt{PhanBo\_\allowbreak ThieuMaThanhVien} & Ngăn tạo bản ghi phân bổ nhân sự rỗng không gắn với cán bộ thực tế. & \texttt{MaThanhVien = ""} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-10 & \texttt{JsonRepo\_\allowbreak GetById\allowbreak KhongHoaThuong} & Xác minh lưu trữ JSON và tra cứu khóa chính không phụ thuộc chữ hoa/thường (\texttt{DA01} và \texttt{da01}). & Thêm \texttt{DA01}, gọi \texttt{GetById("da01")} $\rightarrow$ trả về đúng hồ sơ dự án. & Đạt \\
+\hline
+UT-11 & \texttt{HangMuc\_\allowbreak TinhThanhTien} & Xác minh thuộc tính phái sinh \texttt{ThanhTien} tính đúng tích khối lượng và đơn giá sau khi bỏ lưu vật lý. & \texttt{KL = 100}, \texttt{DG = 250,000} $\rightarrow$ \texttt{ThanhTien = 25,000,000}. & Đạt \\
+\hline
+UT-12 & \texttt{HangMuc\_\allowbreak KhoiLuongAm} & Chặn lỗi nhập liệu số âm làm sai lệch tổng giá trị hợp đồng và phép so sánh hạn mức. & \texttt{KhoiLuongDuToan = -5} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-13 & \texttt{NhatKy\_\allowbreak NoiDungRong} & Kiểm tra biên chuỗi chỉ gồm khoảng trắng (\texttt{"   "}); tránh lưu bản ghi nhật ký rỗng không có giá trị truy vết. & \texttt{NoiDung = "   "} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-14 & \texttt{NghiemThu\_\allowbreak HaoHutAm} & Kiểm tra biên giá trị hao hụt nhỏ hơn 0; hao hụt vật tư thực tế không thể âm. & \texttt{HaoHut = -1}, \texttt{KL = 10} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-15 & \texttt{KeHoachVon\_\allowbreak NamKhongHopLe} & Chặn nhập sai năm ngân sách ngoài khoảng hợp lệ (trước năm 2000) gây sai lệch thống kê theo năm. & \texttt{Nam = 1990}, \texttt{SoVon = 1,000,000} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-16 & \texttt{GiaiNgan\_\allowbreak SoTienBangKhong} & Kiểm tra giá trị biên bằng 0 (rất dễ bỏ sót nếu chỉ chặn số âm); giao dịch 0 đồng là vô nghĩa trong giải ngân. & \texttt{SoTienGiaiNgan = 0} $\rightarrow$ ném \texttt{DomainValidationException}. & Đạt \\
+\hline
+UT-17 & \texttt{JsonRepo\_\allowbreak AddTrungId} & Kiểm tra trùng khóa chính khi khác chữ hoa/thường (\texttt{KHV01} và \texttt{khv01}) nhằm đảm bảo toàn vẹn thực thể trên tệp JSON. & Thêm \texttt{KHV01} rồi thêm \texttt{khv01} $\rightarrow$ ném \texttt{DuLieuTrungLapException}. & Đạt \\
+\hline
+UT-18 & \texttt{BaoCao\_\allowbreak VonChuDauTu} & Xác minh phép cộng dồn nhiều dự án thuộc cùng một chủ đầu tư và định dạng số tiền. & 1 CĐT có 2 DA (1M + 2M) $\rightarrow$ 1 dòng, số DA = \texttt{2}, tổng = \texttt{3,000,000}. & Đạt \\
+\hline
+UT-19 & \texttt{BaoCao\_\allowbreak HangMucKhongDat} & Đảm bảo bộ lọc chỉ lấy biên bản \texttt{KhongDat}, loại bỏ hoàn toàn các biên bản đã \texttt{Dat}. & 1 NT \texttt{Dat} (\texttt{NT01}), 1 NT \texttt{KhongDat} (\texttt{NT02}) $\rightarrow$ chỉ trả về \texttt{NT02}. & Đạt \\
+\hline
+UT-20 & \texttt{BaoCao\_\allowbreak GiaiNganTheoQuy} & Kiểm tra tình huống có giao dịch lỗi cùng quý; báo cáo tài chính chỉ được tính giao dịch \texttt{ThanhCong}. & Q2/2025 có \texttt{400,000} (\texttt{ThanhCong}) và \texttt{100,000} (\texttt{GiaoDichLoi}) $\rightarrow$ tổng \texttt{400,000}. & Đạt \\
+\hline
+UT-21 & \texttt{BaoCao\_\allowbreak TyLeNhaThau} & Kiểm tra phép chia tỷ lệ hoàn thành khi nhà thầu có cả hạng mục hoàn thành và đang thi công. & 1 HM \texttt{HoanThanh}, 1 HM \texttt{DangThiCong} $\rightarrow$ \texttt{1/2} và \texttt{50.0\%}. & Đạt \\
+\hline
+UT-22 & \texttt{BaoCao\_\allowbreak TienDoVaCanhBao} & Kiểm tra đồng thời thống kê tiến độ nhiều dự án và ngưỡng cảnh báo hợp đồng sắp hết hạn (còn 10 ngày $\le$ 30 ngày). & 2 DA, 1 HĐ còn 10 ngày hết hạn $\rightarrow$ tiến độ 2 dòng, cảnh báo trả về \texttt{HD01}. & Đạt \\
+\hline
+\end{longtable}
+}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth,keepaspectratio]{diagrams/test_runner.png}
+  \caption{Kết quả thực thi và ghi log bộ tự kiểm thử thuần C\# (22/22 ca đạt)}
+\end{figure}
+
+\mucnho{2. Kiểm thử chức năng và tình huống biên trên giao diện Console (6 ca kiểm thử)}
+
+{\footnotesize
+\setlength{\extrarowheight}{2pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.08\textwidth}|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|>{\raggedright\arraybackslash}p{0.35\textwidth}|}
+\hline
+\textbf{Mã} & \textbf{Chức năng (UC)} & \textbf{Mục đích / Lý do chọn edge case} & \textbf{Kịch bản thử \& Kết quả kỳ vọng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Chức năng (UC)} & \textbf{Mục đích / Lý do chọn edge case} & \textbf{Kịch bản thử \& Kết quả kỳ vọng} \\
+\hline
+\endhead
+FT-01 & Phân quyền vai trò (UC-01) & Đảm bảo người dùng hiện trường không tiếp cận được chức năng phê duyệt hoặc giải ngân vốn. & Chọn vai trò \texttt{Thành viên} (4) $\rightarrow$ menu chỉ hiển thị Ghi nhật ký, Xem nhật ký, Cập nhật tiến độ hạng mục và Đổi vai trò. \\
+\hline
+FT-02 & Chuyển trạng thái nhảy cóc (UC-04) & Ngăn chặn bỏ qua bước phê duyệt của Lãnh đạo trong vòng đời 8 trạng thái của dự án. & Chọn dự án ở trạng thái \texttt{DeXuat}, nhập chuyển thẳng sang \texttt{DangThucHien} $\rightarrow$ hệ thống báo lỗi \texttt{DuAnKhongHopLeException} và giữ nguyên trạng thái. \\
+\hline
+FT-03 & Ký hợp đồng vượt tổng vốn (UC-06) & Kiểm tra ràng buộc trần ngân sách đầu tư khi một dự án ký nhiều hợp đồng liên tiếp. & Dự án có \texttt{TongVonDuToan = 1,000,000}, ký hợp đồng mới có tổng vượt mức này $\rightarrow$ hệ thống từ chối lưu và hiển thị lỗi vượt vốn. \\
+\hline
+FT-04 & Nghiệm thu lũy kế đạt 100\% (UC-09) & Kiểm tra biên tự động hoàn thành hạng mục khi tổng khối lượng nghiệm thu đạt nhiều đợt vừa bằng dự toán. & Hạng mục có \texttt{KL = 100}; nghiệm thu đạt đợt 1 = 60, đợt 2 = 40 $\rightarrow$ lưu biên bản và tự động chuyển \texttt{HangMuc} sang \texttt{HoanThanh}. \\
+\hline
+FT-05 & Giải ngân khi chưa nghiệm thu đạt (UC-11) & Kiểm tra chốt kiểm soát chất lượng trước thanh toán (RB-3), ngăn chi ngân sách khi chưa có nghiệm thu đạt. & Tạo đợt giải ngân cho hợp đồng chưa có hạng mục nào \texttt{KetQua = Dat} $\rightarrow$ báo lỗi \texttt{ChuaNghiemThuDatException}, không ghi tệp JSON. \\
+\hline
+FT-06 & Giải ngân vượt hạn mức vốn năm (UC-11) & Kiểm tra điều kiện biên tài chính khi số tiền yêu cầu lớn hơn số dư kế hoạch vốn năm hoặc số dư hợp đồng. & Nhập \texttt{SoTienGiaiNgan} lớn hơn số vốn còn lại của \texttt{KeHoachVon} $\rightarrow$ báo lỗi \texttt{VuotHanMucVonException}, không ghi giao dịch. \\
+\hline
+\end{longtable}
+}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth,keepaspectratio]{diagrams/test_console.png}
+  \caption{Minh họa kiểm thử phân quyền vai trò Thành viên trên Console (\texttt{FT-01})}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth,keepaspectratio]{diagrams/test_ft02.png}
+  \caption{Minh họa kiểm thử chặn chuyển trạng thái dự án sai trình tự (\texttt{FT-02})}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth,keepaspectratio]{diagrams/test_ft06.png}
+  \caption{Minh họa kiểm thử chặn giải ngân vượt hạn mức hợp đồng (\texttt{FT-06})}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth,keepaspectratio]{diagrams/test_baocao.png}
+  \caption{Minh họa hiển thị bảng báo cáo thống kê vốn bằng \texttt{Spectre.Console}}
+\end{figure}
+
+\subsection{Kết luận kiểm thử}
+
+Qua quá trình chạy bộ tự kiểm thử thuần C\# (\texttt{TestRunner}), toàn bộ 22/22 ca kiểm thử (10 ca Phân hệ 1 và 12 ca Phân hệ 2) đều đạt yêu cầu, 0 lỗi và tự động ghi nhật ký chi tiết ra tệp \texttt{test\_results.log}. Kết quả xác nhận các quy tắc kiểm tra dữ liệu đầu vào (\texttt{Validate()}), cơ chế chống trùng mã của \texttt{JsonRepository<T>} và 6 nghiệp vụ tổng hợp báo cáo trong \texttt{BaoCaoService} hoạt động chính xác.
+
+Đồng thời, 6 kịch bản kiểm thử chức năng trên giao diện Console cho thấy các tình huống biên trọng yếu của quản lý đầu tư công (phân quyền vai trò, sai luồng trạng thái, vượt tổng mức đầu tư, chưa nghiệm thu đạt, vượt hạn mức vốn năm) đều được kiểm soát chặt chẽ và phản hồi rõ ràng qua ngoại lệ nghiệp vụ.

@@ -1,0 +1,26 @@
+\section*{Kết luận}
+\addcontentsline{toc}{section}{Kết luận}
+
+\subsection*{Kết quả đạt được}
+Trong khuôn khổ học phần Lập trình hướng đối tượng (MI4090), Nhóm 68 đã hoàn thành việc khảo sát, phân tích, thiết kế và cài đặt Hệ thống thông tin quản lý dự án đầu tư công trên nền tảng C\#/.NET 10.0 theo kiến trúc MVC. Các kết quả chính gồm:
+\begin{itemize}[leftmargin=1.5em]
+  \item Xây dựng đầy đủ tài liệu phân tích và thiết kế hướng đối tượng gồm sơ đồ phân cấp chức năng (FDD), 12 Use Case đặc tả chi tiết, hệ thống sơ đồ lớp theo từng tầng, 12 sơ đồ tuần tự bám sát luồng gọi hàm thực tế và cấu trúc lưu trữ 12 tệp JSON.
+  \item Cài đặt hoàn chỉnh chương trình quản lý vòng đời dự án đầu tư công với 4 vai trò làm việc tách bạch (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên), kiểm soát chặt chẽ các ràng buộc nghiệp vụ trong nghiệm thu và giải ngân, cùng 6 mẫu báo cáo thống kê, cảnh báo hiển thị dạng bảng bằng \texttt{Spectre.Console}.
+  \item Vận dụng hiệu quả các nguyên lý lập trình hướng đối tượng, Generics, xử lý ngoại lệ tùy chỉnh, tiêm phụ thuộc và các mẫu thiết kế (Repository, Template Method, Facade), giúp mã nguồn có cấu trúc rõ ràng, dễ bảo trì và mở rộng.
+\end{itemize}
+
+\subsection*{Hạn chế còn tồn tại}
+Bên cạnh các kết quả đạt được, hệ thống vẫn còn một số hạn chế do phạm vi thời gian và mục tiêu học phần:
+\begin{itemize}[leftmargin=1.5em]
+  \item Giao diện dòng lệnh (Console UI) gọn nhẹ nhưng chưa trực quan và thuận tiện bằng ứng dụng Web hoặc Desktop khi xử lý lượng hồ sơ lớn.
+  \item Dữ liệu lưu trữ cục bộ dưới dạng tệp JSON chưa hỗ trợ truy cập đồng thời cho nhiều người dùng qua mạng và chưa có cơ chế giao dịch (transaction) như hệ quản trị cơ sở dữ liệu quan hệ.
+  \item Cơ chế phân quyền hiện dừng ở bước chọn vai trò làm việc, chưa tích hợp đăng nhập mật khẩu, quản lý tài khoản và chưa hỗ trợ xuất báo cáo ra tệp Excel hoặc PDF.
+\end{itemize}
+
+\subsection*{Hướng phát triển}
+Nhờ thiết kế tách tầng và trừu tượng hóa thông qua các giao diện, hệ thống có thể mở rộng thuận lợi trong tương lai theo các hướng:
+\begin{itemize}[leftmargin=1.5em]
+  \item Thay thế cài đặt \texttt{JsonRepository<T>} bằng tầng truy xuất hệ quản trị cơ sở dữ liệu quan hệ (như SQL Server hoặc PostgreSQL) thông qua giao diện \texttt{IRepository<T>} mà không làm thay đổi tầng nghiệp vụ.
+  \item Xây dựng giao diện Web hoặc Desktop hiện đại kết hợp biểu đồ trực quan hóa tiến độ giải ngân và tiến độ thi công.
+  \item Bổ sung xác thực người dùng, phân quyền theo tài khoản, ghi nhật ký kiểm toán thao tác (audit log) và chức năng xuất biểu mẫu báo cáo, ủy nhiệm chi ra định dạng Excel/PDF.
+\end{itemize}

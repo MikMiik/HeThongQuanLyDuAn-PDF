@@ -1,0 +1,61 @@
+\frametitle{IV.3. Cài đặt: \texttt {Views/}}
+\begin{columns}[T]
+\begin{column}{0.51\textwidth}
+\begin{codebox}[Views/BaseConsoleView.cs]
+\tiny
+\begin{verbatim}
+public abstract class BaseConsoleView : IView
+{
+    public abstract void ShowMenu();
+    public virtual void ShowMessage(string msg)
+        => AnsiConsole.MarkupLine(
+            $"[green]{Markup.Escape(msg)}[/]");
+    public virtual void ShowError(string err)
+        => AnsiConsole.MarkupLine(
+            $"[red][[LOI]] {Markup.Escape(err)}[/]");
+
+    protected void ShowTable(
+        string[] headers, List<string[]> rows)
+    {
+        var table = new Table()
+            .Border(TableBorder.Rounded);
+        foreach (string h in headers)
+            table.AddColumn($"[bold cyan]{h}[/]");
+        foreach (var r in rows) table.AddRow(r);
+        AnsiConsole.Write(table);
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{codebox}[Views/MainView.cs]
+\tiny
+\begin{verbatim}
+public class MainView : BaseConsoleView
+{
+    public VaiTroHeThong? ChonVaiTro()
+    {
+        ShowTitle("Chon vai tro lam viec");
+        // 1. Lanh dao | 2. Truong phong
+        // 3. Can bo du an | 4. Thanh vien
+        int chon = ReadMenuChoice(0, 4);
+        return chon == 0
+            ? null : (VaiTroHeThong)chon;
+    }
+
+    public void ShowMenu(VaiTroHeThong vaiTro)
+    {
+        switch (vaiTro)
+        {
+            case VaiTroHeThong.LanhDao: break;
+            case VaiTroHeThong.TruongPhong: break;
+            case VaiTroHeThong.CanBoDuAn: break;
+            case VaiTroHeThong.ThanhVien: break;
+        }
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\end{columns}

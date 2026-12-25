@@ -1,0 +1,232 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GÓI CƠ BẢN ====================
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T5]{fontenc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{geometry}
+\usepackage{tocloft}
+\usepackage{amsmath,amssymb}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{tabularx,booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{capt-of}
+\usepackage{caption}
+\usepackage{indentfirst}   % Thụt lề cả đoạn đầu tiên
+\usepackage{fancyhdr}      % Header / Footer
+\usepackage{titlesec}      % Định dạng tiêu đề
+\tcbuselibrary{listings}
+\usetikzlibrary{calc,shapes.geometric,arrows.meta,positioning}
+
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  headheight=15pt
+}
+
+% ==================== THỤT LỀ, GIÃN DÒNG ====================
+\setlength{\parindent}{0.5cm}
+\setlength{\parskip}{0.55\baselineskip}
+
+% ==================== ĐÁNH SỐ ====================
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\theparagraph}{\Alph{paragraph}}
+\makeatletter
+\@addtoreset{paragraph}{subsection}
+\makeatother
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+% ==================== ĐỊNH DẠNG TIÊU ĐỀ ====================
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[block]
+  {\normalfont\large\bfseries}{\theparagraph.}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{0pt}{5pt}
+\titlespacing*{\subsection}{0pt}{4pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{10pt}{4pt}
+
+\newcommand{\mucnho}[1]{\par\vspace{0.3\baselineskip}\noindent\textbf{#1}\par\nopagebreak}
+
+\newcommand{\mucchuadanhso}[1]{%
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}%
+  \markboth{}{}%
+}
+
+% ==================== HEADER / FOOTER ====================
+% Giữ nguyên form in đậm, in nghiêng, chữ hoa như cũ
+% Thêm \headrulewidth để tạo đường kẻ ngang
+\fancypagestyle{noidung}{%
+  \fancyhf{}%
+  \fancyhead[R]{\normalsize\textbf{\textit{\MakeUppercase{\leftmark}}}}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}% <-- Bật đường kẻ ngang dưới header
+  \renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\sectionmark}[1]{\markboth{\thesection\ ##1}{}}%
+}
+
+\fancypagestyle{footeronly}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% ==================== MỤC LỤC ====================
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\cfttoctitlefont}{\normalfont\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par}
+\setlength{\cftaftertoctitleskip}{14pt}
+
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecdotsep}{\cftnodots}
+\setlength{\cftbeforesecskip}{10pt}
+\setlength{\cftsecindent}{0em}
+\setlength{\cftsecnumwidth}{2em}
+
+\setlength{\cftsubsecindent}{1.5em}
+\setlength{\cftsubsecnumwidth}{1.8em}
+\setlength{\cftsubsubsecindent}{3.3em}
+\setlength{\cftsubsubsecnumwidth}{2.6em}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% ==================== DANH MỤC LIỆT KÊ ====================
+\setlist[itemize,1]{label=\textbullet, leftmargin=2.2em, itemsep=0.2em, topsep=0.3em, parsep=0pt}
+\setlist[itemize,2]{label=\textendash, leftmargin=2.2em, itemsep=0.1em, topsep=0.2em, parsep=0pt}
+\setlist[enumerate,1]{leftmargin=2.2em, itemsep=0.2em, topsep=0.3em, parsep=0pt}
+
+% ==================== BẢNG, HÌNH ====================
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\captionsetup{labelsep=colon, font=small}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\tikzset{
+  block/.style={draw, rounded corners, align=center, minimum height=8mm, text width=30mm},
+  arrow/.style={-{Stealth[length=2mm]}, thick}
+}
+
+% ==================== CẤU HÌNH KHÁC ====================
+\hbadness=10000
+\hfuzz=1000pt
+\emergencystretch=3em
+
+\newcommand{\safeinput}[1]{%
+  \IfFileExists{#1}{\input{#1}}{}%
+}
+
+\usepackage[hidelinks,unicode]{hyperref}   % nạp sau cùng
+
+\begin{document}
+
+% ==================== TRANG BÌA ====================
+\pagenumbering{Alph}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[overlay,remember picture]
+  \draw[line width=3pt]
+    ($(current page.north west) + (2.0cm,-2.0cm)$)
+    rectangle
+    ($(current page.south east) + (-2.0cm,2.0cm)$);
+  \draw[line width=0.5pt]
+    ($(current page.north west) + (2.1cm,-2.1cm)$)
+    rectangle
+    ($(current page.south east) + (-2.1cm,2.1cm)$);
+\end{tikzpicture}
+\begin{center}
+
+{\textbf{\large ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[0.45cm]
+{\textbf{\large Khoa Toán Tin}}\\[0.45cm]
+
+\begin{tabular}{cc}
+  \includegraphics[height=2.8cm]{hust.png} &
+  \hspace{0.55cm}\includegraphics[height=2.8cm]{fami.png}
+\end{tabular}\\[0.55cm]
+
+{\textbf{\huge BÁO CÁO HỌC PHẦN}}\\[0.5cm]
+{\textbf{\LARGE LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG}}\\[0.1cm]
+{\textbf{\Large MI4090}}\\[1.35cm]
+
+{\textbf{ĐỀ TÀI BÁO CÁO\\[0.25cm]\Large HỆ THỐNG THÔNG TIN\\[0.15cm]QUẢN LÝ DỰ ÁN ĐẦU TƯ CÔNG}}\\[1.75cm]
+
+\textbf{\Large Mã lớp: 174373}\\[0.9cm]
+{\textbf{\Large NHÓM 68}}\\[0.45cm]
+\large
+\begin{tabular}{rll}
+  Sinh viên thực hiện : &
+  \begin{tabular}[t]{ll}
+    \textbf{Trần Hoàng Đức Linh} & 202418932\\
+    \textbf{Phạm Văn Minh}       & 202418946 \\
+  \end{tabular}
+  \\[0.8cm]
+  \\
+  Giảng viên giảng dạy: &
+  \textbf{TS. Vũ Thành Nam}
+\end{tabular}
+
+\vfill
+{\textbf{HÀ NỘI, 12/2026}}
+\end{center}
+\end{titlepage}
+
+% ==================== MỤC LỤC ====================
+\pagenumbering{roman}
+\pagestyle{footeronly}
+\begingroup
+\renewcommand{\baselinestretch}{1.1}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+
+% ==================== NỘI DUNG ====================
+\pagenumbering{arabic}
+
+\pagestyle{footeronly}
+\safeinput{Lời Cảm Ơn.tex}
+\clearpage
+\safeinput{Lời Mở đầu.tex}
+\clearpage
+
+\pagestyle{noidung}
+\safeinput{Chương1.tex}
+\clearpage
+\safeinput{Chương 2.tex}
+\clearpage
+\safeinput{Chương 3.tex}
+\clearpage
+\safeinput{Chương 4.tex}
+\clearpage
+\safeinput{Chương 5.tex}
+\clearpage
+\safeinput{Chương 6.tex}
+\clearpage
+\safeinput{Kết luận.tex}
+\clearpage
+\safeinput{Tài liệu tham khảo.tex}
+
+\end{document}

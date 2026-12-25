@@ -1,0 +1,352 @@
+\section{Cài đặt chương trình}
+
+\subsection{Môi trường và công nghệ sử dụng}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ngôn ngữ và nền tảng:} C\# trên .NET 10.0 (Console App).
+  \item \textbf{Lưu trữ dữ liệu:} 12 tệp JSON tại thư mục \texttt{Data/}.
+  \item \textbf{Thư viện hiển thị:} \texttt{Spectre.Console} (0.57.2).
+  \item \textbf{Kiểm thử đơn vị:} Bộ tự kiểm thử thuần C\# (\texttt{TestRunner}, \texttt{PhanHe1Tests}, \texttt{PhanHe2Tests}) không dùng thư viện ngoài, tự ghi log kết quả.
+  \item \textbf{Công cụ phát triển:} Visual Studio Code, .NET SDK, Git/GitHub.
+\end{itemize}
+
+\subsection{Kế hoạch và quy trình phát triển}
+
+\mucnho{1. Phân nhánh GitHub và quy ước Commit}
+\begin{itemize}[leftmargin=1.5em]
+  \item \texttt{main}: Nhánh ổn định, chỉ hợp nhất mã nguồn đã biên dịch và kiểm thử đạt.
+  \item \textbf{Nhánh Thành viên 1:} \texttt{feature/core-infrastructure}, \texttt{feature/duan-nhansu}, \texttt{feature/hopdong}.
+  \item \textbf{Nhánh Thành viên 2:} \texttt{feature/thicong}, \texttt{feature/taichinh-giaingan}, \texttt{feature/baocao}.
+  \item \texttt{docs/<noi-dung>}, \texttt{fix/<loi>}: Cập nhật tài liệu và sửa lỗi chung.
+  \item \textbf{Quy ước commit:} Sử dụng tiền tố \texttt{feat:}, \texttt{fix:}, \texttt{docs:} kèm nội dung tiếng Việt ngắn gọn (ví dụ: \texttt{feat: cài đặt lớp DuAn và Validate}).
+\end{itemize}
+
+\mucnho{2. Phân công công việc theo 2 phân hệ}
+Hai thành viên phát triển song song 2 phân hệ dọc, ghép nối qua \texttt{Interfaces/} (\texttt{IEntity}, \texttt{IKiemTraHopLe}, \texttt{IRepository<T>}, \texttt{IBaoCaoService}, \texttt{IView}):
+
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|Y|Y|}
+\hline
+\textbf{Hạng mục} & \textbf{Thành viên 1 (Khung nền \& Phân hệ 1)} & \textbf{Thành viên 2 (Phân hệ 2 \& Đóng gói)} \\
+\hline
+Phạm vi & Khung nền (\texttt{Interfaces/}, \texttt{JsonRepository<T>}, \texttt{BaseConsoleView}) và Phân hệ Dự án -- Nhân sự -- Hợp đồng. & Phân hệ Thi công -- Tài chính -- Báo cáo, dữ liệu mẫu \texttt{Data/} và đóng gói tệp thực thi. \\
+\hline
+Models \& Enums & \texttt{DoiTac}, \texttt{ChuDauTu}, \texttt{NhaThau}, \texttt{DuAn}, \texttt{PhongBan}, \texttt{ThanhVien}, \texttt{PhanBo}, \texttt{HopDong}; \texttt{TrangThaiDuAn}, \texttt{VaiTroPhanBo}, \texttt{VaiTroHeThong}. & \texttt{HangMuc}, \texttt{NhatKy}, \texttt{NghiemThu}, \texttt{KeHoachVon}, \texttt{GiaiNgan}; \texttt{TrangThaiHangMuc}, \texttt{KetQuaNghiemThu}, \texttt{PhuongThucThanhToan}, \texttt{TrangThaiGiaiNgan}. \\
+\hline
+Services, Controllers \& Views & \texttt{DuAnController}/\allowbreak\texttt{DuAnView}, \texttt{NhanSuController}/\allowbreak\texttt{NhanSuView}, \texttt{HopDongController}/\allowbreak\texttt{HopDongView}. & \texttt{IBaoCaoService}, \texttt{BaoCaoService}, \texttt{ThiCongController}/\allowbreak\texttt{ThiCongView}, \texttt{TaiChinhController}/\allowbreak\texttt{TaiChinhView}, \texttt{BaoCaoController}/\allowbreak\texttt{BaoCaoView}. \\
+\hline
+Exceptions & \texttt{DomainValidationException}, \texttt{DuAnKhongHopLeException}, \texttt{HopDongHetHanException}, \texttt{DuLieuTrungLapException}. & \texttt{ChuaNghiemThuDatException}, \texttt{VuotHanMucVonException}. \\
+\hline
+Use Case \& Sơ đồ tuần tự & \texttt{UC-01} (chung) và \texttt{UC-02} đến \texttt{UC-06}; 6 sơ đồ tuần tự (\texttt{UC-01}--\texttt{UC-06}). & \texttt{UC-07} đến \texttt{UC-12}; 6 sơ đồ tuần tự (\texttt{UC-07}--\texttt{UC-12}). \\
+\hline
+Kiểm thử \& Git & $\ge 10$ Unit Test; $\ge 10$ commits. & $\ge 10$ Unit Test; $\ge 10$ commits. \\
+\hline
+\end{tabularx}
+}
+
+\mucnho{3. Mẫu thiết kế (Design Patterns) áp dụng}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Repository Pattern} (\texttt{IRepository<T>}, \texttt{JsonRepository<T>}): Tách biệt truy xuất dữ liệu JSON khỏi tầng nghiệp vụ.
+  \item \textbf{Template Method Pattern} (\texttt{BaseConsoleView} và 7 View con): Chuẩn hóa khung nhập/xuất dùng chung, lớp con ghi đè hiển thị riêng.
+  \item \textbf{Facade Pattern} (\texttt{MainController}, \texttt{BaoCaoService}): Đóng gói điều phối phân hệ và tổng hợp truy vấn đa Repository.
+\end{itemize}
+
+\subsection{Cấu trúc tổ chức mã nguồn}
+
+\begin{verbatim}
+HeThongQuanLyDuAn/
+|-- Controllers/     # Dieu phoi giua View va Service/Repository
+|-- Data/            # 12 tep du lieu JSON luu tru cuc bo
+|-- docs/            # Tai lieu kien truc he thong
+|-- Enums/           # Cac kieu liet ke
+|-- Exceptions/      # 6 lop ngoai le nghiep vu tuy chinh
+|-- Interfaces/      # Giao dien chuan hoa giua cac tang
+|-- Models/          # 13 lop mo hinh (DoiTac truu tuong + 12 thuc the)
+|-- Repositories/    # Truy xuat du lieu JSON tu Data/
+|-- Services/        # Xu ly thong ke va bao cao
+|-- Tests/           # Du an tu kiem thu don vi thuan C# (TestRunner, log)
+|-- Views/           # Giao dien Console
+|-- appsettings.json # Cau hinh thu muc du lieu va dinh dang ngay
+|-- README.md        # Huong dan cai dat, chay va kiem thu
+|-- Program.cs       # Diem khoi chay chuong trinh
+|-- ..csproj         # Cau hinh du an .NET 10.0
++-- ..slnx           # Tep solution
+\end{verbatim}
+
+Luồng phụ thuộc chính: \texttt{Program.cs} $\rightarrow$ \texttt{Controllers} $\rightarrow$ \texttt{Views} / \texttt{Services} $\rightarrow$ \texttt{Repositories}.
+
+\subsection{Cài đặt các lớp chính}
+
+Các lớp chính giữ vai trò trung tâm trong kiến trúc hệ thống gồm:
+\begin{itemize}
+    \item \textbf{Thực thể nghiệp vụ cốt lõi (\texttt{Models}):} \texttt{DuAn}, \texttt{HopDong}, \texttt{GiaiNgan} — kết nối xuyên suốt vòng đời từ lập dự án, ký kết hợp đồng đến giải ngân vốn.
+    \item \textbf{Truy xuất dữ liệu dùng chung (\texttt{Repositories}):} \texttt{JsonRepository<T>} — chuẩn hóa thao tác CRUD và tự động kiểm tra hợp lệ trước khi lưu JSON cho toàn bộ thực thể.
+    \item \textbf{Nghiệp vụ và điều phối trung tâm (\texttt{Services}, \texttt{Controllers}):} \texttt{BaoCaoService} (tổng hợp 6 báo cáo), \texttt{MainController} (điều hướng và phân quyền theo \texttt{VaiTroHeThong}), \texttt{TaiChinhController} (kiểm soát điều kiện giải ngân).
+\end{itemize}
+
+\mucnho{1. Thực thể nghiệp vụ cốt lõi (\texttt{DuAn}, \texttt{HopDong}, \texttt{GiaiNgan})}
+\begin{tcolorbox}[colback=gray!5, colframe=black!40, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+\scriptsize\begin{verbatim}
+public class DuAn : IEntity, IKiemTraHopLe
+{
+    public string Id { get; set; }
+    public string TenDuAn { get; set; }
+    public DateTime NgayBatDau { get; set; }
+    public DateTime NgayKetThuc { get; set; }
+    public decimal TongVonDuToan { get; set; }
+    public string MaChuDauTu { get; set; }
+
+    public void Validate()
+    {
+        if (string.IsNullOrWhiteSpace(TenDuAn))
+            throw new DuAnKhongHopLeException("Ten du an khong duoc de trong.");
+        if (NgayKetThuc < NgayBatDau)
+            throw new DuAnKhongHopLeException("Ngay ket thuc phai >= ngay bat dau.");
+        if (TongVonDuToan <= 0)
+            throw new DuAnKhongHopLeException("Tong von du toan phai > 0.");
+        if (string.IsNullOrWhiteSpace(MaChuDauTu))
+            throw new DuAnKhongHopLeException("Du an phai co chu dau tu.");
+    }
+}
+
+public class HopDong : IEntity, IKiemTraHopLe
+{
+    public string Id { get; set; }
+    public string MaDuAn { get; set; }
+    public string MaNhaThau { get; set; }
+    public decimal GiaTriHopDong { get; set; }
+    public DateTime NgayKy { get; set; }
+    public DateTime NgayHetHan { get; set; }
+    public void Validate()
+    {
+        /* Kiem tra TenHopDong, MaDuAn, GiaTriHopDong > 0, NgayHetHan >= NgayKy */
+    }
+}
+
+public class GiaiNgan : IEntity, IKiemTraHopLe
+{
+    public string Id { get; set; }
+    public string MaHopDong { get; set; }
+    public string MaKeHoachVon { get; set; }
+    public decimal SoTienGiaiNgan { get; set; }
+    public DateTime NgayGiaiNgan { get; set; }
+    public TrangThaiGiaiNgan TrangThai { get; set; }
+    public void Validate()
+    {
+        /* Kiem tra MaHopDong, MaKeHoachVon, SoTienGiaiNgan > 0 */
+    }
+}
+\end{verbatim}
+\end{tcolorbox}
+
+\mucnho{2. Truy xuất dữ liệu dùng chung (\texttt{JsonRepository<T>})}
+\begin{tcolorbox}[colback=gray!5, colframe=black!40, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+\scriptsize\begin{verbatim}
+public class JsonRepository<T> : IRepository<T> where T : class, IEntity
+{
+    public void Add(T entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        lock (_lock)
+        {
+            entity.Id = (entity.Id ?? string.Empty).Trim();
+            if (entity is IKiemTraHopLe kiemTra) kiemTra.Validate();
+            var list = Load();
+            if (list.Any(e => SameId(e.Id, entity.Id)))
+                throw new DuLieuTrungLapException("Ma", entity.Id);
+            list.Add(entity);
+            Save(list);
+        }
+    }
+    // ... GetAll(), GetById(), Update(), Delete()
+}
+\end{verbatim}
+\end{tcolorbox}
+
+\mucnho{3. Nghiệp vụ và điều phối trung tâm (\texttt{MainController}, \texttt{TaiChinhController}, \texttt{BaoCaoService})}
+\begin{tcolorbox}[colback=gray!5, colframe=black!40, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+\scriptsize\begin{verbatim}
+public class MainController
+{
+    public void Run()
+    {
+        while (true)
+        {
+            _vaiTroHienTai ??= _view.ChonVaiTro();
+            if (_vaiTroHienTai is null) return;
+            var vaiTro = _vaiTroHienTai.Value;
+            _view.ShowMenu(vaiTro);
+            int chon = _view.ChonChucNang(vaiTro);
+            if (chon == 0) return;
+            if (!XuLyTheoVaiTro(vaiTro, chon)) _vaiTroHienTai = null;
+        }
+    }
+}
+
+public class TaiChinhController
+{
+    public void TaoGiaiNgan()
+    {
+        var gn = _view.NhapGiaiNganMoi();
+        var hd = _hdRepo.GetById(gn.MaHopDong)
+            ?? throw new DomainValidationException(...);
+        var khv = _khvRepo.GetById(gn.MaKeHoachVon)
+            ?? throw new DomainValidationException(...);
+        if (gn.NgayGiaiNgan < hd.NgayKy || gn.NgayGiaiNgan > hd.NgayHetHan)
+            throw new HopDongHetHanException(...);
+        bool coNghiemThuDat = _ntRepo.GetAll().Any(nt =>
+            maHangMucCuaHd.Contains(nt.MaHangMuc)
+            && nt.KetQua == KetQuaNghiemThu.Dat);
+        if (!coNghiemThuDat) throw new ChuaNghiemThuDatException(...);
+        if (gn.SoTienGiaiNgan > conLaiHd || gn.SoTienGiaiNgan > conLaiKhv)
+            throw new VuotHanMucVonException(...);
+        _gnRepo.Add(gn);
+    }
+}
+
+public class BaoCaoService : IBaoCaoService
+{
+    public BaoCaoBang ThongKeVonChuDauTu()
+    {
+        /* Tong hop so du an va tong von theo CDT */
+    }
+    // ... DanhSachHangMucKhongDat(), ThongKeGiaiNganTheoQuy(), ...
+}
+\end{verbatim}
+\end{tcolorbox}
+
+\subsection{Cài đặt giao diện người dùng}
+
+\mucnho{1. Giao diện chuẩn và lớp cơ sở (\texttt{IView}, \texttt{BaseConsoleView})}
+\begin{tcolorbox}[colback=gray!5, colframe=black!40, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+\scriptsize\begin{verbatim}
+public interface IView
+{
+    void ShowMenu();
+    void ShowMessage(string msg);
+    void ShowError(string err);
+}
+
+public abstract class BaseConsoleView : IView
+{
+    public abstract void ShowMenu();
+    public virtual void ShowMessage(string msg)
+        => AnsiConsole.MarkupLine($"[green]{Markup.Escape(msg)}[/]");
+    public virtual void ShowError(string err)
+        => AnsiConsole.MarkupLine($"[red][[LOI]] {Markup.Escape(err)}[/]");
+
+    protected void ShowTable(string[] headers, List<string[]> rows)
+    {
+        var table = new Table().Border(TableBorder.Rounded)
+            .BorderColor(Color.Grey);
+        foreach (string h in headers)
+            table.AddColumn($"[bold cyan]{Markup.Escape(h)}[/]");
+        foreach (var r in rows)
+            table.AddRow(r.Select(c => Markup.Escape(c ?? "")).ToArray());
+        AnsiConsole.Write(table);
+    }
+    // ... ReadString, ReadInt, ReadDecimal, ReadDate, Confirm, Pause
+}
+\end{verbatim}
+\end{tcolorbox}
+
+\mucnho{2. Màn hình chính (\texttt{MainView})}
+\begin{tcolorbox}[colback=gray!5, colframe=black!40, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+\scriptsize\begin{verbatim}
+public class MainView : BaseConsoleView
+{
+    public VaiTroHeThong? ChonVaiTro()
+    {
+        ShowTitle("Chon vai tro lam viec");
+        // 1. Lanh dao | 2. Truong phong | 3. Can bo du an | 4. Thanh vien | 0. Thoat
+        int chon = ReadMenuChoice(0, 4, "Chon vai tro");
+        return chon == 0 ? null : (VaiTroHeThong)chon;
+    }
+
+    public void ShowMenu(VaiTroHeThong vaiTro)
+    {
+        switch (vaiTro)
+        {
+            case VaiTroHeThong.LanhDao:
+                /* Phe duyet, Nhan su, Bao cao */ break;
+            case VaiTroHeThong.TruongPhong:
+                /* Du an & doi tac, Hop dong, Lap/Sua-Xoa KHV, Bao cao */ break;
+            case VaiTroHeThong.CanBoDuAn:
+                /* Hang muc, Nghiem thu, Giai ngan, Tra cuu DA & HD */ break;
+            case VaiTroHeThong.ThanhVien:
+                /* Ghi/Xem nhat ky, Cap nhat tien do hang muc */ break;
+        }
+    }
+
+    public int ChonChucNang(VaiTroHeThong vaiTro)
+        { /* ReadMenuChoice theo gioi han vaiTro */ }
+}
+\end{verbatim}
+\end{tcolorbox}
+
+\mucnho{3. Các View phân hệ (\texttt{DuAnView}, \texttt{NhanSuView}, \texttt{HopDongView}, \texttt{ThiCongView}, \texttt{TaiChinhView}, \texttt{BaoCaoView})}
+\begin{tcolorbox}[colback=gray!5, colframe=black!40, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+\scriptsize\begin{verbatim}
+public class DuAnView : BaseConsoleView
+{
+    public override void ShowMenu()
+        { /* Menu 1..6: Doi tac, Them/Sua/Xoa/Tim kiem/Xem DA */ }
+    public int ChonChucNang() => ReadMenuChoice(0, 6);
+    public DuAn NhapDuAnMoi()
+        { /* Nhap Ma, Ten, DiaDiem, MaCDT, MaPhong, Ngay, TongVon */ }
+    public void HienThiDanhSachDuAn(List<DuAn> list) => ShowTable(...);
+}
+
+public class NhanSuView : BaseConsoleView
+{
+    public override void ShowMenu()
+        { /* Menu 1..3: Phong ban, Thanh vien, Phan bo nhan su */ }
+    public int ChonChucNang() => ReadMenuChoice(0, 3);
+    public PhongBan NhapPhongBan() { /* Nhap Ma, TenPhong, TruongPhongId */ }
+    public ThanhVien NhapThanhVien()
+        { /* Nhap Ma, HoTen, SoDienThoai, MaPhongBan */ }
+}
+
+public class HopDongView : BaseConsoleView
+{
+    public override void ShowMenu()
+        { /* Menu 1..6: Them/Sua/Xoa/Tim kiem/Xem/Kiem tra het han */ }
+    public int ChonChucNang() => ReadMenuChoice(0, 6);
+    public HopDong NhapHopDongMoi()
+        { /* Nhap Ma, Ten, MaDA, MaNT, GiaTri, NgayKy, NgayHetHan */ }
+    public void HienThiDanhSachHopDong(List<HopDong> list) => ShowTable(...);
+}
+
+public class ThiCongView : BaseConsoleView
+{
+    public override void ShowMenu()
+        { /* Menu 1..8: Hang muc, Nhat ky thi cong, Nghiem thu */ }
+    public int ChonChucNang() => ReadMenuChoice(0, 8);
+    public HangMuc NhapHangMucMoi() { /* Nhap Ma, MaHD, Ten, KhoiLuong, DonGia */ }
+    public NhatKy NhapNhatKyMoi()
+        { /* Nhap Ma, MaHangMuc, NgayGhi, NoiDung */ }
+}
+
+public class TaiChinhView : BaseConsoleView
+{
+    public override void ShowMenu()
+        { /* Menu 1..7: Ke hoach von nam, Giai ngan */ }
+    public int ChonChucNang() => ReadMenuChoice(0, 7);
+    public KeHoachVon NhapKeHoachVonMoi() { /* Nhap Ma, MaDA, Nam, SoVonPhanBo */ }
+    public GiaiNgan NhapGiaiNganMoi()
+        { /* Nhap Ma, MaHD, MaKHV, SoTien, Ngay, PhuongThuc */ }
+}
+
+public class BaoCaoView : BaseConsoleView
+{
+    public override void ShowMenu() { /* Menu 1..6: 6 loai bao cao thong ke */ }
+    public int ChonChucNang() => ReadMenuChoice(0, 6);
+    public void HienThiBaoCao(string tieuDe, BaoCaoBang bang)
+    {
+        ShowTitle(tieuDe);
+        ShowTable(bang.Headers, bang.Rows);
+    }
+}
+\end{verbatim}
+\end{tcolorbox}

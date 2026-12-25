@@ -1,0 +1,411 @@
+\section{Thiết kế hệ thống}
+
+\subsection{Tổng quan thiết kế hệ thống}
+
+Từ các yêu cầu chức năng và ràng buộc đã phân tích ở Chương 1--2, kiến trúc hệ thống được thiết kế theo mô hình \textbf{MVC (Model -- View -- Controller)} kết hợp tầng \textbf{Repository} và \textbf{Service}: yêu cầu chọn vai trò và lọc chức năng theo thẩm quyền (\textbf{FR-01}) đòi hỏi tách bạch giao diện hiển thị (\textbf{View}) khỏi lớp điều phối (\textbf{Controller}); số lượng thực thể lớn cùng các ràng buộc toàn vẹn chặt chẽ (\textbf{RB-2} đến \textbf{RB-8}) cần được đóng gói vào tầng nghiệp vụ (\textbf{Model}) và tách khỏi cơ chế lưu trữ tệp (\textbf{Repository}); đồng thời nhu cầu thống kê đa phân hệ (\textbf{FR-16}, \textbf{FR-17}) được gom về tầng dịch vụ (\textbf{Service}). Cách tổ chức này bảo đảm tính độc lập giữa các tầng, thuận tiện kiểm thử và mở rộng hệ thống.
+
+\textbf{Các quyết định thiết kế và Mẫu thiết kế (Design Patterns) áp dụng:}
+
+Trong quá trình thiết kế kiến trúc, nhóm lựa chọn 3 mẫu thiết kế gắn trực tiếp với từng vấn đề kỹ thuật phát sinh thay vì tổng kết sau khi cài đặt:
+
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}Y|>{\raggedright\arraybackslash}Y|}
+\hline
+\textbf{Mẫu thiết kế} & \textbf{Thành phần cài đặt} & \textbf{Vấn đề thiết kế phát sinh} & \textbf{Cách giải quyết} \\
+\hline
+\textbf{Repository Pattern} & \texttt{IRepository<T>}, \texttt{JsonRepository<T>} & 12 thực thể lưu trên 12 tệp JSON; nếu từng Controller tự đọc/ghi sẽ lặp mã nguồn và khó chuyển đổi sang CSDL. & Gom toàn bộ CRUD, \texttt{Validate()} và chặn trùng \texttt{Id} vào \texttt{JsonRepository<T>} phía sau giao diện \texttt{IRepository<T>}. \\
+\hline
+\textbf{Template Method} & \texttt{BaseConsoleView} và 7 View con & 7 View tự viết nhập chuỗi/ngày (\texttt{dd/MM/yyyy}), kiểm tra biên, vẽ bảng và tô màu lỗi sẽ rời rạc, thiếu đồng bộ. & Chuẩn hóa khung nhập/xuất và bảng \texttt{Spectre.Console} ở lớp cha; các View con chỉ kế thừa và ghi đè \texttt{ShowMenu()}. \\
+\hline
+\textbf{Facade Pattern} & \texttt{MainController}, \texttt{BaoCaoService} & Giao diện khó trực tiếp điều phối 6 Controller theo 4 vai trò và bắt lỗi rải rác; mỗi báo cáo phải ghép dữ liệu từ tối đa 7 Repository. & \texttt{MainController} làm cửa ngõ điều phối và bắt lỗi tập trung (\texttt{ThucThiAnToan}); \texttt{BaoCaoService} gom 7 Repository thành 6 hàm báo cáo. \\
+\hline
+\end{tabularx}
+}
+
+\vspace{0.5em}
+\textbf{Danh sách Lớp tổng quan:}
+
+\mucnho{1. Tầng Model}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.35em, topsep=0.25em]
+  \item \textbf{Nhóm Lớp Cơ sở \& Giao diện Chung (Base Entities \& Interfaces):}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{IEntity} (Interface)
+    \item \texttt{IKiemTraHopLe} (Interface)
+    \item \texttt{DoiTac} (Abstract Class)
+  \end{itemize}
+
+  \item \textbf{Nhóm Quản lý Dự án:}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{ChuDauTu} (kế thừa \texttt{DoiTac})
+    \item \texttt{DuAn}
+  \end{itemize}
+
+  \item \textbf{Nhóm Quản lý Nhân sự:}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{PhongBan}
+    \item \texttt{ThanhVien}
+    \item \texttt{PhanBo}
+  \end{itemize}
+
+  \item \textbf{Nhóm Quản lý Đấu thầu \& Hợp đồng:}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{NhaThau} (kế thừa \texttt{DoiTac})
+    \item \texttt{HopDong}
+  \end{itemize}
+
+  \item \textbf{Nhóm Quản lý Thi công:}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{HangMuc}
+    \item \texttt{NhatKy}
+    \item \texttt{NghiemThu}
+  \end{itemize}
+
+  \item \textbf{Nhóm Quản lý Vốn \& Giải ngân:}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{KeHoachVon}
+    \item \texttt{GiaiNgan}
+  \end{itemize}
+
+  \item \textbf{Nhóm Dịch vụ \& Thống kê (Services):}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{BaoCaoBang} (Record dữ liệu bảng báo cáo)
+    \item \texttt{IBaoCaoService} (Interface)
+    \item \texttt{BaoCaoService}
+  \end{itemize}
+
+  \item \textbf{Nhóm Truy xuất Dữ liệu (Data Access):}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{IRepository<T>} (Interface)
+    \item \texttt{JsonRepository<T>}
+  \end{itemize}
+\end{itemize}
+
+\mucnho{2. Tầng View}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.2em, topsep=0.25em]
+  \item \texttt{IView} (Interface)
+  \item \texttt{BaseConsoleView} (Abstract Class)
+  \item \texttt{MainView}
+  \item \texttt{DuAnView}
+  \item \texttt{NhanSuView}
+  \item \texttt{HopDongView}
+  \item \texttt{ThiCongView}
+  \item \texttt{TaiChinhView}
+  \item \texttt{BaoCaoView}
+\end{itemize}
+
+\mucnho{3. Tầng Controller}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.2em, topsep=0.25em]
+  \item \texttt{MainController}
+  \item \texttt{DuAnController}
+  \item \texttt{NhanSuController}
+  \item \texttt{HopDongController}
+  \item \texttt{ThiCongController}
+  \item \texttt{TaiChinhController}
+  \item \texttt{BaoCaoController}
+\end{itemize}
+
+\mucnho{4. Kiểu Liệt kê (Enums)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em, topsep=0.25em]
+  \item \texttt{TrangThaiDuAn} (\texttt{ChuanBi}, \texttt{DeXuat}, \texttt{LapKeHoach}, \texttt{PheDuyet}, \texttt{DangThucHien}, \texttt{TamDung}, \texttt{HoanThanh}, \texttt{DongDuAn})
+  \item \texttt{TrangThaiHangMuc} (\texttt{ChuaThiCong}, \texttt{DangThiCong}, \texttt{TamDung}, \texttt{HoanThanh})
+  \item \texttt{KetQuaNghiemThu} (\texttt{Dat}, \texttt{KhongDat})
+  \item \texttt{PhuongThucThanhToan} (\texttt{ChuyenKhoanKhoBac}, \texttt{ChuyenKhoanLienNganHang})
+  \item \texttt{TrangThaiGiaiNgan} (\texttt{DangXuLy}, \texttt{ThanhCong}, \texttt{GiaoDichLoi})
+  \item \texttt{VaiTroPhanBo} (\texttt{TruongBan}, \texttt{GiamSatKyThuat}, \texttt{KeToanDuAn}, \texttt{ThuKyHopDong})
+  \item \texttt{VaiTroHeThong} (\texttt{LanhDao}, \texttt{TruongPhong}, \texttt{CanBoDuAn}, \texttt{ThanhVien})
+\end{itemize}
+
+\mucnho{5. Hệ Thống Ngoại Lệ (Custom Exceptions)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.2em, topsep=0.25em]
+  \item \texttt{DomainValidationException} (kế thừa \texttt{Exception})
+  \item \texttt{DuAnKhongHopLeException} (kế thừa \texttt{DomainValidationException})
+  \item \texttt{HopDongHetHanException} (kế thừa \texttt{DomainValidationException})
+  \item \texttt{ChuaNghiemThuDatException} (kế thừa \texttt{DomainValidationException})
+  \item \texttt{VuotHanMucVonException} (kế thừa \texttt{DomainValidationException})
+  \item \texttt{DuLieuTrungLapException} (kế thừa \texttt{DomainValidationException})
+\end{itemize}
+
+\vspace{0.6em}
+\noindent\textbf{Thiết kế Các Mối Quan Hệ Giữa Các Lớp:}
+
+\mucnho{1. Quan hệ Kế thừa (Generalization)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em, topsep=0.25em]
+  \item \texttt{ChuDauTu} $\longrightarrow$ \texttt{DoiTac}
+  \item \texttt{NhaThau} $\longrightarrow$ \texttt{DoiTac}
+  \item \texttt{MainView}, \texttt{DuAnView}, \texttt{NhanSuView}, \texttt{HopDongView}, \texttt{ThiCongView}, \texttt{TaiChinhView}, \texttt{BaoCaoView} $\longrightarrow$ \texttt{BaseConsoleView}
+  \item \texttt{DomainValidationException} $\longrightarrow$ \texttt{Exception}
+  \item \texttt{DuAnKhongHopLeException}, \texttt{HopDongHetHanException}, \texttt{ChuaNghiemThuDatException}, \texttt{VuotHanMucVonException}, \texttt{DuLieuTrungLapException} $\longrightarrow$ \texttt{DomainValidationException}
+\end{itemize}
+
+\mucnho{2. Quan hệ Thực thi (Realization)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em, topsep=0.25em]
+  \item \texttt{DoiTac}, \texttt{DuAn}, \texttt{PhongBan}, \texttt{ThanhVien}, \texttt{PhanBo}, \texttt{HopDong}, \texttt{HangMuc}, \texttt{NhatKy}, \texttt{NghiemThu}, \texttt{KeHoachVon}, \texttt{GiaiNgan} $\dashrightarrow$ \texttt{IEntity}, \texttt{IKiemTraHopLe} (Chuẩn hóa định danh khóa chính và quy tắc tự kiểm tra ràng buộc toàn vẹn dữ liệu).
+  \item \texttt{BaoCaoService} $\dashrightarrow$ \texttt{IBaoCaoService} (Triển khai giao diện xử lý các nghiệp vụ thống kê, tổng hợp số liệu).
+  \item \texttt{JsonRepository<T>} $\dashrightarrow$ \texttt{IRepository<T>}
+  \item \texttt{BaseConsoleView} $\dashrightarrow$ \texttt{IView}
+\end{itemize}
+
+\mucnho{3. Quan hệ Hợp thành (Composition -- Vòng đời phụ thuộc chặt chẽ)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em, topsep=0.25em]
+  \item \texttt{HopDong} $\blacklozenge$--- \texttt{HangMuc} (Hạng mục bóc tách không tồn tại độc lập ngoài hợp đồng).
+  \item \texttt{HangMuc} $\blacklozenge$--- \texttt{NhatKy} (Nhật ký thi công chỉ tồn tại gắn với một hạng mục cụ thể).
+  \item \texttt{HangMuc} $\blacklozenge$--- \texttt{NghiemThu} (Biên bản nghiệm thu gắn liền với sự tồn tại của hạng mục).
+  \item \texttt{DuAn} $\blacklozenge$--- \texttt{KeHoachVon} (Kế hoạch vốn năm chỉ tồn tại khi dự án tương ứng tồn tại).
+\end{itemize}
+\noindent\textit{Lưu ý cài đặt:} Để tránh mất dữ liệu lịch sử đầu tư công, hệ thống không xóa dây chuyền tự động mà áp dụng kiểm soát toàn vẹn tham chiếu (\textbf{RB-7}) ở tầng Controller.
+
+\mucnho{4. Quan hệ Kết tập (Aggregation -- Toàn thể và bộ phận, độc lập vòng đời)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em, topsep=0.25em]
+  \item \texttt{PhongBan} $\lozenge$--- \texttt{ThanhVien} (Phòng ban quản lý nhiều thành viên; thành viên có thể điều chuyển phòng ban, đồng thời hệ thống chặn xóa phòng ban khi còn thành viên trực thuộc theo \textbf{RB-7}).
+\end{itemize}
+
+\mucnho{5. Quan hệ Liên kết (Association -- Tương tác ngang hàng, độc lập vòng đời)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em, topsep=0.25em]
+  \item \texttt{ChuDauTu} --- \texttt{DuAn} (1 Chủ đầu tư đầu tư nhiều Dự án).
+  \item \texttt{PhongBan} --- \texttt{DuAn} (1 Phòng ban quản lý nhiều Dự án).
+  \item \texttt{DuAn} --- \texttt{PhanBo} --- \texttt{ThanhVien} (Quan hệ nhiều-nhiều thông qua lớp trung gian \texttt{PhanBo}).
+\end{itemize}
+
+\mucnho{6. Quan hệ Phụ thuộc (Dependency) \& Liên kết Giữa Các Phân Hệ (Cross-Subsystem)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.35em, topsep=0.25em]
+  \item \textbf{Giữa 3 tầng MVC (Dependency):}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item Các lớp \texttt{Controller} $\dashrightarrow$ \texttt{View} tương ứng (Gọi phương thức hiển thị giao diện và nhận dữ liệu thô).
+    \item Các lớp \texttt{Controller} $\dashrightarrow$ \texttt{IRepository<T>} (Truy vấn và lưu trữ dữ liệu thông qua abstraction, không phụ thuộc trực tiếp vào \texttt{JsonRepository<T>}).
+    \item \texttt{BaoCaoController} $\dashrightarrow$ \texttt{IBaoCaoService} (Ủy quyền xử lý tính toán báo cáo qua interface dịch vụ).
+    \item \texttt{MainView}, \texttt{MainController} $\dashrightarrow$ \texttt{VaiTroHeThong} (Hiển thị và điều phối chức năng theo vai trò làm việc đã chọn).
+  \end{itemize}
+
+  \item \textbf{Giữa các thực thể và ngoại lệ (Dependency):}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item \texttt{DuAn} $\dashrightarrow$ \texttt{TrangThaiDuAn}, \texttt{DuAnKhongHopLeException}
+    \item \texttt{HangMuc} $\dashrightarrow$ \texttt{TrangThaiHangMuc}
+    \item \texttt{NghiemThu} $\dashrightarrow$ \texttt{KetQuaNghiemThu}
+    \item \texttt{PhanBo} $\dashrightarrow$ \texttt{VaiTroPhanBo}
+    \item \texttt{HopDong} $\dashrightarrow$ \texttt{DomainValidationException}, \texttt{HopDongHetHanException}
+    \item \texttt{GiaiNgan} $\dashrightarrow$ \texttt{PhuongThucThanhToan}, \texttt{TrangThaiGiaiNgan}, \texttt{DomainValidationException}
+    \item \texttt{TaiChinhController} $\dashrightarrow$ \texttt{HopDongHetHanException}, \texttt{ChuaNghiemThuDatException}, \texttt{VuotHanMucVonException}, \texttt{DuAnKhongHopLeException}, \texttt{DuLieuTrungLapException}
+    \item \texttt{ThiCongController} $\dashrightarrow$ \texttt{HopDongHetHanException}, \texttt{DuAnKhongHopLeException}
+    \item \texttt{JsonRepository<T>}, \texttt{DuAnController}, \texttt{NhanSuController} $\dashrightarrow$ \texttt{DuLieuTrungLapException}
+  \end{itemize}
+
+  \item \textbf{Giữa các phân hệ nghiệp vụ cốt lõi:}
+  \begin{itemize}[leftmargin=1.8em, itemsep=0.2em, topsep=0.2em]
+    \item Phân hệ Dự án \& Đấu thầu: \texttt{DuAn} --- \texttt{HopDong} --- \texttt{NhaThau} (Kết nối dự án với nhà thầu trúng thầu qua hợp đồng).
+    \item Phân hệ Tài chính \& Đấu thầu: \texttt{KeHoachVon} --- \texttt{GiaiNgan} --- \texttt{HopDong} (Thực thể giao dịch \texttt{GiaiNgan} liên kết chéo để đối chiếu và khấu trừ đồng thời hạn mức vốn năm của dự án với giá trị hợp đồng).
+    \item Phân hệ Thi công \& Tài chính: \texttt{GiaiNgan} $\dashrightarrow$ \texttt{NghiemThu} (Nghiệp vụ giải ngân phụ thuộc vào kết quả kiểm tra nghiệm thu đạt yêu cầu của hạng mục).
+    \item Phân hệ Báo cáo: \texttt{BaoCaoService} $\dashrightarrow$ \texttt{ChuDauTu}, \texttt{NhaThau}, \texttt{DuAn}, \texttt{HopDong}, \texttt{HangMuc}, \texttt{NghiemThu}, \texttt{GiaiNgan} (Tổng hợp dữ liệu đa phân hệ để thống kê tiến độ và giải ngân).
+  \end{itemize}
+\end{itemize}
+
+\subsection{Thiết kế chi tiết các lớp}
+
+\textbf{1. Giao diện nền tảng và Thực thi của các Thực thể}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_interfaces.pdf}
+  \caption{Sơ đồ thực thi giao diện \texttt{IEntity} và \texttt{IKiemTraHopLe}}
+\end{figure}
+
+\textbf{2. Tầng Model: Đối tác và Quản lý Dự án}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_model_doitac_duan.pdf}
+  \caption{Sơ đồ lớp Tầng Model: Đối tác và Quản lý Dự án (định nghĩa đầy đủ của \texttt{DuAn})}\label{fig:cls-duan}
+\end{figure}
+
+\textbf{3. Tầng Model: Quản lý Nhân sự và Tổ chức}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_model_nhansu.pdf}
+  \caption{Sơ đồ lớp Tầng Model: Quản lý Nhân sự và Tổ chức (\texttt{DuAn} rút gọn, xem Hình~\ref{fig:cls-duan})}
+\end{figure}
+
+\textbf{4. Tầng Model: Hợp đồng và Thi công Hiện trường}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_model_hopdong_thicong.pdf}
+  \caption{Sơ đồ lớp Tầng Model: Hợp đồng và Thi công Hiện trường (định nghĩa đầy đủ của \texttt{HopDong}, \texttt{NghiemThu})}\label{fig:cls-hopdong}
+\end{figure}
+
+\textbf{5. Tầng Model: Quản lý Vốn \& Giải ngân}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_model_von_giaingan.pdf}
+  \caption{Sơ đồ lớp Tầng Model: Quản lý Vốn \& Giải ngân (\texttt{DuAn}, \texttt{HopDong}, \texttt{NghiemThu} rút gọn, xem Hình~\ref{fig:cls-duan} và \ref{fig:cls-hopdong})}
+\end{figure}
+
+\textbf{6. Tầng Data Access và Services}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_data_services.pdf}
+  \caption{Sơ đồ lớp Tầng Data Access và Services}
+\end{figure}
+
+\textbf{7. Ngoại lệ (Custom Exceptions)}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_exceptions.pdf}
+  \caption{Sơ đồ lớp Ngoại lệ (Custom Exceptions)}
+\end{figure}
+
+\textbf{8. Tầng View}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_view.pdf}
+  \caption{Sơ đồ lớp Tầng View}
+\end{figure}
+
+\textbf{9. Tầng Controller}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{diagrams/class_controller.pdf}
+  \caption{Sơ đồ lớp Tầng Controller}
+\end{figure}
+
+\subsection{Sơ đồ tuần tự}
+
+Sau khi luồng nghiệp vụ tổng quát đã được phân tích bằng 12 sơ đồ hoạt động (Activity Diagram) ở Chương 2 và cấu trúc tĩnh của các lớp được xác định ở Mục 3.1--3.2, dưới đây là 12 sơ đồ tuần tự mô tả thứ tự gọi hàm chi tiết giữa các tầng \texttt{View} -- \texttt{Controller} -- \texttt{Service} -- \texttt{Repository} cho toàn bộ 12 Use Case (\texttt{UC-01} đến \texttt{UC-12}) của hệ thống:
+
+\textbf{1. UC-01: Chọn vai trò làm việc}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc01_chon_vai_tro.pdf}
+  \caption{Sơ đồ tuần tự UC-01: Chọn vai trò làm việc}
+\end{figure}
+
+\textbf{2. UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc02_doi_tac.pdf}
+  \caption{Sơ đồ tuần tự UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+\end{figure}
+
+\textbf{3. UC-03: Lập, cập nhật, tra cứu và xóa hồ sơ Dự án}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc03_du_an.pdf}
+  \caption{Sơ đồ tuần tự UC-03: Lập hồ sơ Dự án}
+\end{figure}
+
+\textbf{4. UC-04: Phê duyệt và chuyển trạng thái Dự án}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{diagrams/seq_uc04_phe_duyet.pdf}
+  \caption{Sơ đồ tuần tự UC-04: Phê duyệt và chuyển trạng thái Dự án}
+\end{figure}
+
+\textbf{5. UC-05: Quản lý Phòng ban, Thành viên và Phân bổ nhân sự}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc05_nhan_su.pdf}
+  \caption{Sơ đồ tuần tự UC-05: Phân bổ nhân sự vào Dự án}
+\end{figure}
+
+\textbf{6. UC-06: Ký kết và theo dõi Hợp đồng}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{diagrams/seq_uc06_ky_hop_dong.pdf}
+  \caption{Sơ đồ tuần tự UC-06: Ký kết Hợp đồng}
+\end{figure}
+
+\textbf{7. UC-07: Bóc tách Hợp đồng thành các Hạng mục}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc07_hang_muc.pdf}
+  \caption{Sơ đồ tuần tự UC-07: Bóc tách Hợp đồng thành các Hạng mục}
+\end{figure}
+
+\textbf{8. UC-08: Ghi, tra cứu Nhật ký thi công và cập nhật trạng thái Hạng mục}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc08_nhat_ky.pdf}
+  \caption{Sơ đồ tuần tự UC-08: Ghi Nhật ký thi công}
+\end{figure}
+
+\textbf{9. UC-09: Nghiệm thu Hạng mục thi công}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc09_nghiem_thu.pdf}
+  \caption{Sơ đồ tuần tự UC-09: Nghiệm thu Hạng mục thi công}
+\end{figure}
+
+\textbf{10. UC-10: Lập, điều chỉnh và xóa Kế hoạch vốn năm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc10_ke_hoach_von.pdf}
+  \caption{Sơ đồ tuần tự UC-10: Lập Kế hoạch vốn năm}
+\end{figure}
+
+\textbf{11. UC-11: Ghi nhận và cập nhật trạng thái Giải ngân}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{diagrams/seq_uc11_giai_ngan.pdf}
+  \caption{Sơ đồ tuần tự UC-11: Ghi nhận Giải ngân}
+\end{figure}
+
+\textbf{12. UC-12: Thống kê, cảnh báo và lập Báo cáo tổng hợp}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{diagrams/seq_uc12_bao_cao.pdf}
+  \caption{Sơ đồ tuần tự UC-12: Thống kê và lập Báo cáo tổng hợp}
+\end{figure}
+
+\subsection{Thiết kế cơ sở dữ liệu}
+
+Trong phạm vi học phần Lập trình hướng đối tượng, hệ thống không sử dụng hệ quản trị cơ sở dữ liệu quan hệ (DBMS) mà tổ chức lưu trữ cục bộ bằng 12 tệp JSON trong thư mục \texttt{Data/}, quản lý thống nhất qua lớp \texttt{JsonRepository<T>}. Tuy nhiên, cấu trúc dữ liệu vẫn được thiết kế theo nguyên tắc mô hình quan hệ và chuẩn hóa (tách biệt các tập thực thể, liên kết 1--N thông qua mã định danh tham chiếu và không lưu vật lý thuộc tính phái sinh \texttt{ThanhTien} trong \texttt{HangMuc} mà tính trực tiếp qua \texttt{TinhThanhTien()}).
+
+\mucnho{1. Cấu trúc 12 tệp dữ liệu JSON và liên kết tham chiếu}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.10\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|Y|}
+\hline
+\textbf{Tệp lưu trữ} & \textbf{Khóa} & \textbf{Tham chiếu} & \textbf{Thuộc tính chính và ràng buộc} \\
+\hline
+\texttt{ChuDauTu.json} & \texttt{Id} & --- & \texttt{TenDoiTac}, \texttt{MaSoThue} (duy nhất), \texttt{DiaChi}, \texttt{SoDienThoai}, \texttt{Email}, \texttt{NguoiDaiDien}. \\
+\hline
+\texttt{NhaThau.json} & \texttt{Id} & --- & Kế thừa thuộc tính đối tác và bổ sung \texttt{LinhVuc}; \texttt{MaSoThue} duy nhất. \\
+\hline
+\texttt{PhongBan.json} & \texttt{Id} & \texttt{TruongPhongId} & \texttt{TenPhong}, mã trưởng phòng tham chiếu \texttt{ThanhVien}. \\
+\hline
+\texttt{ThanhVien.json} & \texttt{Id} & \texttt{MaPhongBan} & \texttt{HoTen}, \texttt{SoDienThoai}; trực thuộc một \texttt{PhongBan}. \\
+\hline
+\texttt{DuAn.json} & \texttt{Id} & \texttt{MaChuDauTu}, \texttt{MaPhong} & \texttt{TenDuAn}, \texttt{DiaDiem}, \texttt{NgayBatDau}, \texttt{NgayKetThuc} ($\ge$ ngày bắt đầu), \texttt{TrangThai}, \texttt{TongVonDuToan} ($> 0$). \\
+\hline
+\texttt{PhanBo.json} & \texttt{Id} & \texttt{MaDuAn}, \texttt{MaThanhVien} & \texttt{VaiTro} (\texttt{VaiTroPhanBo}), \texttt{NgayBatDau}; không trùng bộ (\texttt{MaDuAn}, \texttt{MaThanhVien}, \texttt{VaiTro}). \\
+\hline
+\texttt{KeHoachVon.json} & \texttt{Id} & \texttt{MaDuAn} & \texttt{Nam}, \texttt{SoVonPhanBo} ($> 0$); duy nhất theo (\texttt{MaDuAn}, \texttt{Nam}), tổng $\le$ tổng vốn dự toán. \\
+\hline
+\texttt{HopDong.json} & \texttt{Id} & \texttt{MaDuAn}, \texttt{MaNhaThau} & \texttt{TenHopDong}, \texttt{GiaTriHopDong} ($> 0$), \texttt{NgayKy}, \texttt{NgayHetHan} ($\ge$ ngày ký). \\
+\hline
+\texttt{HangMuc.json} & \texttt{Id} & \texttt{MaHopDong} & \texttt{TenHangMuc}, \texttt{KhoiLuongDuToan} ($> 0$), \texttt{DonGiaDuToan} ($\ge 0$), \texttt{TrangThai}; \texttt{ThanhTien} được tính toán tự động. \\
+\hline
+\texttt{NhatKy.json} & \texttt{Id} & \texttt{MaHangMuc} & \texttt{NgayGhi} (trong thời hạn hợp đồng), \texttt{NoiDung}. \\
+\hline
+\texttt{NghiemThu.json} & \texttt{Id} & \texttt{MaHangMuc} & \texttt{NgayNghiemThu}, \texttt{KhoiLuongNT} ($> 0$), \texttt{HaoHut} ($\ge 0$), \texttt{KetQua}, \texttt{GhiChu}. \\
+\hline
+\texttt{GiaiNgan.json} & \texttt{Id} & \texttt{MaHopDong}, \texttt{MaKeHoachVon} & \texttt{SoTienGiaiNgan} ($> 0$), \texttt{NgayGiaiNgan}, \texttt{PhuongThucTT}, \texttt{TrangThai}, \texttt{NoiDung}. \\
+\hline
+\end{tabularx}
+}
+
+\mucnho{2. Cơ chế đảm bảo toàn vẹn dữ liệu không dùng DBMS}
+\begin{itemize}[leftmargin=1.5em]
+  \item Toàn vẹn thực thể: \texttt{JsonRepository<T>} chuẩn hóa khoảng trắng, từ chối mã rỗng và kiểm tra trùng \texttt{Id} (không phân biệt hoa thường) trước khi ghi tệp.
+  \item Toàn vẹn tham chiếu và miền giá trị: Mỗi lớp thực thể tự kiểm tra ràng buộc nội tại trong \texttt{Validate()}, còn tầng Controller kiểm tra sự tồn tại của mã tham chiếu và các điều kiện chéo (thời hạn hợp đồng, nghiệm thu đạt, hạn mức vốn).
+  \item An toàn đọc/ghi tệp: Mọi thao tác đọc và tuần tự hóa JSON trong \texttt{JsonRepository<T>} đều được đồng bộ hóa bằng khóa \texttt{lock (\_lock)} nhằm tránh xung đột ghi dữ liệu.
+\end{itemize}
+
+\subsection{Thiết kế giao diện}
+
+Giao diện người dùng được thiết kế theo mô hình dòng lệnh (Console UI) hướng tới thao tác nhanh, rõ ràng và tách bạch luồng điều hướng theo vai trò:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Bố cục phân cấp màn hình:} Gồm 3 cấp: (1) Màn hình chọn vai trò làm việc (\texttt{Lãnh đạo}, \texttt{Trưởng phòng}, \texttt{Cán bộ dự án}, \texttt{Thành viên}); (2) Menu chính chỉ hiển thị các chức năng thuộc thẩm quyền của vai trò đang chọn kèm tùy chọn đổi vai trò; (3) Menu chi tiết của từng phân hệ nghiệp vụ.
+  \item \textbf{Quy chuẩn nhập liệu và phản hồi:} Hiển thị nhãn gợi ý kèm định dạng bắt buộc (như \texttt{dd/MM/yyyy} cho ngày tháng), thông báo lỗi tức thời khi sai định dạng và cho phép bỏ trống để giữ nguyên giá trị cũ khi cập nhật.
+  \item \textbf{Trình bày dữ liệu và màu sắc:} Dữ liệu danh sách và báo cáo được trình bày dạng bảng kẻ khung bo tròn căn đều cột; phân biệt trạng thái phản hồi bằng màu sắc (xanh lá cho thành công, vàng cho cảnh báo, đỏ cho lỗi).
+\end{itemize}
+
+\subsection{Kết luận}
+
+Chương này đã hoàn thiện thiết kế tổng thể và thiết kế chi tiết cho Hệ thống thông tin quản lý dự án đầu tư công theo kiến trúc MVC. Các lớp thực thể, giao diện, ngoại lệ, dịch vụ và bộ điều khiển đã được mô hình hóa rõ ràng thông qua hệ thống 9 sơ đồ lớp theo từng tầng, 12 sơ đồ tuần tự bám sát luồng gọi hàm thực tế, cấu trúc lưu trữ 12 tệp JSON cùng cơ chế kiểm soát toàn vẹn không dùng hệ quản trị cơ sở dữ liệu và quy chuẩn giao diện dòng lệnh Console. Bản thiết kế này là cơ sở trực tiếp để triển khai cài đặt mã nguồn và kiểm thử ở các chương tiếp theo.

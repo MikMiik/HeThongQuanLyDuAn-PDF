@@ -1,0 +1,269 @@
+\section{Khảo sát và xác định yêu cầu}
+
+\subsection{Mục tiêu và ý nghĩa của hệ thống}
+
+\subsubsection{Lý do cần xây dựng hệ thống}
+
+Trong bối cảnh số lượng dự án đầu tư công ngày càng tăng, mỗi dự án thường kéo dài nhiều năm và gồm nhiều hợp đồng, hạng mục. Công tác quản lý tại nhiều đơn vị vẫn thực hiện thủ công hoặc bán thủ công, như lưu hồ sơ giấy và sử dụng các tệp bảng tính riêng lẻ. Cách làm này khiến dữ liệu phân tán, trùng lặp, thiếu đồng bộ và khó kiểm soát tính chính xác. Đặc biệt, khi quy mô dự án và số lượng hồ sơ gia tăng, việc tra cứu, đối chiếu thông tin giữa các bộ phận trở nên tốn thời gian, dễ phát sinh sai sót và làm giảm hiệu quả công tác điều hành, giám sát của cơ quan quản lý.
+
+Các nghiệp vụ lập kế hoạch vốn, nghiệm thu hạng mục và giải ngân cho nhà thầu thường phải qua nhiều bước trung gian giữa các phòng ban, tốn thời gian và dễ phát sinh sai sót. Do vốn đầu tư công là vốn ngân sách, mỗi khoản chi cần nằm trong kế hoạch vốn được duyệt, thuộc hợp đồng hợp lệ và gắn với khối lượng đã nghiệm thu đạt yêu cầu. Nếu các điều kiện này chỉ được kiểm tra thủ công, nguy cơ giải ngân vượt hạn mức hoặc khi chưa đủ căn cứ là khó tránh khỏi. Bên cạnh đó, yêu cầu về minh bạch và trách nhiệm giải trình ngày càng được siết chặt, đòi hỏi dữ liệu phải sẵn sàng cho công tác thanh tra, kiểm toán và báo cáo định kỳ.
+
+Vì vậy, cần xây dựng một hệ thống thông tin thống nhất để chuẩn hóa dữ liệu, tự động hóa quy trình nghiệp vụ, nâng cao hiệu quả quản lý và hỗ trợ tra cứu, thống kê, báo cáo. Hệ thống cần bảo đảm tính nhất quán của dữ liệu xuyên suốt vòng đời dự án, đồng thời tăng cường khả năng kiểm soát và minh bạch trong quản lý vốn đầu tư công.
+
+\subsubsection{Ý nghĩa thực tiễn trong công tác quản lý}
+
+Thứ nhất, hệ thống chuẩn hóa và quản lý tập trung toàn bộ dữ liệu về chủ đầu tư, dự án, nhà thầu, hợp đồng, hạng mục, kế hoạch vốn, giải ngân và nhân sự. Nhờ có một nguồn dữ liệu thống nhất, tình trạng trùng lặp và sai sót thông tin được hạn chế đáng kể. Đồng thời, việc chuẩn hóa dữ liệu còn tạo điều kiện thuận lợi cho công tác tra cứu góp phần nâng cao tính minh bạch và hiệu quả trong quản lý dự án.
+
+Thứ hai, hệ thống giúp kiểm soát chặt chẽ dòng tiền theo chuỗi kế hoạch vốn, nghiệm thu và giải ngân. Mỗi khoản chi đều có căn cứ rõ ràng và có thể giải trình khi cần thiết, góp phần bảo đảm tuân thủ quy định về quản lý vốn đầu tư công.
+
+Thứ ba, hệ thống cho phép theo dõi sát tiến độ thi công và tình hình giải ngân, đồng thời đưa ra cảnh báo đối với các hợp đồng quá hạn hoặc sắp hết hạn và chặn kịp thời các khoản giải ngân vượt hạn mức. Nhờ vậy, đơn vị quản lý có thể chủ động xử lý trước khi vấn đề phát sinh.
+
+Cuối cùng, hệ thống cung cấp kịp thời các báo cáo, thống kê như tiến độ giải ngân, danh sách hạng mục không đạt, cảnh báo hợp đồng quá hạn và tỷ lệ hoàn thành theo nhà thầu. Đây là cơ sở quan trọng để lãnh đạo đưa ra quyết định chính xác và nhanh chóng, đồng thời nâng cao hiệu quả công tác chỉ đạo, điều hành.
+
+\subsection{Mô tả hệ thống hiện tại (AS-IS)}
+
+\subsubsection{Cách thức quản lý hiện nay}
+
+\textbf{Hình thức quản lý:} hồ sơ dự án và hợp đồng được lưu dưới dạng bản giấy hoặc tệp bảng tính riêng lẻ, việc cập nhật chủ yếu thực hiện thủ công. Kế hoạch vốn và giải ngân được Phòng Tài chính tổng hợp trên bảng tính và đối chiếu với hợp đồng, biên bản nghiệm thu. Cán bộ giám sát ghi nhật ký thi công vào sổ giấy; biên bản nghiệm thu được lập trên giấy và chuyển giữa các phòng ban.
+
+\textbf{Các bên tham gia:}
+\begin{itemize}[leftmargin=1.5em]
+  \item Lãnh đạo phê duyệt dự án, quyết định điều chỉnh, tạm dừng hoặc đóng dự án và phân công nhân sự.
+  \item Ban quản lý dự án, Trưởng phòng và Cán bộ dự án điều phối chung, quản lý hồ sơ dự án, hợp đồng, hạng mục và theo dõi thi công.
+  \item Phòng Kỹ thuật giám sát thi công và lập biên bản nghiệm thu.
+  \item Phòng Tài chính lập kế hoạch vốn năm và thực hiện giải ngân.
+  \item Quản trị viên cấp tài khoản và hỗ trợ kỹ thuật.
+  \item Chủ đầu tư chịu trách nhiệm pháp lý về vốn; nhà thầu thực hiện theo hợp đồng.
+\end{itemize}
+
+Các bên chủ yếu phối hợp bằng cách trao đổi hồ sơ và tệp, chưa có phần mềm thống nhất hỗ trợ các nghiệp vụ liên quan.
+
+\textbf{Cách thức lưu trữ dữ liệu:} dữ liệu được lưu rải rác trong hồ sơ giấy và các tệp bảng tính theo từng phòng ban, từng năm. Chưa có chuẩn chung về mã dự án, mã hợp đồng và mã hạng mục nên khó đối chiếu giữa các phòng ban, gây khó khăn cho việc tổng hợp và làm tăng nguy cơ sai sót, trùng lặp thông tin.
+
+\subsubsection{Quy trình nghiệp vụ hiện tại}
+
+\textbf{Quản lý hồ sơ dự án và hợp đồng:} sau khi dự án được duyệt, thông tin được nhập vào hồ sơ giấy hoặc bảng tính của phòng phụ trách. Chủ đầu tư chọn nhà thầu, ký hợp đồng và lưu bản gốc; hợp đồng được chia thành các hạng mục thi công. Khi có thay đổi về thời gian, giá trị hoặc nhân sự, phòng phụ trách chỉnh sửa thủ công và thông báo qua văn bản. Quy trình này phụ thuộc nhiều vào thao tác cá nhân, gây khó khăn cho việc cập nhật đồng bộ và tra cứu nhanh.
+
+\textbf{Kế hoạch vốn và giải ngân:} Phòng Tài chính lập kế hoạch vốn năm cho từng dự án trên bảng tính. Khi nhà thầu đề nghị thanh toán, kế toán đối chiếu thủ công với giá trị hợp đồng, biên bản nghiệm thu và hạn mức vốn năm. Sau khi đối chiếu, kế toán thực hiện giải ngân và cập nhật số liệu vào bảng tính. Cách xử lý này có thể làm quy trình chậm, khó kiểm soát khi số lượng hợp đồng lớn và tăng nguy cơ giải ngân vượt hạn mức.
+
+\textbf{Thi công, nghiệm thu và báo cáo:} cán bộ giám sát ghi nhật ký thi công hằng ngày vào sổ giấy rồi tổng hợp gửi Ban quản lý. Phòng Kỹ thuật lập biên bản nghiệm thu giấy cho từng hạng mục và chuyển sang Phòng Tài chính. Cuối tuần, tháng hoặc quý, các phòng tổng hợp số liệu; Ban quản lý ghép thành báo cáo chung gửi lãnh đạo. Quy trình tiềm ẩn rủi ro sai lệch dữ liệu, thiếu kịp thời và thiếu minh bạch.
+
+\subsection{Nhược điểm của hệ thống hiện tại}
+\begin{enumerate}[leftmargin=1.8em]
+  \item Dữ liệu dự án dễ trùng lặp và thiếu nhất quán do lưu ở nhiều tệp, nhiều phiên bản; khó xác định dữ liệu nào đúng hoặc mới nhất.
+  \item Việc nhập liệu thủ công và lặp lại qua nhiều khâu như hồ sơ dự án, hợp đồng, nghiệm thu và giải ngân dễ phát sinh sai sót.
+  \item Kiểm soát giải ngân hạn chế vì hạn mức vốn năm, giá trị còn lại của hợp đồng và kết quả nghiệm thu đều phải kiểm tra thủ công.
+  \item Chưa có cảnh báo tự động về hợp đồng sắp hết hạn, dự án chậm tiến độ hoặc chi phí vượt dự toán nên vấn đề thường được phát hiện muộn.
+  \item Chưa có cơ chế phân quyền rõ ràng; người có quyền truy cập tệp có thể sửa dữ liệu mà không để lại dấu vết.
+  \item Tổng hợp báo cáo chậm và thiếu linh hoạt; khi cần thống kê theo dự án, phòng ban hoặc năm thường phải lọc và tổng hợp lại từ đầu.
+\end{enumerate}
+
+\subsection{Đề xuất hệ thống mới (TO-BE)}
+
+\subsubsection{Mục tiêu hệ thống mới}
+
+Hệ thống cần hỗ trợ quản lý các nhóm thông tin nghiệp vụ về tổ chức và nhân sự, đối tác, dự án và hợp đồng, kế hoạch vốn, thi công, nghiệm thu và giải ngân. Thông tin dự án, hợp đồng, hạng mục và kế hoạch vốn cần được nhận diện thống nhất để hỗ trợ đối chiếu và tra cứu.
+
+Hệ thống kiểm soát vòng đời dự án theo 8 trạng thái: Chuẩn bị, Đề xuất, Lập kế hoạch, Phê duyệt, Đang thực hiện, Tạm dừng, Hoàn thành và Đóng dự án. Đồng thời, hệ thống kiểm tra chặt chẽ các điều kiện giải ngân nhằm hạn chế sai sót trong quá trình thanh toán.
+
+Mối liên kết giữa dự án, hợp đồng, hạng mục và kế hoạch vốn được quản lý nhất quán, bảo đảm dữ liệu xuyên suốt từ khâu lập kế hoạch đến khi kết thúc dự án và tránh tình trạng thông tin rời rạc, mâu thuẫn giữa các bộ phận.
+
+\subsubsection{Lợi ích hệ thống mới mang lại}
+
+Hệ thống giúp giảm thao tác thủ công nhờ nhập dữ liệu một lần và sử dụng cho nhiều nghiệp vụ; tăng độ chính xác của dữ liệu vốn, hợp đồng và tiến độ; hỗ trợ tra cứu theo mã, tên dự án, chủ đầu tư, nhà thầu, trạng thái và năm thực hiện; tự động lập và hiển thị báo cáo thống kê theo mẫu.
+
+Lãnh đạo có thể theo dõi tình hình chung và xử lý phê duyệt thuận tiện hơn; Trưởng phòng và Cán bộ dự án giảm khối lượng tổng hợp, kiểm tra; Thành viên dễ nắm công việc được giao.
+
+Nhờ dữ liệu được tổ chức tập trung và chuẩn hóa, hệ thống tạo điều kiện thuận lợi cho việc truy xuất lịch sử biến động của từng dự án, hợp đồng. Tạo nền tảng dữ liệu ổn định để sẵn sàng tích hợp, chia sẻ với các hệ thống cơ sở dữ liệu khác trong tương lai.
+
+\subsubsection{Quy trình nghiệp vụ hệ thống mới (TO-BE)}
+
+\textbf{Khởi tạo, phê duyệt dự án và bố trí nguồn lực:} người dùng chọn vai trò làm việc (\textbf{RB-1}) và chỉ thao tác trong phạm vi thẩm quyền được cấp. Trưởng phòng lập hồ sơ dự án gắn với Chủ đầu tư và Phòng ban quản lý; Lãnh đạo phê duyệt và chuyển trạng thái dự án tuần tự theo vòng đời 8 trạng thái (\textbf{RB-8}), đồng thời quản lý phòng ban, thành viên và phân bổ nhân sự vào dự án. Trưởng phòng lập và điều chỉnh kế hoạch vốn theo từng năm bảo đảm tổng vốn phân bổ không vượt tổng vốn dự toán.
+
+\textbf{Đấu thầu, ký kết hợp đồng và thi công:} Trưởng phòng quản lý danh mục Chủ đầu tư, Nhà thầu và ký kết hợp đồng khi dự án ở trạng thái \texttt{PheDuyet} hoặc \texttt{DangThucHien} (\textbf{RB-2}) với tổng giá trị hợp đồng không vượt tổng vốn dự toán. Cán bộ dự án bóc tách hợp đồng thành các hạng mục thi công (tổng thành tiền không vượt giá trị hợp đồng). Thành viên ghi nhật ký thi công hằng ngày và cập nhật trạng thái hạng mục; Cán bộ dự án lập biên bản nghiệm thu (\texttt{Dat} hoặc \texttt{KhongDat}).
+
+\textbf{Giải ngân và báo cáo tổng hợp:} Cán bộ dự án ghi nhận các đợt giải ngân gắn với hợp đồng và kế hoạch vốn năm; hệ thống tự động kiểm tra điều kiện có ít nhất một biên bản nghiệm thu đạt (\textbf{RB-3}), tổng giải ngân không vượt giá trị hợp đồng và không vượt hạn mức kế hoạch vốn năm, đồng thời theo dõi trạng thái giao dịch. Lãnh đạo và Trưởng phòng trích xuất trực tiếp 6 bảng báo cáo thống kê và cảnh báo tự động từ dữ liệu tập trung.
+
+\subsection{Bảng so sánh AS-IS và TO-BE}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.21\textwidth}|Y|Y|}
+\hline
+\textbf{Tiêu chí} & \textbf{AS-IS (hiện tại)} & \textbf{TO-BE (đề xuất)} \\
+\hline
+Lưu trữ dữ liệu & Hồ sơ giấy, bảng tính rời rạc theo phòng ban & Lưu trữ tệp JSON thống nhất theo cấu trúc thư mục \texttt{Data/} \\
+\hline
+Mã định danh & Chưa có chuẩn chung & Mã duy nhất cho dự án, hợp đồng và hạng mục \\
+\hline
+Kiểm soát giải ngân & Đối chiếu thủ công, dễ bỏ sót & Tự kiểm tra hạn mức vốn, giá trị hợp đồng và nghiệm thu đạt \\
+\hline
+Theo dõi tiến độ & Tổng hợp thủ công theo tuần, tháng & Cập nhật từ nhật ký, so sánh kế hoạch với thực tế \\
+\hline
+Cảnh báo & Gần như chưa có & Cảnh báo hợp đồng quá hạn/sắp hết hạn; chặn giải ngân vượt hạn mức \\
+\hline
+Báo cáo, thống kê & Chậm, phải tổng hợp lại & Tự động, theo nhiều tiêu chí, hiển thị trực quan dạng bảng \\
+\hline
+Đánh giá nhà thầu và nhân sự & Thiếu dữ liệu lịch sử & Dựa trên dữ liệu thực hiện hợp đồng và phân bổ \\
+\hline
+\end{tabularx}
+}
+
+
+\subsection{Xác định tác nhân (Actor) và các bên liên quan (Stakeholder)}
+
+Hệ thống được thiết kế để áp dụng trong một cơ quan quản lý dự án đầu tư công, phục vụ bốn nhóm tác nhân (Actor) với thẩm quyền tách bạch theo từng vai trò:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Lãnh đạo:} Phê duyệt, tạm dừng hoặc đóng dự án; quản lý cơ cấu phòng ban, thành viên và phân bổ nhân sự vào dự án; khai thác các báo cáo tổng hợp và cảnh báo điều hành.
+  \item \textbf{Trưởng phòng:} Quản lý danh mục đối tác (Chủ đầu tư, Nhà thầu); lập, cập nhật và tra cứu hồ sơ dự án; ký kết và theo dõi hợp đồng; lập và điều chỉnh kế hoạch vốn năm; khai thác các báo cáo thống kê.
+  \item \textbf{Cán bộ dự án:} Bóc tách hạng mục thi công từ hợp đồng; lập biên bản nghiệm thu hạng mục; ghi nhận và cập nhật trạng thái các đợt giải ngân; tra cứu thông tin dự án và hợp đồng phục vụ theo dõi.
+  \item \textbf{Thành viên:} Ghi nhật ký thi công hiện trường hằng ngày, xem lại nhật ký và cập nhật trạng thái thực hiện các hạng mục được phân công.
+\end{itemize}
+
+Ngoài ra, hệ thống còn quản lý dữ liệu hai bên liên quan (Stakeholder) là \textbf{Chủ đầu tư} và \textbf{Nhà thầu} nhằm phục vụ lưu trữ, đối chiếu và kiểm tra, nhưng họ không trực tiếp thao tác trên hệ thống.
+
+\subsection{Phạm vi hệ thống (SCOPE)}
+
+\subsubsection{Chức năng trong phạm vi}
+
+\textbf{Nhóm chức năng chung:}
+\begin{itemize}[leftmargin=1.5em]
+  \item Chọn một trong các vai trò làm việc khi vận hành để giới hạn chức năng theo thẩm quyền.
+  \item Khởi tạo, cập nhật và quản lý danh sách các đối tượng nghiệp vụ một cách có tổ chức.
+  \item Kiểm tra tính hợp lệ và thực thi các quy tắc ràng buộc logic trước khi ghi nhận vào hệ thống.
+  \item Hỗ trợ tìm kiếm, lọc và tổng hợp báo cáo theo nhiều tiêu chí khác nhau.
+\end{itemize}
+
+\textbf{Nhóm chức năng nghiệp vụ:}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Quản lý dự án:} Khởi tạo dự án, cập nhật thông tin, chuyển đổi trạng thái và tra cứu danh sách dự án.
+  \item \textbf{Quản lý vốn:} Lập kế hoạch vốn theo năm, ghi nhận các đợt giải ngân, tự động tính toán và đối chiếu giữa hạn mức được duyệt và số tiền thực tế đã giải ngân.
+  \item \textbf{Quản lý đấu thầu và hợp đồng:} Quản lý danh mục nhà thầu, ghi nhận kết quả lựa chọn, theo dõi giá trị và thời hạn hợp đồng, phân rã hợp đồng thành các hạng mục thi công.
+  \item \textbf{Quản lý thi công:} Ghi nhận nhật ký thi công, lập biên bản nghiệm thu theo khối lượng dự toán và cập nhật trạng thái hoàn thành hạng mục.
+  \item \textbf{Quản lý nhân sự dự án:} Quản lý danh sách thành viên tham gia, phân công nhiệm vụ và vai trò theo từng giai đoạn của dự án.
+  \item \textbf{Báo cáo và thống kê:} Tổng hợp và hiển thị 6 loại báo cáo về vốn theo chủ đầu tư, giải ngân theo quý, tiến độ giải ngân theo dự án, hạng mục nghiệm thu không đạt, tỷ lệ hoàn thành theo nhà thầu và cảnh báo hợp đồng quá hạn.
+\end{itemize}
+
+\subsubsection{Chức năng ngoài phạm vi}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Đấu thầu chi tiết:} không thực hiện quy trình đấu thầu trên Hệ thống đấu thầu quốc gia; hệ thống chỉ lưu kết quả lựa chọn nhà thầu và hợp đồng đã ký.
+  \item \textbf{Kế toán và thanh toán:} không hạch toán kế toán đầy đủ, không kết nối trực tiếp với ngân hàng hoặc Kho bạc; hệ thống chỉ ghi nhận đợt giải ngân theo hợp đồng và nghiệm thu.
+  \item \textbf{Nhân sự và tiền lương:} không quản lý tiền lương, chấm công và hồ sơ nhân sự chi tiết; chỉ quản lý thành viên tham gia dự án và vai trò tương ứng.
+  \item \textbf{Bản vẽ kỹ thuật:} không quản lý bản vẽ thiết kế công trình; hồ sơ kỹ thuật được lưu ngoài hệ thống.
+  \item \textbf{Xác thực tài khoản và sao lưu ngoài:} không cài đặt đăng nhập mật khẩu, quản lý tài khoản hay sao lưu, nhập xuất tệp Excel/CSV; cơ chế phân quyền được thực hiện thông qua bước chọn vai trò làm việc.
+\end{itemize}
+
+\subsection{Ràng buộc nghiệp vụ}
+
+\textbf{Các ràng buộc hệ thống:}
+
+Hệ thống được vận hành theo các quy tắc nghiệp vụ chặt chẽ nhằm đảm bảo thông tin dự án luôn chính xác, nhất quán và tuân thủ quy trình quản lý vốn đầu tư công. Trước hết, hệ thống chỉ tập trung vào các nghiệp vụ đã xác định trong phạm vi dự án, không mở rộng sang các nghiệp vụ ngoài yêu cầu.
+
+Thông tin về số tiền, đơn giá, khối lượng và thời gian cần đáp ứng các quy định nghiệp vụ. Mã dự án, hợp đồng và hạng mục cần phân biệt rõ ràng để tránh trùng lặp hồ sơ.
+
+Bên cạnh đó, các dữ liệu có liên quan đến nhau không thể bị xóa tùy tiện nếu vẫn còn phát sinh nghiệp vụ phụ thuộc: không thể xóa phòng ban khi vẫn còn thành viên hoặc dự án trực thuộc; không thể xóa dự án khi đã có hợp đồng, kế hoạch vốn hoặc nhân sự tham gia; và không thể xóa hợp đồng khi đã có hạng mục hoặc đợt giải ngân đi kèm.
+
+Vòng đời dự án phải tuân thủ đúng trình tự gồm 8 trạng thái: Chuẩn bị, Đề xuất, Lập kế hoạch, Phê duyệt, Đang thực hiện, Tạm dừng, Hoàn thành và Đóng dự án. Hệ thống không cho phép bỏ qua bước phê duyệt hoặc quay ngược trạng thái, ngoại trừ dự án Tạm dừng được tiếp tục về Đang thực hiện; dự án Hoàn thành chỉ được chuyển sang Đóng dự án. Dự án đã hoàn thành hoặc đã đóng không được chỉnh sửa, và dự án đang tạm dừng hoặc đã hoàn thành sẽ không phát sinh thêm nhật ký thi công, nghiệm thu hay giải ngân mới.
+
+Đối với nghiệp vụ tài chính, mọi khoản giải ngân chỉ được chấp nhận khi dự án đang thực hiện hoặc đã phê duyệt, hợp đồng còn hiệu lực, có hạng mục thuộc hợp đồng đã nghiệm thu đạt yêu cầu, và số tiền giải ngân không vượt quá giá trị còn lại của hợp đồng cũng như hạn mức kế hoạch vốn năm. Mọi giao dịch giải ngân hợp lệ (không ở trạng thái lỗi) đều được tính vào tổng đã giải ngân của hợp đồng và kế hoạch vốn.
+
+Các quy tắc nghiệp vụ cần được phổ biến rõ ràng để người thực hiện có thể phát hiện và điều chỉnh sai sót kịp thời.
+
+
+\subsection{Mô tả về chức năng}
+
+Từ các nhu cầu khảo sát, có thể xác định các nhóm chức năng nghiệp vụ cần được hệ thống hỗ trợ, gồm:
+
+\noindent\textbf{Phân hệ Quản lý dự án}
+\begin{itemize}[leftmargin=1.5em]
+  \item Lập, cập nhật và tra cứu hồ sơ dự án (tên dự án, chủ đầu tư, phòng ban quản lý, thời gian thực hiện, địa điểm, tổng vốn dự toán) theo nhiều tiêu chí.
+  \item Hỗ trợ Lãnh đạo xem xét, phê duyệt và theo dõi quá trình chuyển tiếp giữa các giai đoạn của dự án theo quy trình đã thống nhất.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Quản lý vốn}
+\begin{itemize}[leftmargin=1.5em]
+  \item Lập và điều chỉnh kế hoạch vốn theo từng năm ngân sách cho từng dự án, làm cơ sở kiểm soát hạn mức chi.
+  \item Ghi nhận và cập nhật trạng thái các đợt giải ngân theo tiến độ thực tế, tự động đối chiếu hạn mức vốn năm khả dụng, giá trị còn lại của hợp đồng và điều kiện nghiệm thu đạt.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Quản lý đấu thầu và hợp đồng}
+\begin{itemize}[leftmargin=1.5em]
+  \item Quản lý danh mục đối tác gồm Chủ đầu tư và Nhà thầu (mã số thuế, thông tin liên hệ, người đại diện, lĩnh vực hoạt động).
+  \item Ký kết, cập nhật và theo dõi hợp đồng thi công giữa dự án đã phê duyệt và nhà thầu trúng thầu; kiểm tra và cảnh báo các hợp đồng sắp hết hạn hoặc quá hạn.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Quản lý thi công}
+\begin{itemize}[leftmargin=1.5em]
+  \item Bóc tách hợp đồng thành các hạng mục thi công cụ thể (khối lượng dự toán, đơn giá dự toán, thành tiền) và cập nhật trạng thái thực hiện hạng mục.
+  \item Ghi nhận nhật ký thi công hằng ngày theo từng hạng mục để theo dõi diễn biến hiện trường.
+  \item Lập biên bản nghiệm thu hạng mục (khối lượng nghiệm thu, hao hụt, kết quả đạt hoặc không đạt), làm căn cứ pháp lý cho nghiệp vụ giải ngân.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Quản lý nhân sự}
+\begin{itemize}[leftmargin=1.5em]
+  \item Quản lý danh mục phòng ban và hồ sơ thành viên trực thuộc.
+  \item Phân bổ thành viên tham gia vào dự án theo vai trò chuyên môn và thời gian bắt đầu tham gia.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Báo cáo và thống kê}
+\begin{itemize}[leftmargin=1.5em]
+  \item Thống kê tổng vốn đầu tư theo Chủ đầu tư, tình hình giải ngân theo quý và tiến độ giải ngân từng dự án.
+  \item Tổng hợp danh sách hạng mục nghiệm thu không đạt, đánh giá tỷ lệ hoàn thành của nhà thầu và cảnh báo hợp đồng quá hạn.
+\end{itemize}
+
+\subsection{Khảo sát dữ liệu nghiệp vụ}
+
+\subsubsection{Nhóm dữ liệu cần quản lý}
+
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.38\textwidth}|Y|}
+\hline
+\textbf{Nhóm dữ liệu} & \textbf{Thông tin nghiệp vụ} & \textbf{Vai trò} \\
+\hline
+Tổ chức và nhân sự & Cơ cấu phòng ban, thông tin thành viên và việc phân công vào dự án & Mô tả cơ cấu đơn vị, nhân sự và phân công vào dự án \\
+\hline
+Đối tác & Thông tin về chủ đầu tư và nhà thầu & Lưu thông tin bên đầu tư và bên thi công \\
+\hline
+Dự án và hợp đồng & Thông tin dự án, hợp đồng và các phần việc thi công & Quản lý hồ sơ dự án, hợp đồng và các phần việc thi công \\
+\hline
+Tài chính & Kế hoạch vốn và các đợt giải ngân & Theo dõi hạn mức vốn năm và các đợt thanh toán \\
+\hline
+Hiện trường & Diễn biến thi công và kết quả nghiệm thu & Ghi diễn biến thi công và kết quả nghiệm thu \\
+\hline
+\end{tabularx}
+
+\subsubsection{Nguồn tạo và cập nhật dữ liệu}
+
+Dữ liệu nghiệp vụ trong hệ thống được hình thành và bổ sung từ bốn nguồn phát sinh chính, tương ứng với luồng thông tin do từng vai trò cung cấp:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Nguồn dữ liệu điều hành (từ Lãnh đạo):} Phát sinh từ các quyết định phê duyệt, tạm dừng hoặc đóng dự án; cùng dữ liệu cơ cấu phòng ban, thông tin thành viên và danh sách phân công nhân sự.
+  \item \textbf{Nguồn dữ liệu chuẩn bị và kế hoạch (từ Trưởng phòng):} Phát sinh từ hồ sơ của chủ đầu tư, nhà thầu, dự án, hợp đồng và chỉ tiêu kế hoạch vốn hằng năm.
+  \item \textbf{Nguồn dữ liệu triển khai và tài chính (từ Cán bộ dự án):} Phát sinh từ thông tin về hạng mục thi công, kết quả nghiệm thu kỹ thuật và chứng từ đề nghị, xác nhận giải ngân.
+  \item \textbf{Nguồn dữ liệu hiện trường (từ Thành viên):} Phát sinh hằng ngày từ ghi chép nhật ký thi công và thông tin cập nhật tiến độ thực hiện từng hạng mục.
+\end{itemize}
+
+\subsubsection{Quy tắc dữ liệu nghiệp vụ chính}
+
+Hệ thống chỉ cho phép ký kết hợp đồng và thực hiện giải ngân đối với những dự án đã được Lãnh đạo phê duyệt. Mọi giao dịch tài chính chỉ được phát sinh khi dự án đã hội đủ điều kiện pháp lý theo quy định.
+
+Mỗi kế hoạch vốn bắt buộc phải thuộc về một dự án cụ thể và được gắn với một năm tài chính xác định. Mỗi đợt giải ngân phải gắn liền với một hợp đồng và tương ứng với một kế hoạch vốn đã được phê duyệt trước đó.
+
+Số tiền giải ngân không được vượt quá giá trị còn lại của hợp đồng và phải nằm trong hạn mức vốn khả dụng của năm tài chính. Giao dịch giải ngân chỉ được thực hiện khi hạng mục tương ứng đã có kết quả nghiệm thu đạt yêu cầu.
+
+Tổng giá trị các hợp đồng đã ký kết của một dự án không được vượt quá tổng mức đầu tư của dự án đã được phê duyệt. Khối lượng nghiệm thu của một hạng mục không được vượt quá khối lượng dự toán của hạng mục đó.
+
+Một dự án chỉ có thể chuyển sang trạng thái Hoàn thành khi toàn bộ các hạng mục thuộc dự án đã được nghiệm thu đạt yêu cầu. Dự án đang ở trạng thái Tạm dừng sẽ không được phép phát sinh thêm nhật ký thi công, nghiệm thu hay đợt giải ngân mới.
+
+Mỗi thành viên bắt buộc phải trực thuộc một phòng ban cụ thể. Mỗi dự án phải gắn liền với một chủ đầu tư và chịu sự giám sát của một phòng ban chuyên trách. Mỗi hợp đồng được ký kết giữa một dự án cụ thể với một nhà thầu trúng thầu.
+
+Các mã định danh như mã dự án, mã hợp đồng và mã hạng mục phải là duy nhất trong toàn hệ thống. Một thành viên có thể tham gia nhiều dự án; mỗi dự án có thể có nhiều thành viên tham gia.
+
+\subsubsection{Ước lượng khối lượng và tần suất dữ liệu}
+
+Quy mô dữ liệu dự kiến ở mức vài trăm dự án, trong đó số hợp đồng và hạng mục lớn hơn nhiều lần. Nhật ký thi công phát sinh hằng ngày nên có khối lượng lớn nhất. Giải ngân và nghiệm thu phát sinh theo đợt, thường tập trung vào cuối quý và cuối năm; kế hoạch vốn được lập theo năm. Các danh mục như phòng ban, chủ đầu tư và nhà thầu ít thay đổi. Báo cáo tổng hợp được lập theo tuần, tháng, quý và năm. Những đặc điểm này là cơ sở để lựa chọn phương án lưu trữ, tổ chức dữ liệu và tối ưu tra cứu ở giai đoạn thiết kế.
+
+\subsection{Tổng kết khảo sát}
+
+Qua khảo sát, nhóm đã xác định mục tiêu và ý nghĩa của hệ thống, hiện trạng quản lý thủ công cùng các nhược điểm, đề xuất hệ thống mới, phạm vi, các ràng buộc nghiệp vụ, yêu cầu chức năng và các nhóm dữ liệu cần quản lý. Hệ thống phục vụ bốn nhóm vai trò người dùng với thẩm quyền tách bạch thông qua cơ chế chọn vai trò khi vận hành; phạm vi tập trung vào quản lý dự án, vốn, hợp đồng, thi công, nghiệm thu và giải ngân. Các yêu cầu chức năng cùng các nhóm dữ liệu nghiệp vụ là cơ sở để chuyển sang giai đoạn phân tích hệ thống.
+
+
+

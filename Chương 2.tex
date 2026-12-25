@@ -1,0 +1,683 @@
+\section{Phân tích hệ thống}
+
+\subsection{Mục tiêu phân tích}
+
+\subsubsection{Giả định và ràng buộc}
+
+\noindent\textbf{Các giả định:}
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{GĐ-1:} Dữ liệu đầu vào được hệ thống kiểm tra các điều kiện ràng buộc tự động trước khi lưu trữ. Trong trường hợp dữ liệu không hợp lệ, hệ thống sẽ tự động từ chối và thông báo nguyên nhân cụ thể.
+    
+    \item \textbf{GĐ-2:} Dữ liệu của các thực thể nghiệp vụ được liên kết chặt chẽ với nhau thông qua mã định danh tham chiếu, bảo đảm tính toàn vẹn dữ liệu giữa các phân hệ.
+    
+    \item \textbf{GĐ-3:} Mọi trường dữ liệu cốt lõi (như ngày tháng, số tiền, trạng thái) đều được chuẩn hóa về kiểu dữ liệu phù hợp để đảm bảo các phép tính toán và truy vấn sau này luôn chính xác.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\textbf{Các ràng buộc hệ thống:}
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{RB-1 Giới hạn phạm vi:} Hệ thống chỉ triển khai các chức năng thuộc phạm vi đã xác định, không xây dựng thêm chức năng nằm ngoài yêu cầu nhằm đảm bảo tính nhất quán nghiệp vụ.
+    
+    \item \textbf{RB-2 Vòng đời dữ liệu:} Trạng thái của các đối tượng được kiểm soát chặt chẽ thông qua các ràng buộc logic, ngăn chặn việc thay đổi trạng thái không hợp lệ. Trạng thái chỉ được thay đổi tuần tự theo đúng quy trình nghiệp vụ định trước; hệ thống chặn và thông báo lỗi nếu phát hiện sai luồng chuyển đổi.
+    
+    \item \textbf{RB-3 Điều kiện giải ngân:} Các bản ghi giải ngân chỉ được phép ghi nhận khi có sự tham chiếu hợp lệ đến hồ sơ nghiệm thu đạt yêu cầu tương ứng và nằm trong hạn mức vốn khả dụng. Hệ thống sẽ chặn các bản ghi giải ngân nếu không đáp ứng đủ điều kiện.
+    
+    \item \textbf{RB-4 Kiểm tra dữ liệu đầu vào:} Dữ liệu phải tuân thủ các ràng buộc toàn vẹn ngay từ bước khởi tạo và cập nhật, đảm bảo không có dữ liệu rác hoặc sai lệch. Các quy tắc kiểm tra bao gồm: không để trống trường bắt buộc, đúng định dạng, số tiền lớn hơn 0, ngày kết thúc lớn hơn hoặc bằng ngày bắt đầu.
+    
+    \item \textbf{RB-5 Tính duy nhất và hợp lệ của mã:} Các trường dữ liệu định danh được thiết lập ràng buộc duy nhất để tránh trùng lặp trên toàn hệ thống. Hệ thống tự động kiểm tra trước khi lưu bất kỳ đối tượng mới nào và từ chối nếu phát hiện trùng lặp, kể cả khi so sánh không phân biệt hoa thường.
+    
+    \item \textbf{RB-6 Ràng buộc thời gian:} Các trường ngày kết thúc không được nhỏ hơn ngày bắt đầu; ngày phát sinh nghiệm thu, nhật ký hoặc giải ngân phải phù hợp với thời hạn hiệu lực của hợp đồng và dự án tương ứng.
+
+    \item \textbf{RB-7 Toàn vẹn tham chiếu:} Đối tượng được tham chiếu phải tồn tại trong hệ thống. Hệ thống chặn thao tác xóa nếu vẫn còn đối tượng khác tham chiếu tới, chẳng hạn như không thể xóa dự án nếu vẫn còn hợp đồng, kế hoạch vốn hoặc phân bổ nhân sự thuộc dự án đó.
+
+    \item \textbf{RB-8 Xử lý lỗi:} Khi phát hiện vi phạm ràng buộc, hệ thống thông báo rõ nguyên nhân để người dùng điều chỉnh; dữ liệu không hợp lệ không được ghi nhận.
+\end{itemize}
+
+\subsection{Phân cấp chức năng}
+
+\subsubsection{Mục đích của sơ đồ phân cấp chức năng}
+
+Sơ đồ phân cấp chức năng được sử dụng để mô tả và phân rã hệ thống quản lý dự án đầu tư công từ mức tổng quát xuống các chức năng nghiệp vụ cụ thể. Thông qua sơ đồ này, các chức năng chính và mối quan hệ phân cấp giữa chúng được thể hiện rõ ràng, giúp người đọc dễ dàng nắm bắt phạm vi chức năng của hệ thống.
+
+Bên cạnh đó, sơ đồ phân cấp chức năng giúp rà soát tránh thiếu sót hoặc trùng lặp nghiệp vụ trong quá trình phân tích, làm cơ sở trực tiếp để xác định các Use Case chi tiết và thiết kế kiến trúc hệ thống ở các phần tiếp theo.
+
+\subsubsection{Xác định các chức năng mức cao của hệ thống}
+
+Dựa trên kết quả khảo sát nghiệp vụ ở Chương 1 và các yêu cầu đã xác định, hệ thống được phân rã ở mức cao thành bảy nhóm chức năng chính nhằm bao quát đầy đủ các nghiệp vụ cốt lõi:
+\begin{itemize}[leftmargin=1.5em]
+  \item Điều hướng và phân quyền theo vai trò (\texttt{Lãnh đạo}, \texttt{Trưởng phòng}, \texttt{Cán bộ dự án}, \texttt{Thành viên})
+  \item Quản lý dự án
+  \item Quản lý vốn
+  \item Quản lý đấu thầu và hợp đồng
+  \item Quản lý thi công
+  \item Quản lý nhân sự
+  \item Báo cáo và thống kê
+\end{itemize}
+
+Các nhóm chức năng mức cao trên là nền tảng để phân rã thành các chức năng chi tiết trong sơ đồ dưới đây.
+
+\subsubsection{Sơ đồ phân rã chức năng}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,keepaspectratio]{diagrams/fdd_he_thong.pdf}
+  \caption{Biểu đồ phân cấp chức năng hệ thống (FDD)}
+\end{figure}
+
+\subsubsection{Yêu cầu chức năng}
+
+\textbf{Nhóm chức năng nền tảng}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-01:} Cho phép người dùng chọn vai trò làm việc (\texttt{Lãnh đạo}, \texttt{Trưởng phòng}, \texttt{Cán bộ dự án}, \texttt{Thành viên}) khi khởi chạy và chỉ hiển thị các chức năng thuộc thẩm quyền của vai trò đó.
+\end{itemize}
+
+\textbf{Phân hệ Quản lý dự án}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-02:} Lập, cập nhật và xóa hồ sơ dự án (tên, chủ đầu tư, phòng ban quản lý, thời gian thực hiện, địa điểm, tổng vốn dự toán).
+  \item \textbf{FR-03:} Phê duyệt và chuyển trạng thái vòng đời dự án tuần tự dưới thẩm quyền của Lãnh đạo.
+  \item \textbf{FR-04:} Tra cứu và tìm kiếm thông tin dự án theo mã, tên, chủ đầu tư, năm hoặc trạng thái.
+\end{itemize}
+
+\textbf{Phân hệ Quản lý vốn}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-05:} Lập, điều chỉnh và xóa kế hoạch vốn theo từng năm ngân sách cho dự án.
+  \item \textbf{FR-06:} Ghi nhận các đợt giải ngân theo hợp đồng và kế hoạch vốn năm, tự động kiểm tra điều kiện nghiệm thu đạt và hạn mức vốn khả dụng.
+  \item \textbf{FR-07:} Cập nhật trạng thái giao dịch giải ngân (đang xử lý, thành công hoặc giao dịch lỗi).
+\end{itemize}
+
+\textbf{Phân hệ Quản lý đấu thầu và hợp đồng}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-08:} Quản lý danh mục Chủ đầu tư và Nhà thầu (mã số thuế, thông tin liên hệ, người đại diện, lĩnh vực).
+  \item \textbf{FR-09:} Ký kết, cập nhật và xóa hợp đồng thi công gắn với dự án đã phê duyệt và nhà thầu.
+  \item \textbf{FR-10:} Tra cứu hợp đồng và cảnh báo các hợp đồng sắp hết hạn hoặc quá hạn.
+\end{itemize}
+
+\textbf{Phân hệ Quản lý thi công}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-11:} Bóc tách hợp đồng thành các hạng mục thi công (khối lượng dự toán, đơn giá dự toán, thành tiền) và kiểm tra tổng thành tiền không vượt giá trị hợp đồng.
+  \item \textbf{FR-12:} Ghi nhận và tra cứu nhật ký thi công hằng ngày theo từng hạng mục, đồng thời cập nhật trạng thái thực hiện hạng mục.
+  \item \textbf{FR-13:} Lập biên bản nghiệm thu hạng mục (khối lượng nghiệm thu, hao hụt, kết quả đạt hoặc không đạt).
+\end{itemize}
+
+\textbf{Phân hệ Quản lý nhân sự}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-14:} Quản lý danh sách phòng ban và hồ sơ thành viên trực thuộc.
+  \item \textbf{FR-15:} Phân bổ thành viên vào dự án theo vai trò chuyên môn và thời gian bắt đầu tham gia.
+\end{itemize}
+
+\textbf{Phân hệ Báo cáo và thống kê}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{FR-16:} Thống kê vốn đầu tư theo Chủ đầu tư, giải ngân theo quý và tiến độ giải ngân từng dự án.
+  \item \textbf{FR-17:} Thống kê danh sách hạng mục không đạt, tỷ lệ hoàn thành nhà thầu và cảnh báo hợp đồng quá hạn.
+\end{itemize}
+
+\subsection{Xác định Use Case của hệ thống}
+
+Từ các vai trò đã xác định ở Chương 1 (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên), cơ chế chọn vai trò làm việc (\textbf{FR-01}) và các ràng buộc hệ thống (\textbf{RB-1} đến \textbf{RB-8}), xác định 12 Use Case. Sơ đồ phân cấp chức năng (FDD) gom nhóm theo \textbf{7 miền nghiệp vụ}, trong khi 12 Use Case được tách chi tiết theo \textbf{Actor và mục tiêu công việc cụ thể}; bảng dưới đây thể hiện ánh xạ thống nhất giữa 7 phân hệ FDD, 12 Use Case và 7 cặp \texttt{Controller}--\texttt{View} ở Chương 3:
+
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\centering\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Phân hệ (FDD)} & \textbf{Use Case tương ứng} & \textbf{Cặp Controller -- View} \\
+\hline
+Nhóm chức năng nền tảng & \texttt{UC-01} & \texttt{MainController} -- \texttt{MainView} \\
+\hline
+Quản lý dự án & \texttt{UC-03}, \texttt{UC-04} & \texttt{DuAnController} -- \texttt{DuAnView} \\
+\hline
+Quản lý vốn & \texttt{UC-10}, \texttt{UC-11} & \texttt{TaiChinhController} -- \texttt{TaiChinhView} \\
+\hline
+Quản lý đấu thầu và hợp đồng & \texttt{UC-02}, \texttt{UC-06} & \texttt{HopDongController} -- \texttt{HopDongView} \\
+\hline
+Quản lý thi công & \texttt{UC-07}, \texttt{UC-08}, \texttt{UC-09} & \texttt{ThiCongController} -- \texttt{ThiCongView} \\
+\hline
+Quản lý nhân sự & \texttt{UC-05} & \texttt{NhanSuController} -- \texttt{NhanSuView} \\
+\hline
+Báo cáo và thống kê & \texttt{UC-12} & \texttt{BaoCaoController} -- \texttt{BaoCaoView} \\
+\hline
+\end{tabularx}
+}
+
+\vspace{0.35em}
+Mỗi Use Case gắn với Actor tương ứng chịu trách nhiệm:
+
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{longtable}{|p{0.08\textwidth}|p{0.29\textwidth}|p{0.16\textwidth}|p{0.13\textwidth}|p{0.24\textwidth}|}
+\hline
+\textbf{Mã UC} & \textbf{Tên Use Case} & \textbf{Primary Actor} & \textbf{Secondary Actor} & \textbf{Liên kết FR / RB} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã UC} & \textbf{Tên Use Case} & \textbf{Primary Actor} & \textbf{Secondary Actor} & \textbf{Liên kết FR / RB} \\
+\hline
+\endhead
+UC-01 & Chọn vai trò làm việc & Người dùng (4 vai trò) & --- & FR-01, RB-1 \\
+\hline
+UC-02 & Quản lý Chủ đầu tư và Nhà thầu & Trưởng phòng & --- & FR-08, RB-4, RB-5, RB-7 \\
+\hline
+UC-03 & Lập, cập nhật, tra cứu và xóa hồ sơ Dự án & Trưởng phòng & Cán bộ dự án & FR-02, FR-04, RB-4, RB-5, RB-6, RB-7 \\
+\hline
+UC-04 & Phê duyệt và chuyển trạng thái Dự án & Lãnh đạo & --- & FR-03, RB-2, RB-8 \\
+\hline
+UC-05 & Quản lý Phòng ban, Thành viên và Phân bổ nhân sự & Lãnh đạo & --- & FR-14, FR-15, RB-4, RB-5, RB-7 \\
+\hline
+UC-06 & Ký kết và theo dõi Hợp đồng & Trưởng phòng & Cán bộ dự án & FR-09, FR-10, RB-2, RB-4, RB-5, RB-6, RB-7 \\
+\hline
+UC-07 & Bóc tách Hợp đồng thành các Hạng mục & Cán bộ dự án & --- & FR-11, RB-4, RB-5, RB-6 \\
+\hline
+UC-08 & Ghi, tra cứu Nhật ký thi công và cập nhật trạng thái Hạng mục & Thành viên & --- & FR-12, RB-4, RB-6 \\
+\hline
+UC-09 & Nghiệm thu Hạng mục thi công & Cán bộ dự án & --- & FR-13, RB-4, RB-5, RB-6, RB-8 \\
+\hline
+UC-10 & Lập, điều chỉnh và xóa Kế hoạch vốn năm & Trưởng phòng & --- & FR-05, RB-4, RB-5, RB-7 \\
+\hline
+UC-11 & Ghi nhận và cập nhật trạng thái Giải ngân & Cán bộ dự án & --- & FR-06, FR-07, RB-3, RB-4, RB-5, RB-6, RB-8 \\
+\hline
+UC-12 & Thống kê, cảnh báo và lập Báo cáo tổng hợp & Lãnh đạo & Trưởng phòng & FR-16, FR-17, RB-1 \\
+\hline
+\end{longtable}
+}
+
+\subsection{Sơ đồ Use Case}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth,keepaspectratio]{diagrams/uc_dieu_huong.pdf}
+  \caption{Sơ đồ Use Case: Phân hệ Điều hướng chung}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.68\textheight,keepaspectratio]{diagrams/uc_phan_he_1.pdf}
+  \caption{Sơ đồ Use Case: Phân hệ Quản lý Dự án, Nhân sự và Hợp đồng}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.72\textheight,keepaspectratio]{diagrams/uc_phan_he_2.pdf}
+  \caption{Sơ đồ Use Case: Phân hệ Quản lý Thi công, Tài chính và Báo cáo}
+\end{figure}
+
+\subsection{Đặc tả Use Case}
+
+\subsubsection{UC-01: Chọn vai trò làm việc}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Người dùng (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên) \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-01, RB-1 \\
+\hline
+Mô tả & Cho phép người dùng chọn vai trò làm việc khi khởi chạy chương trình hoặc đổi vai trò ngay trên giao diện chính để hệ thống hiển thị đúng nhóm chức năng theo thẩm quyền. \\
+\hline
+Tiền điều kiện & Chương trình đang chạy tại màn hình chọn vai trò hoặc người dùng chọn chức năng Đổi vai trò. \\
+\hline
+Hậu điều kiện & Vai trò làm việc hiện tại được xác định và menu chính chỉ liệt kê các chức năng thuộc thẩm quyền của vai trò đó. \\
+\hline
+Luồng sự kiện chính &
+1. Hệ thống hiển thị danh sách 4 vai trò (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên) và tùy chọn Thoát. \newline
+2. Người dùng nhập lựa chọn vai trò tương ứng. \newline
+3. Hệ thống ghi nhận vai trò hiện tại và hiển thị menu chức năng theo đúng thẩm quyền. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+2a. Người dùng nhập lựa chọn ngoài phạm vi cho phép: Hệ thống báo lỗi định dạng và yêu cầu nhập lại. \newline
+2b. Người dùng chọn Thoát: Hệ thống kết thúc phiên làm việc an toàn. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Trưởng phòng \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-08, RB-4, RB-5, RB-7 \\
+\hline
+Mô tả & Thêm mới, xem danh sách và xóa hồ sơ Chủ đầu tư hoặc Nhà thầu trong danh mục đối tác. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Trưởng phòng}. \\
+\hline
+Hậu điều kiện & Hồ sơ \texttt{ChuDauTu} hoặc \texttt{NhaThau} được tạo hoặc xóa theo thao tác đã chọn; danh sách đối tác được hiển thị khi tra cứu. \\
+\hline
+Luồng sự kiện chính &
+1. Trưởng phòng chọn thao tác thêm mới, xem danh sách hoặc xóa hồ sơ đối tác. \newline
+2a. Với thao tác thêm mới, Trưởng phòng nhập thông tin đối tác (mã, mã số thuế, tên, địa chỉ, điện thoại, email, người đại diện; lĩnh vực đối với Nhà thầu). \newline
+2b. Với thao tác xem danh sách, hệ thống hiển thị các hồ sơ đối tác. Với thao tác xóa, Trưởng phòng chọn hồ sơ cần xóa. \newline
+3. Với thao tác thêm mới, hệ thống kiểm tra định dạng và tính duy nhất của mã định danh, mã số thuế; với thao tác xóa, hệ thống kiểm tra điều kiện xóa hồ sơ. \newline
+4. Hệ thống thực hiện thao tác đã chọn và hiển thị kết quả. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Mã đối tác hoặc mã số thuế bị trùng (không phân biệt hoa thường): Hệ thống thông báo thông tin bị trùng và không ghi nhận thay đổi. \newline
+3b. Đối tác đang được Dự án hoặc Hợp đồng tham chiếu: Hệ thống thông báo không thể xóa hồ sơ theo quy tắc \textbf{RB-7}. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-03: Lập, cập nhật, tra cứu và xóa hồ sơ Dự án}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Trưởng phòng \\
+\hline
+Secondary Actor & Cán bộ dự án \\
+\hline
+Liên kết yêu cầu & FR-02, FR-04, RB-4, RB-5, RB-6, RB-7 \\
+\hline
+Mô tả & Tạo mới, chỉnh sửa, xóa và tra cứu hồ sơ dự án đầu tư công theo mã, tên, chủ đầu tư, năm hoặc trạng thái. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Trưởng phòng} (đầy đủ thao tác) hoặc \texttt{Cán bộ dự án} (tra cứu). Với thao tác lập dự án, Chủ đầu tư và Phòng ban quản lý đã tồn tại. \\
+\hline
+Hậu điều kiện & Hồ sơ \texttt{DuAn} được tạo hoặc cập nhật hợp lệ, được xóa nếu không có dữ liệu phụ thuộc, hoặc được hiển thị theo tiêu chí tra cứu. \\
+\hline
+Luồng sự kiện chính &
+1. Trưởng phòng chọn thao tác lập mới, cập nhật, tra cứu hoặc xóa Dự án (Cán bộ dự án chọn tra cứu). \newline
+2a. Với thao tác lập mới hoặc cập nhật, Trưởng phòng nhập hoặc điều chỉnh thông tin dự án (mã, tên, địa điểm, ngày bắt đầu, ngày kết thúc, tổng vốn dự toán, Chủ đầu tư và Phòng ban quản lý). \newline
+2b. Với thao tác tra cứu, người dùng nhập tiêu chí tìm kiếm; với thao tác xóa, Trưởng phòng chọn dự án cần xóa. \newline
+3. Hệ thống kiểm tra ràng buộc thời gian, tổng vốn ($> 0$), tính duy nhất của mã và sự tồn tại của Chủ đầu tư, Phòng ban; khi xóa, kiểm tra dự án chưa có dữ liệu phụ thuộc. \newline
+4. Hệ thống thực hiện thao tác đã chọn và hiển thị kết quả. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Dữ liệu không hợp lệ (ngày kết thúc $<$ ngày bắt đầu, tổng vốn $\le 0$, thiếu thông tin tham chiếu): Hệ thống nêu rõ nguyên nhân và không ghi nhận thay đổi. \newline
+3b. Dự án đang có Hợp đồng, Kế hoạch vốn hoặc Phân bổ nhân sự: Hệ thống thông báo không thể xóa theo \textbf{RB-7}. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-04: Phê duyệt và chuyển trạng thái Dự án}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Lãnh đạo \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-03, RB-2, RB-8 \\
+\hline
+Mô tả & Xem xét hồ sơ dự án do Trưởng phòng đề xuất, thực hiện phê duyệt và chuyển đổi trạng thái vòng đời dự án theo đúng trình tự quy định. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Lãnh đạo}; Dự án đã tồn tại trong hệ thống. \\
+\hline
+Hậu điều kiện & Trạng thái của \texttt{DuAn} được chuyển sang bước hợp lệ tiếp theo trong vòng đời. \\
+\hline
+Luồng sự kiện chính &
+1. Lãnh đạo chọn chức năng Phê duyệt / chuyển trạng thái dự án trên menu. \newline
+2. Lãnh đạo nhập mã dự án cần xử lý; hệ thống hiển thị thông tin và trạng thái hiện tại của dự án. \newline
+3. Lãnh đạo chọn giai đoạn tiếp theo theo trình tự: Chuẩn bị, Đề xuất, Lập kế hoạch, Phê duyệt, Đang thực hiện, Hoàn thành và Đóng dự án; riêng dự án đang thực hiện có thể chuyển sang Tạm dừng và từ Tạm dừng trở lại Đang thực hiện. \newline
+4. Hệ thống kiểm tra tính hợp lệ của bước chuyển trạng thái. Khi chuyển sang Hoàn thành, hệ thống xác nhận tất cả Hạng mục thuộc Dự án đã được nghiệm thu đạt yêu cầu; nếu hợp lệ, hệ thống cập nhật trạng thái Dự án. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+4a. Chuyển trạng thái sai luồng, chuyển sang Hoàn thành khi còn Hạng mục chưa nghiệm thu đạt, hoặc điều chỉnh Dự án đã đóng: Hệ thống thông báo nguyên nhân, giữ nguyên trạng thái và dữ liệu hiện có theo \textbf{RB-2}. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-05: Quản lý Phòng ban, Thành viên và Phân bổ nhân sự}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Lãnh đạo \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-14, FR-15, RB-4, RB-5, RB-7 \\
+\hline
+Mô tả & Quản lý danh mục Phòng ban, hồ sơ Thành viên và quyết định phân bổ Thành viên vào Dự án theo vai trò chuyên môn. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Lãnh đạo}. Với thao tác phân bổ, Dự án và Thành viên cần phân bổ đã tồn tại. \\
+\hline
+Hậu điều kiện & Thông tin Phòng ban hoặc Thành viên được tạo, cập nhật, xóa hay hiển thị theo thao tác đã chọn; việc phân bổ Thành viên vào Dự án được ghi nhận khi được thực hiện. \\
+\hline
+Luồng sự kiện chính &
+1. Lãnh đạo chọn thao tác thêm, cập nhật, tra cứu hoặc xóa Phòng ban/Thành viên, hoặc phân bổ Thành viên vào Dự án. \newline
+2a. Với thao tác thêm mới hoặc cập nhật, Lãnh đạo nhập thông tin Phòng ban hay Thành viên; với tra cứu, xem danh sách (hoặc nhập mã Dự án khi xem nhân sự phân bổ); với xóa, chọn hồ sơ cần xóa. \newline
+2b. Với thao tác phân bổ, Lãnh đạo chọn Dự án và Thành viên, sau đó nhập vai trò chuyên môn và ngày bắt đầu tham gia. \newline
+3. Hệ thống kiểm tra thông tin bắt buộc, tham chiếu hợp lệ và không trùng vai trò của cùng Thành viên trong cùng Dự án. \newline
+4. Hệ thống ghi nhận thao tác đã chọn và hiển thị kết quả. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+4a. Mã Phòng ban, Thành viên hoặc Phân bổ bị trùng: Hệ thống thông báo thông tin bị trùng và không ghi nhận thay đổi. \newline
+4b. Phòng ban hoặc Thành viên đang được dữ liệu khác tham chiếu: Hệ thống thông báo không thể xóa theo \textbf{RB-7}. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-06: Ký kết và theo dõi Hợp đồng}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Trưởng phòng \\
+\hline
+Secondary Actor & Cán bộ dự án \\
+\hline
+Liên kết yêu cầu & FR-09, FR-10, RB-2, RB-4, RB-5, RB-6, RB-7 \\
+\hline
+Mô tả & Ký kết, sửa, xóa hợp đồng thi công giữa Dự án đã phê duyệt và Nhà thầu; tra cứu và cảnh báo hợp đồng sắp hết hạn hoặc quá hạn. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Trưởng phòng} khi ký, cập nhật hoặc xóa Hợp đồng; Cán bộ dự án được phép tra cứu. Với thao tác ký mới hoặc cập nhật, Dự án đã được phê duyệt và Nhà thầu đã tồn tại. \\
+\hline
+Hậu điều kiện & Hợp đồng được tạo, cập nhật hoặc xóa theo thao tác đã chọn; kết quả tra cứu và cảnh báo liên quan được hiển thị khi phù hợp. \\
+\hline
+Luồng sự kiện chính &
+1. Trưởng phòng chọn thao tác ký mới, cập nhật hoặc xóa Hợp đồng; Cán bộ dự án chọn tra cứu Hợp đồng. \newline
+2a. Với thao tác ký mới hoặc cập nhật, Trưởng phòng nhập thông tin Hợp đồng (mã, Dự án, Nhà thầu, tên, giá trị, ngày ký và ngày hết hạn). \newline
+2b. Với thao tác tra cứu, Cán bộ dự án nhập tiêu chí tìm kiếm; với thao tác xóa, Trưởng phòng chọn Hợp đồng cần xóa. \newline
+3. Khi ký mới hoặc cập nhật, hệ thống kiểm tra Dự án đã được phê duyệt, Nhà thầu tồn tại, giá trị $> 0$, ngày hết hạn $\ge$ ngày ký và tổng giá trị Hợp đồng không vượt tổng vốn dự toán của Dự án; khi tra cứu, hiển thị Hợp đồng phù hợp; khi xóa, kiểm tra Hợp đồng chưa có Hạng mục hoặc đợt Giải ngân tham chiếu. \newline
+4. Hệ thống thực hiện thao tác đã chọn, hiển thị kết quả và cảnh báo Hợp đồng sắp hết hạn hoặc quá hạn khi phù hợp. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Dự án chưa được phê duyệt hoặc đã đóng: Hệ thống thông báo chưa đủ điều kiện ký hoặc cập nhật Hợp đồng theo \textbf{RB-2}. \newline
+3b. Tổng giá trị các Hợp đồng vượt tổng vốn dự toán của Dự án: Hệ thống thông báo nguyên nhân và không ghi nhận thay đổi. \newline
+3c. Ngày hết hạn nhỏ hơn ngày ký hoặc Hợp đồng đã hết hiệu lực: Hệ thống thông báo thông tin thời hạn không hợp lệ. \newline
+3d. Hợp đồng đang được Hạng mục hoặc đợt Giải ngân tham chiếu: Hệ thống thông báo không thể xóa theo \textbf{RB-7}. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-07: Bóc tách Hợp đồng thành Hạng mục}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Cán bộ dự án \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-11, RB-4, RB-5, RB-6 \\
+\hline
+Mô tả & Bóc tách Hợp đồng thi công thành các Hạng mục chi tiết (khối lượng, đơn giá dự toán, thành tiền). \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Cán bộ dự án}; Hợp đồng đã tồn tại và Dự án ở trạng thái Phê duyệt hoặc Đang thực hiện. \\
+\hline
+Hậu điều kiện & Bản ghi \texttt{HangMuc} được lưu và gắn chặt vòng đời với \texttt{HopDong}. \\
+\hline
+Luồng sự kiện chính &
+1. Cán bộ dự án chọn chức năng Thêm hạng mục hợp đồng. \newline
+2. Cán bộ dự án nhập mã hạng mục, mã Hợp đồng, tên hạng mục, khối lượng dự toán và đơn giá dự toán. \newline
+3. Hệ thống tính thành tiền từ khối lượng và đơn giá dự toán, đồng thời kiểm tra tổng thành tiền các Hạng mục không vượt giá trị Hợp đồng. \newline
+4. Hệ thống lưu bản ghi \texttt{HangMuc} với trạng thái Chưa thi công. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Tổng thành tiền các Hạng mục vượt giá trị Hợp đồng: Hệ thống thông báo nguyên nhân và không ghi nhận Hạng mục. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-08: Ghi, tra cứu Nhật ký thi công và cập nhật trạng thái Hạng mục}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Thành viên \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-12, RB-4, RB-6 \\
+\hline
+Mô tả & Ghi nhận, tra cứu nhật ký diễn biến thi công hằng ngày tại hiện trường hoặc cập nhật trạng thái thực hiện Hạng mục. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Thành viên}; Hạng mục thuộc Dự án ở trạng thái Phê duyệt hoặc Đang thực hiện đã tồn tại. \\
+\hline
+Hậu điều kiện & Bản ghi \texttt{NhatKy} được lưu, lịch sử nhật ký được hiển thị hoặc trạng thái \texttt{HangMuc} được cập nhật theo thao tác đã chọn. \\
+\hline
+Luồng sự kiện chính &
+1. Thành viên chọn ghi nhật ký, tra cứu nhật ký hoặc cập nhật trạng thái Hạng mục. \newline
+2a. Với ghi nhật ký, Thành viên nhập mã nhật ký, Hạng mục, ngày ghi và nội dung diễn biến thi công. \newline
+2b. Với tra cứu, Thành viên chọn mã Hạng mục cần xem; với cập nhật trạng thái, Thành viên chọn Hạng mục và trạng thái phản ánh tiến độ thực tế. \newline
+3. Với ghi nhật ký, hệ thống kiểm tra Dự án ở trạng thái Phê duyệt hoặc Đang thực hiện và ngày ghi nằm trong thời hạn hiệu lực của Hợp đồng; với cập nhật Hạng mục, hệ thống kiểm tra Dự án chưa ở trạng thái Hoàn thành hay Đóng dự án. \newline
+4. Hệ thống lưu nhật ký hoặc cập nhật trạng thái Hạng mục, hay hiển thị lịch sử theo thao tác đã chọn. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Khi ghi nhật ký, nếu ngày nằm ngoài thời hạn Hợp đồng hoặc Dự án chưa ở trạng thái Phê duyệt/Đang thực hiện; hoặc khi cập nhật Hạng mục thuộc Dự án đã Hoàn thành/Đóng dự án, hệ thống thông báo không đủ điều kiện và không ghi nhận thay đổi theo \textbf{RB-6}. Việc tra cứu lịch sử vẫn được thực hiện. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-09: Nghiệm thu Hạng mục thi công}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Cán bộ dự án \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-13, RB-4, RB-5, RB-6, RB-8 \\
+\hline
+Mô tả & Lập biên bản nghiệm thu khối lượng, hao hụt và xác nhận kết quả đạt hoặc không đạt cho từng hạng mục thi công. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Cán bộ dự án}; Hạng mục thuộc Dự án ở trạng thái Phê duyệt hoặc Đang thực hiện đã tồn tại. \\
+\hline
+Hậu điều kiện & Biên bản \texttt{NghiemThu} được lưu với kết quả Đạt hoặc Không đạt, làm căn cứ giải ngân. \\
+\hline
+Luồng sự kiện chính &
+1. Cán bộ dự án chọn chức năng Nghiệm thu hạng mục thi công. \newline
+2. Cán bộ dự án nhập mã biên bản, mã Hạng mục, ngày nghiệm thu, khối lượng nghiệm thu, hao hụt, kết quả và ghi chú. \newline
+3. Hệ thống kiểm tra khối lượng nghiệm thu hợp lệ ($> 0$, không vượt khối lượng dự toán của Hạng mục), hao hụt $\ge 0$ và ngày nghiệm thu nằm trong thời hạn hiệu lực của Hợp đồng. \newline
+4. Hệ thống lưu bản ghi \texttt{NghiemThu}; nếu kết quả Đạt và tổng khối lượng nghiệm thu đạt lũy kế $\ge$ khối lượng dự toán, tự động cập nhật trạng thái Hạng mục sang \texttt{HoanThanh}. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Dữ liệu nghiệm thu không hợp lệ (khối lượng $\le 0$, vượt khối lượng dự toán hoặc ngày ngoài thời hạn hiệu lực): Hệ thống thông báo nguyên nhân và không ghi nhận biên bản. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-10: Lập, điều chỉnh và xóa Kế hoạch vốn năm}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Trưởng phòng \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-05, RB-4, RB-5, RB-7 \\
+\hline
+Mô tả & Lập, điều chỉnh và xóa hạn mức vốn ngân sách theo từng năm cho Dự án. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Trưởng phòng}. Với thao tác lập mới hoặc điều chỉnh, Dự án đã tồn tại; khi xóa, Kế hoạch vốn chưa được đợt Giải ngân nào tham chiếu. \\
+\hline
+Hậu điều kiện & Kế hoạch vốn theo năm ngân sách được tạo, điều chỉnh hoặc xóa theo thao tác đã chọn và làm căn cứ kiểm soát giải ngân. \\
+\hline
+Luồng sự kiện chính &
+1. Trưởng phòng chọn thao tác lập mới, điều chỉnh hoặc xóa Kế hoạch vốn năm. \newline
+2a. Với thao tác lập mới hoặc điều chỉnh, Trưởng phòng nhập mã Kế hoạch vốn, Dự án, năm ngân sách và số vốn phân bổ ($> 0$). \newline
+2b. Với thao tác xóa, Trưởng phòng chọn Kế hoạch vốn cần xóa. \newline
+3. Với thao tác lập mới hoặc điều chỉnh, hệ thống kiểm tra sự tồn tại của Dự án, năm hợp lệ và số vốn phân bổ không vượt tổng vốn dự toán Dự án; với thao tác xóa, kiểm tra Kế hoạch vốn chưa được Giải ngân tham chiếu. \newline
+4. Hệ thống thực hiện thao tác đã chọn và hiển thị kết quả. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Số vốn phân bổ không hợp lệ, trùng kế hoạch năm hoặc Kế hoạch vốn đang được Giải ngân tham chiếu: Hệ thống thông báo nguyên nhân và không ghi nhận thay đổi. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-11: Ghi nhận và cập nhật trạng thái Giải ngân}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Cán bộ dự án \\
+\hline
+Secondary Actor & --- \\
+\hline
+Liên kết yêu cầu & FR-06, FR-07, RB-3, RB-4, RB-5, RB-6, RB-8 \\
+\hline
+Mô tả & Ghi nhận đợt thanh toán giải ngân cho Hợp đồng từ Kế hoạch vốn năm và cập nhật trạng thái giao dịch giải ngân. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Cán bộ dự án}; Dự án ở trạng thái Phê duyệt hoặc Đang thực hiện; Hợp đồng còn hiệu lực và Kế hoạch vốn năm đã tồn tại. \\
+\hline
+Hậu điều kiện & Đợt Giải ngân được ghi nhận với trạng thái đã chọn. Hạn mức vốn khả dụng và giá trị còn lại của Hợp đồng được tính trừ các giao dịch không ở trạng thái \texttt{GiaoDichLoi}. \\
+\hline
+Luồng sự kiện chính &
+1. Cán bộ dự án chọn ghi nhận đợt Giải ngân hoặc cập nhật trạng thái giao dịch. \newline
+2. Khi ghi nhận, Cán bộ dự án nhập mã Giải ngân, Hợp đồng, Kế hoạch vốn, số tiền, ngày giải ngân, phương thức thanh toán và nội dung. Khi cập nhật, Cán bộ dự án chọn giao dịch và trạng thái mới. \newline
+3. Khi tạo đợt giải ngân, hệ thống kiểm tra đồng thời Dự án ở trạng thái Phê duyệt hoặc Đang thực hiện, Hợp đồng còn hiệu lực, Kế hoạch vốn thuộc đúng Dự án, có Hạng mục thuộc Hợp đồng đã nghiệm thu đạt và số tiền không vượt hạn mức vốn năm khả dụng lẫn giá trị còn lại của Hợp đồng. \newline
+4. Hệ thống lưu đợt giải ngân (mặc định trạng thái \texttt{ThanhCong}) hoặc cập nhật trạng thái giao dịch theo thao tác đã chọn. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Dự án đang tạm dừng, hoàn thành hoặc đóng; Hợp đồng hết hiệu lực; Kế hoạch vốn không thuộc Dự án; hoặc chưa có Hạng mục nghiệm thu đạt: Hệ thống ném ngoại lệ nghiệp vụ (\texttt{HopDongHetHanException}, \texttt{ChuaNghiemThuDatException}...) và không lưu giao dịch. \newline
+3b. Số tiền vượt hạn mức vốn năm khả dụng hoặc giá trị còn lại của Hợp đồng: Hệ thống ném \texttt{VuotHanMucVonException} và không lưu giao dịch. \newline
+3c. Ngày giải ngân ngoài thời hạn hiệu lực của Hợp đồng: Hệ thống thông báo thời điểm không hợp lệ và không lưu giao dịch. \\
+\hline
+\end{tabularx}
+}
+
+\subsubsection{UC-12: Thống kê, cảnh báo và lập Báo cáo tổng hợp}
+{\small
+\setlength{\extrarowheight}{2pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|Y|}
+\hline
+\textbf{Trường thông tin} & \textbf{Đặc tả chi tiết} \\
+\hline
+Primary Actor & Lãnh đạo \\
+\hline
+Secondary Actor & Trưởng phòng \\
+\hline
+Liên kết yêu cầu & FR-16, FR-17, RB-1 \\
+\hline
+Mô tả & Tổng hợp thông tin để thống kê vốn theo Chủ đầu tư, giải ngân theo quý/dự án, Hạng mục không đạt, tỷ lệ hoàn thành của Nhà thầu và cảnh báo Hợp đồng quá hạn. \\
+\hline
+Tiền điều kiện & Người dùng chọn vai trò \texttt{Lãnh đạo} hoặc \texttt{Trưởng phòng}; dữ liệu cần thiết cho báo cáo đã được ghi nhận trong hệ thống. \\
+\hline
+Hậu điều kiện & Báo cáo thống kê và danh sách cảnh báo được hiển thị trên màn hình bảng Console. \\
+\hline
+Luồng sự kiện chính &
+1. Người dùng chọn chức năng Báo cáo \& thống kê trên menu theo vai trò. \newline
+2. Người dùng chọn loại báo cáo cần xem trong 6 mẫu thống kê/cảnh báo. \newline
+3. Hệ thống tổng hợp dữ liệu liên quan đến loại báo cáo đã chọn. \newline
+4. Hệ thống tính toán và hiển thị kết quả báo cáo. \\
+\hline
+Luồng thay thế / Ngoại lệ &
+3a. Chưa có dữ liệu phát sinh trong kỳ thống kê: Hệ thống thông báo chưa có dữ liệu để lập báo cáo. \\
+\hline
+\end{tabularx}
+}
+
+\subsection{Phân tích luồng nghiệp vụ chính bằng Activity Diagram}
+
+Dưới đây là 12 sơ đồ hoạt động (Activity Diagram) mô tả luồng xử lý và nhánh kiểm tra điều kiện tương ứng với toàn bộ 12 Use Case (\texttt{UC-01} đến \texttt{UC-12}):
+
+\mucnho{1. UC-01: Chọn vai trò làm việc}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc01_chon_vai_tro.pdf}
+  \caption{Sơ đồ hoạt động UC-01: Chọn vai trò làm việc}
+\end{figure}
+
+\mucnho{2. UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc02_doi_tac.pdf}
+  \caption{Sơ đồ hoạt động UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+\end{figure}
+
+\mucnho{3. UC-03: Lập, cập nhật, tra cứu và xóa hồ sơ Dự án}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc03_du_an.pdf}
+  \caption{Sơ đồ hoạt động UC-03: Lập, cập nhật, tra cứu và xóa hồ sơ Dự án}
+\end{figure}
+
+\mucnho{4. UC-04: Phê duyệt và chuyển trạng thái Dự án}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc04_phe_duyet.pdf}
+  \caption{Sơ đồ hoạt động UC-04: Phê duyệt và chuyển trạng thái Dự án}
+\end{figure}
+
+\mucnho{5. UC-05: Quản lý Phòng ban, Thành viên và Phân bổ nhân sự}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc05_nhan_su.pdf}
+  \caption{Sơ đồ hoạt động UC-05: Quản lý Phòng ban, Thành viên và Phân bổ nhân sự}
+\end{figure}
+
+\mucnho{6. UC-06: Ký kết và theo dõi Hợp đồng}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc06_hop_dong.pdf}
+  \caption{Sơ đồ hoạt động UC-06: Ký kết và theo dõi Hợp đồng}
+\end{figure}
+
+\mucnho{7. UC-07: Bóc tách Hợp đồng thành các Hạng mục}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc07_hang_muc.pdf}
+  \caption{Sơ đồ hoạt động UC-07: Bóc tách Hợp đồng thành các Hạng mục}
+\end{figure}
+
+\mucnho{8. UC-08: Ghi, tra cứu Nhật ký thi công và cập nhật trạng thái Hạng mục}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.60\textheight,keepaspectratio]{diagrams/act_uc08_nhat_ky.pdf}
+  \caption{Sơ đồ hoạt động UC-08: Ghi Nhật ký thi công và cập nhật Hạng mục}
+\end{figure}
+
+\mucnho{9. UC-09: Nghiệm thu Hạng mục thi công}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.60\textheight,keepaspectratio]{diagrams/act_uc09_nghiem_thu.pdf}
+  \caption{Sơ đồ hoạt động UC-09: Nghiệm thu Hạng mục thi công}
+\end{figure}
+
+\mucnho{10. UC-10: Lập, điều chỉnh và xóa Kế hoạch vốn năm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc10_ke_hoach_von.pdf}
+  \caption{Sơ đồ hoạt động UC-10: Lập, điều chỉnh và xóa Kế hoạch vốn năm}
+\end{figure}
+
+\mucnho{11. UC-11: Ghi nhận và cập nhật trạng thái Giải ngân}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{diagrams/act_uc11_giai_ngan.pdf}
+  \caption{Sơ đồ hoạt động UC-11: Ghi nhận và cập nhật trạng thái Giải ngân}
+\end{figure}
+
+\mucnho{12. UC-12: Thống kê, cảnh báo và lập Báo cáo tổng hợp}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.55\textheight,keepaspectratio]{diagrams/act_uc12_bao_cao.pdf}
+  \caption{Sơ đồ hoạt động UC-12: Thống kê, cảnh báo và lập Báo cáo tổng hợp}
+\end{figure}
+
+\subsection{Tổng kết phần phân tích hệ thống}
+
+Chương 2 đã hoàn thành việc phân tích hệ thống thông tin quản lý dự án đầu tư công theo ba lớp mô hình chuẩn hóa. Trước hết, sơ đồ phân cấp chức năng (FCD) đã phân rã bài toán quản lý từ cấp tổng thể xuống hai phân hệ chính và 12 nhóm chức năng nghiệp vụ chi tiết, đảm bảo bao phủ trọn vẹn vòng đời dự án từ khâu khởi tạo danh mục, đấu thầu, lập kế hoạch vốn đến thi công, nghiệm thu, giải ngân và tổng hợp báo cáo.
+
+Tiếp theo, hệ thống đã xác định rõ 4 vai trò sử dụng phần mềm tương ứng với \texttt{VaiTroHeThong} (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên), thiết lập ranh giới phân quyền cho 12 Use Case (\texttt{UC-01} đến \texttt{UC-12}) cùng bảng đặc tả chi tiết luồng chính, luồng rẽ nhánh và các ràng buộc nghiệp vụ (\texttt{RB-1} đến \texttt{RB-8}). Cuối cùng, toàn bộ 12 Use Case đều được mô hình hóa bằng sơ đồ hoạt động (Activity Diagram), làm rõ điều kiện kiểm tra dữ liệu đầu vào và các điểm chặn ngoại lệ. Đây là cơ sở đầu vào trực tiếp để chuyển sang giai đoạn thiết kế kiến trúc lớp, thiết kế giao diện, lưu trữ dữ liệu JSON và mô hình hóa luồng tương tác ở Chương 3.
+

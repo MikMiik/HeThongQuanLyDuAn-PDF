@@ -1,0 +1,1023 @@
+
+\documentclass[t, aspectratio=169]{beamer}
+\usepackage[utf8]{vietnam}
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tcolorbox}
+
+% Khung hiển thị mã nguồn gọn cho slide
+\newtcolorbox{codebox}[1][]{
+  colback=gray!5, colframe=hustprimary!50, boxrule=0.5pt, arc=2pt,
+  left=4pt, right=4pt, top=2pt, bottom=2pt,
+  fonttitle=\scriptsize\bfseries, coltitle=white, colbacktitle=hustprimary,
+  title=#1
+}
+
+% --- CẤU HÌNH LỀ (phải đặt trước khi nạp theme) ---
+\def\slideContentLeftMargin{0.5cm}
+\def\slideContentRightMargin{1cm}
+\def\hustHeaderHeight{1cm}
+\def\slideContentBotMargin{2cm}   % mẫu gốc là 3.5cm; tăng lại nếu chữ đè logo/footer
+
+\usepackage[blue, 169]{beamerthemeHUST}
+
+\renewcommand{\titlePageTitleX}{-0.5cm}
+\renewcommand{\titlePageTitleY}{-0.5cm}
+\renewcommand{\hustTitleAlign}{\alignLeft}
+\renewcommand{\hustSubtitleAlign}{\alignLeft}
+\renewcommand{\hustAuthorAlign}{\alignLeft}
+\renewcommand{\hustInstAlign}{\alignLeft}
+
+\title{QUẢN LÝ DỰ ÁN ĐẦU TƯ CÔNG}
+\subtitle{\vspace{0.6cm}\textcolor{hustprimary}{NHÓM 68}}
+\author{\texorpdfstring{Trần Hoàng Đức Linh - 202418932 \\ Phạm Văn Minh - 202418946}{Trần Hoàng Đức Linh - 202418932, Phạm Văn Minh - 202418946}}
+
+
+% Định dạng nhãn mã yêu cầu
+\newcommand{\nhom}[1]{\textbf{\textcolor{hustprimary}{#1}}}
+
+% Danh sách gọn
+\newenvironment{ci}{\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}{\end{itemize}}
+\newenvironment{cn}{\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}{\end{enumerate}}
+\newcommand{\umlgen}{\tikz[baseline=-0.6ex]\draw[-{Triangle[open,length=5pt,width=5pt]}] (0,0) -- (0.42,0);}
+
+% Chèn ảnh nếu có, nếu chưa có thì hiện dòng nhắc
+\newcommand{\anhhoac}[3]{\IfFileExists{#1}{\includegraphics[#2]{#1}}{\fbox{\parbox{0.8\linewidth}{\centering\small [Chèn ảnh: #3]}}}}
+
+\newcommand{\fddcol}[5]{%
+  % #1: số thứ tự cột (1..7), #2: tên nhóm, #3 #4 #5: ba chức năng con
+  \draw[hustprimary!60, thick] ({(#1-4)*2.0},1.3) -- ({(#1-4)*2.0},-2.3);
+  \node[fn] (f#1) at ({(#1-4)*2.0},1.3) {#2};
+  \node[sub] at ({(#1-4)*2.0},0.1)  {#3};
+  \node[sub] at ({(#1-4)*2.0},-1.05) {#4};
+  \node[sub] at ({(#1-4)*2.0},-2.2) {#5};
+  \draw[hustprimary, thick] (r.south) -- ++(0,-0.3) -| (f#1.north);
+}
+
+\begin{document}
+
+\hustintropage{}
+\hustsectionpage{}
+\husttitlepage
+
+\begin{frame}[allowframebreaks]{Nội dung trình bày}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\resetPageCount
+\showPageNumber
+\useStyleHustFull
+\useThinBar
+
+% =================================================================
+\section{Chương I. Khảo sát và xác định yêu cầu}
+% =================================================================
+
+\subsection{Mục tiêu và ý nghĩa của hệ thống}
+\begin{frame}{I.1. Mục tiêu và ý nghĩa của hệ thống}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Lý do cần xây dựng hệ thống}
+\begin{ci}
+  \item Số dự án đầu tư công ngày càng tăng, mỗi dự án kéo dài nhiều năm, gồm nhiều hợp đồng và hạng mục.
+  \item Nhiều đơn vị vẫn quản lý thủ công hoặc bán thủ công (hồ sơ giấy, bảng tính riêng lẻ): dữ liệu phân tán, trùng lặp, thiếu đồng bộ, khó đối chiếu.
+  \item Chỉ kiểm tra thủ công thì nguy cơ giải ngân vượt hạn mức hoặc thiếu căn cứ là khó tránh.
+  \item Yêu cầu minh bạch, giải trình ngày càng chặt: dữ liệu phải sẵn sàng cho thanh tra, kiểm toán, báo cáo định kỳ.
+\end{ci}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Ý nghĩa thực tiễn}
+\begin{cn}
+  \item Chuẩn hóa, quản lý tập trung dữ liệu: chủ đầu tư, dự án, nhà thầu, hợp đồng, hạng mục, kế hoạch vốn, giải ngân, nhân sự.
+  \item Kiểm soát chặt dòng tiền theo chuỗi \textbf{Kế hoạch vốn $\to$ Nghiệm thu $\to$ Giải ngân}; mỗi khoản chi đều có căn cứ để giải trình.
+  \item Theo dõi sát tiến độ thi công, cảnh báo hợp đồng quá hạn hoặc sắp hết hạn, chặn giải ngân vượt hạn mức.
+  \item Cung cấp báo cáo, thống kê kịp thời để lãnh đạo ra quyết định nhanh và chính xác.
+\end{cn}
+\end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Xác định tác nhân (Actor) và các bên liên quan (Stakeholder)}
+\begin{frame}{I.2. Tác nhân (Actor) và các bên liên quan (Stakeholder)}
+\small
+Tác nhân \textbf{(Actor)}:  Bao gồm 4 tác nhân 
+
+\begin{ci}
+  \item\textbf{Lãnh đạo:} phê duyệt, tạm dừng hoặc đóng dự án; quản lý phòng ban, thành viên và phân bổ nhân sự vào dự án; xem báo cáo tổng hợp, cảnh báo điều hành.
+  \item\textbf{Trưởng phòng:} quản lý danh mục Chủ đầu tư, Nhà thầu; lập, cập nhật, tra cứu hồ sơ dự án; ký kết, theo dõi hợp đồng; lập, điều chỉnh kế hoạch vốn năm; xem báo cáo thống kê.
+  \item \textbf{Cán bộ dự án:} bóc tách hạng mục từ hợp đồng; lập biên bản nghiệm thu; ghi nhận, cập nhật các đợt giải ngân; tra cứu thông tin dự án, hợp đồng.
+  \item \textbf{Thành viên:} ghi nhật ký thi công hằng ngày, xem lại nhật ký, cập nhật trạng thái các hạng mục được phân công.
+\end{ci}
+\vspace{4pt}
+ Các bên liên quan \textbf{(Stakeholder)}
+\begin{ci}
+  \item \textbf{Chủ đầu tư:} chịu trách nhiệm pháp lý về vốn.
+  \item \textbf{Nhà thầu:} thực hiện thi công theo hợp đồng.
+\end{ci}
+
+
+\end{frame}
+
+\subsection{Phạm vi hệ thống (SCOPE)}
+\begin{frame}{I.3. Phạm vi hệ thống: nhóm chức năng chung}
+\small
+\textbf{Nhóm chức năng chung}
+\begin{ci}
+  \item Chọn một trong các vai trò làm việc để giới hạn chức năng theo thẩm quyền.
+  \vspace{4pt}
+  \item Khởi tạo, cập nhật, quản lý danh sách các đối tượng nghiệp vụ một cách có tổ chức.
+  \vspace{4pt}
+  \item Kiểm tra tính hợp lệ và thực thi các quy tắc ràng buộc logic trước khi ghi nhận.
+  \vspace{4pt}
+  \item Hỗ trợ tìm kiếm, lọc, tổng hợp báo cáo theo nhiều tiêu chí.
+\end{ci}
+\end{frame}
+
+\begin{frame}{I.3. Phạm vi hệ thống: nhóm chức năng nghiệp vụ}
+\small
+\textbf{Nhóm chức năng nghiệp vụ}
+\begin{ci}
+  \item \textbf{Quản lý dự án:} khởi tạo, cập nhật, chuyển trạng thái, tra cứu danh sách dự án.
+  \item \textbf{Quản lý vốn:} lập kế hoạch vốn theo năm, ghi nhận các đợt giải ngân, tự động đối chiếu hạn mức được duyệt với số tiền thực tế đã giải ngân.
+  \item \textbf{Quản lý đấu thầu và hợp đồng:} danh mục nhà thầu, ghi nhận kết quả lựa chọn, theo dõi giá trị và thời hạn hợp đồng, phân rã hợp đồng thành các hạng mục thi công.
+  \item \textbf{Quản lý thi công:} ghi nhật ký thi công, lập biên bản nghiệm thu theo khối lượng dự toán, cập nhật trạng thái hoàn thành hạng mục.
+  \item \textbf{Quản lý nhân sự dự án:} quản lý thành viên tham gia, phân công nhiệm vụ và vai trò theo từng giai đoạn.
+  \item \textbf{Báo cáo và thống kê:} vốn theo chủ đầu tư; giải ngân theo quý; tiến độ giải ngân theo dự án; hạng mục nghiệm thu không đạt...
+\end{ci}
+\end{frame}
+
+\subsection{Khảo sát dữ liệu nghiệp vụ}
+\begin{frame}{I.4. Dữ liệu nghiệp vụ}
+\small
+\textbf{Nhóm dữ liệu cần quản lý}\\[3pt]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{3.6cm}|p{10cm}|}
+\hline
+\textbf{Nhóm dữ liệu} & \textbf{Nội dung} \\ \hline
+Tổ chức và nhân sự & Cơ cấu phòng ban, thông tin thành viên, phân công vào dự án \\ \hline
+Đối tác & Thông tin chủ đầu tư và nhà thầu \\ \hline
+Dự án và hợp đồng & Hồ sơ dự án, hợp đồng, các phần việc thi công \\ \hline
+Tài chính & Kế hoạch vốn năm, các đợt giải ngân \\ \hline
+Hiện trường & Diễn biến thi công, kết quả nghiệm thu \\ \hline
+\end{tabular}
+
+\vspace{8pt}
+\textbf{Nguồn tạo và cập nhật dữ liệu}
+\begin{ci}
+\item\textbf{Nguồn dữ liệu điều hành:} Phát sinh từ quyết định phê duyệt,
+tạm dừng hoặc đóng dự án...
+\item\textbf {Nguồn dữ liệu kế hoạch: }Phát sinh từ hồ sơ
+của chủ đầu tư, nhà thầu, dự án, hợp đồng ...
+\item\textbf{Nguồn dữ liệu triển khai:} Phát sinh từ thông
+tin hạng mục thi công, kết quả nghiệm thu...
+ \item\textbf{Nguồn dữ liệu hiện trường:} Phát sinh từ ghi chép
+nhật ký thi công và thông tin tiến độ...
+\end{ci}
+\end{frame}
+
+\begin{frame}{I.4. Dữ liệu nghiệp vụ}
+\textbf{Quy tắc dữ liệu chính}
+\small
+\begin{ci}
+  \item Mỗi kế hoạch vốn thuộc một dự án và một năm tài chính; mỗi đợt giải ngân gắn với một hợp đồng và một kế hoạch vốn...
+  \item Giải ngân không vượt \textbf{giá trị còn lại của hợp đồng} và \textbf{hạn mức vốn khả dụng} của năm; chỉ thực hiện khi hạng mục đã nghiệm thu \textbf{Đạt}.
+  \item Tổng giá trị hợp đồng $\le$ tổng mức đầu tư dự án; khối lượng nghiệm thu $\le$ khối lượng dự toán của hạng mục.
+  \item Mỗi thành viên thuộc một phòng ban; mỗi dự án có một chủ đầu tư và một phòng ban chuyên trách; mỗi hợp đồng ký giữa một dự án và một nhà thầu.
+  \item Mã dự án, hợp đồng, hạng mục là duy nhất toàn hệ thống; một thành viên tham gia nhiều dự án, một dự án có nhiều thành viên.
+  \item Không xóa dữ liệu còn nghiệp vụ phụ thuộc: phòng ban còn thành viên/dự án; dự án đã có hợp đồng, kế hoạch vốn, nhân sự; hợp đồng đã có hạng mục hoặc giải ngân.
+\end{ci}
+\end{frame}
+
+% =================================================================
+\section{Chương II. Phân tích hệ thống}
+% =================================================================
+
+\subsection{Giả định và ràng buộc}
+\begin{frame}{II.1. Giả định và ràng buộc của hệ thống}
+\textbf{Giả định}
+\small
+\begin{ci}
+  \item \textbf{GĐ-1:} dữ liệu đầu vào được hệ thống kiểm tra các điều kiện ràng buộc tự động trước khi lưu. Dữ liệu không hợp lệ bị từ chối và hệ thống thông báo nguyên nhân cụ thể.
+  \vspace{4pt}
+  \item \textbf{GĐ-2:} dữ liệu của các thực thể nghiệp vụ liên kết chặt chẽ với nhau thông qua mã định danh tham chiếu, bảo đảm toàn vẹn dữ liệu giữa các phân hệ.
+  \vspace{4pt}
+  \item \textbf{GĐ-3:} mọi trường dữ liệu cốt lõi (ngày tháng, số tiền, trạng thái) được chuẩn hóa về kiểu dữ liệu phù hợp để các phép tính toán và truy vấn luôn chính xác.
+\end{ci}
+\end{frame}
+
+\begin{frame}{II.1. Các ràng buộc hệ thống}
+\textbf{Ràng buộc hệ thống}
+\small
+\begin{ci}
+  \item \textbf{RB-1 Giới hạn phạm vi:} chỉ triển khai các chức năng thuộc phạm vi đã xác định.
+  \item \textbf{RB-2 Vòng đời dữ liệu:} trạng thái chỉ đổi tuần tự theo đúng quy trình; sai luồng thì báo lỗi.
+  \item \textbf{RB-3 Điều kiện giải ngân:} ghi nhận khi hồ sơ nghiệm thu đạt và nằm trong hạn mức vốn khả dụng.
+  \item \textbf{RB-4 Kiểm tra đầu vào:} không để trống trường bắt buộc, đúng định dạng, số tiền $>0$, ngày kết thúc $\ge$ ngày bắt đầu.
+  \item \textbf{RB-5 Mã duy nhất:} kiểm tra trùng trước khi lưu, khi so sánh không phân biệt hoa thường.
+  \item \textbf{RB-6 Ràng buộc thời gian:} ngày nghiệm thu, nhật ký, giải ngân phải nằm trong thời hạn hiệu lực của hợp đồng và dự án.
+  \item \textbf{RB-7 Toàn vẹn tham chiếu:} đối tượng được tham chiếu phải tồn tại; chặn xóa nếu còn đối tượng khác tham chiếu.
+  \item \textbf{RB-8 Xử lý lỗi:} thông báo nguyên nhân để sửa; dữ liệu không hợp lệ không được ghi nhận.
+\end{ci}
+\end{frame}
+
+\subsection{Phân cấp chức năng}
+\begin{frame}{II.2. Phân cấp chức năng: các chức năng mức cao}
+\small
+Dựa trên kết quả khảo sát, hệ thống phân rã ở mức cao thành \textbf{7 nhóm chức năng chính}:
+\begin{cn}
+  \item Điều hướng và phân quyền theo vai trò (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên)
+  \item Quản lý dự án
+  \item Quản lý vốn
+  \item Quản lý đấu thầu và hợp đồng
+  \item Quản lý thi công
+  \item Quản lý nhân sự
+  \item Báo cáo và thống kê
+\end{cn}
+$\to$ Các nhóm chức năng mức cao trên là nền tảng để phân rã thành các chức năng chi
+tiết trong sơ đồ dưới đây.
+\end{frame}
+
+\begin{frame}{II.2. Sơ đồ phân rã chức năng (FDD)}
+\centering
+\begin{tikzpicture}[
+  scale=0.95, transform shape,
+  every node/.style={align=center},
+  root/.style={draw=hustprimary, thick, rounded corners=3pt, fill=hustprimary, text=white,
+               minimum height=0.7cm, inner sep=4pt, font=\footnotesize\bfseries},
+  fn/.style={draw=hustprimary, thick, rounded corners=2pt, fill=hustprimary!15,
+             text width=1.8cm, minimum height=0.9cm, inner sep=2pt, font=\scriptsize\bfseries},
+  sub/.style={draw=hustprimary!70, rounded corners=2pt, fill=white,
+              text width=1.8cm, minimum height=1.0cm, inner sep=2pt, font=\scriptsize}]
+
+  \node[root] (r) at (0,2.8) {HỆ THỐNG QUẢN LÝ DỰ ÁN ĐẦU TƯ CÔNG};
+
+  \fddcol{1}{F1. Điều hướng \& vai trò}
+    {Chọn vai trò làm việc}
+    {Hiển thị menu theo thẩm quyền}
+    {Đổi vai trò làm việc}
+
+  \fddcol{2}{F2. Quản lý dự án}
+    {Lập, cập nhật, xóa hồ sơ dự án}
+    {Phê duyệt, chuyển trạng thái}
+    {Tra cứu, tìm kiếm hồ sơ}
+
+  \fddcol{3}{F3. Quản lý vốn}
+    {Lập, điều chỉnh, xóa kế hoạch vốn}
+    {Ghi nhận giải ngân, kiểm tra điều kiện}
+    {Cập nhật trạng thái giải ngân}
+
+  \fddcol{4}{F4. Đấu thầu \& hợp đồng}
+    {Quản lý Chủ đầu tư, Nhà thầu}
+    {Ký kết, sửa, xóa hợp đồng}
+    {Tra cứu, cảnh báo hết hạn}
+
+  \fddcol{5}{F5. Quản lý thi công}
+    {Bóc tách hợp đồng thành hạng mục}
+    {Ghi nhật ký, cập nhật trạng thái}
+    {Lập biên bản nghiệm thu}
+
+  \fddcol{6}{F6. Quản lý nhân sự}
+    {Quản lý danh mục phòng ban}
+    {Quản lý hồ sơ thành viên}
+    {Phân bổ nhân sự vào dự án}
+
+  \fddcol{7}{F7. Báo cáo \& thống kê}
+    {Thống kê vốn, tiến độ giải ngân}
+    {hạng mục không đạt}
+    {Cảnh báo hợp đồng quá hạn}
+\end{tikzpicture}
+
+\vspace{4pt}
+\footnotesize Từ sơ đồ này xác định \textbf{17 yêu cầu chức năng (FR-01 đến FR-17)}, làm cơ sở cho các Use Case.
+\end{frame}
+
+\begin{frame}{II.2. Yêu cầu chức năng}
+\footnotesize
+\textbf{Nhóm chức năng nền tảng}
+\begin{ci}
+  \item \nhom{FR-01:} chọn vai trò làm việc (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên) khi khởi chạy; chỉ hiển thị chức năng thuộc thẩm quyền của vai trò đó.
+\end{ci}
+\textbf{Phân hệ Quản lý dự án}
+\begin{ci}
+  \item \nhom{FR-02:} lập, cập nhật, xóa hồ sơ dự án (tên, chủ đầu tư, phòng ban quản lý, thời gian, địa điểm...).
+  \item \nhom{FR-03:} phê duyệt và chuyển trạng thái vòng đời dự án tuần tự, dưới thẩm quyền Lãnh đạo.
+  \item \nhom{FR-04:} tra cứu, tìm kiếm dự án theo mã, tên, chủ đầu tư, năm hoặc trạng thái.
+\end{ci}
+\textbf{Phân hệ Quản lý vốn}
+\begin{ci}
+  \item \nhom{FR-05:} lập, điều chỉnh, xóa kế hoạch vốn theo từng năm ngân sách cho dự án.
+  \item \nhom{FR-06:} ghi nhận đợt giải ngân theo hợp đồng và kế hoạch vốn năm; tự động kiểm tra nghiệm thu ...
+  \item \nhom{FR-07:} cập nhật trạng thái giải ngân (đang xử lý, thành công, giao dịch lỗi).
+\end{ci}
+\textbf{Phân hệ Quản lý đấu thầu và hợp đồng}
+\begin{ci}
+  \item \nhom{FR-08:} quản lý danh mục Chủ đầu tư và Nhà thầu (mã số thuế, liên hệ, người đại diện, lĩnh vực).
+\end{ci}
+\end{frame}
+
+\begin{frame}{II.2. Yêu cầu chức năng}
+\footnotesize
+\begin{ci}
+  \item \nhom{FR-09:} ký kết, cập nhật, xóa hợp đồng thi công gắn với dự án đã phê duyệt và nhà thầu.
+  \item \nhom{FR-10:} tra cứu hợp đồng; cảnh báo hợp đồng sắp hết hạn hoặc quá hạn.
+\end{ci}
+\textbf{Phân hệ Quản lý thi công}
+\begin{ci}
+  \item \nhom{FR-11:} bóc tách hợp đồng thành hạng mục (khối lượng, đơn giá, thành tiền dự toán); tổng thành tiền không vượt giá trị hợp đồng.
+  \item \nhom{FR-12:} ghi nhận, tra cứu nhật ký thi công hằng ngày theo hạng mục; cập nhật trạng thái hạng mục.
+  \item \nhom{FR-13:} lập biên bản nghiệm thu (khối lượng nghiệm thu, hao hụt, kết quả đạt hoặc không đạt).
+\end{ci}
+\textbf{Phân hệ Quản lý nhân sự}
+\begin{ci}
+  \item \nhom{FR-14:} quản lý danh sách phòng ban và hồ sơ thành viên trực thuộc.
+  \item \nhom{FR-15:} phân bổ thành viên vào dự án theo vai trò chuyên môn và thời gian bắt đầu tham gia.
+\end{ci}
+\textbf{Phân hệ Báo cáo và thống kê}
+\begin{ci}
+  \item \nhom{FR-16:} thống kê vốn theo Chủ đầu tư, giải ngân theo quý, tiến độ giải ngân từng dự án.
+  \item \nhom{FR-17:} thống kê hạng mục không đạt, tỷ lệ hoàn thành của nhà thầu; cảnh báo hợp đồng quá hạn.
+\end{ci}
+\end{frame}
+
+\subsection{Xác định Use Case của hệ thống}
+\begin{frame}{II.3. Xác định Use Case của hệ thống}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|p{1.2cm}|p{7cm}|p{3cm}|p{2.0cm}|}
+\hline
+\textbf{Mã UC} & \textbf{Tên Use Case} & \textbf{Primary Actor} & \textbf{Secondary} \\ \hline
+UC-01 & Chọn vai trò làm việc & Người dùng (4 vai trò) & -- \\ \hline
+UC-02 & Quản lý Chủ đầu tư và Nhà thầu & Trưởng phòng & -- \\ \hline
+UC-03 & Lập, cập nhật, tra cứu, xóa hồ sơ Dự án & Trưởng phòng & Cán bộ dự án \\ \hline
+UC-04 & Phê duyệt và chuyển trạng thái Dự án & Lãnh đạo & -- \\ \hline
+UC-05 & Quản lý Phòng ban, Thành viên, Phân bổ nhân sự & Lãnh đạo & -- \\ \hline
+UC-06 & Ký kết và theo dõi Hợp đồng & Trưởng phòng & Cán bộ dự án \\ \hline
+UC-07 & Bóc tách Hợp đồng thành Hạng mục & Cán bộ dự án & -- \\ \hline
+UC-08 & Ghi, tra cứu Nhật ký thi công, cập nhật trạng thái Hạng mục & Thành viên & -- \\ \hline
+UC-09 & Nghiệm thu Hạng mục thi công & Cán bộ dự án & -- \\ \hline
+UC-10 & Lập, điều chỉnh, xóa Kế hoạch vốn năm & Trưởng phòng & -- \\ \hline
+UC-11 & Ghi nhận và cập nhật trạng thái Giải ngân & Cán bộ dự án & -- \\ \hline
+UC-12 & Thống kê, cảnh báo, lập Báo cáo tổng hợp & Lãnh đạo & Trưởng phòng \\ \hline
+\end{tabular}
+\end{frame}
+
+\subsection{Sơ đồ Use Case}
+\begin{frame}{II.3. Sơ đồ Use Case: Điều hướng chung}
+\centering
+\includegraphics[width=0.85\linewidth,height=0.62\textheight,keepaspectratio]{../prism-uploads/image.png}
+
+\vspace{3pt}
+\small Phân hệ Điều hướng chung (UC-01)
+\end{frame}
+
+\begin{frame}{II.3. Sơ đồ Use Case: Dự án, Nhân sự, Hợp đồng}
+\centering
+\includegraphics[width=2\linewidth,height=0.8\textheight,keepaspectratio]{../prism-uploads/image_2.png}
+
+\vspace{3pt}
+\small Phân hệ Quản lý Dự án, Nhân sự và Hợp đồng (UC-02 đến UC-06)
+\end{frame}
+
+\begin{frame}{II.3. Sơ đồ Use Case: Thi công, Tài chính, Báo cáo}
+\centering
+\includegraphics[width=1\linewidth,height=0.8\textheight,keepaspectratio]{../prism-uploads/image_3.png}
+
+\vspace{3pt}
+\small Phân hệ Quản lý Thi công, Tài chính và Báo cáo (UC-07 đến UC-12)
+\end{frame}
+
+\subsection{Đặc tả Use Case}
+\begin{frame}{II.4. Đặc tả UC-01: Chọn vai trò làm việc}
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{2.9cm}|p{10.6cm}|}
+\hline
+\textbf{\textcolor{hustprimary}{Trường thông tin}} & \textbf{\textcolor{hustprimary}{Đặc tả chi tiết}} \\ \hline
+\textbf{Primary Actor} & Người dùng (Lãnh đạo, Trưởng phòng, Cán bộ dự án, Thành viên) \\ \hline
+\textbf{Secondary Actor} & -- \\ \hline
+\textbf{Liên kết yêu cầu} & FR-01, RB-1 \\ \hline
+\textbf{Mô tả} & Cho phép người dùng chọn vai trò làm việc khi khởi chạy chương trình hoặc đổi vai trò ngay trên giao diện chính để hệ thống hiển thị đúng chức năng theo thẩm quyền. \\ \hline
+\textbf{Tiền điều kiện} & Chương trình đang chạy tại màn hình chọn vai trò hoặc người dùng chọn chức năng Đổi vai trò. \\ \hline
+\textbf{Hậu điều kiện} & Vai trò làm việc hiện tại được xác định; menu chính chỉ liệt kê các chức năng thuộc thẩm quyền của vai trò đó. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Hệ thống hiển thị danh sách 4 vai trò và tùy chọn Thoát.\newline
+2. Người dùng nhập lựa chọn vai trò tương ứng.\newline
+3. Hệ thống ghi nhận vai trò hiện tại và hiển thị menu chức năng theo đúng thẩm quyền. \\ \hline
+\textbf{Luồng thay thế / Ngoại lệ} & 2a. Nhập lựa chọn ngoài phạm vi cho phép: hệ thống báo lỗi định dạng và yêu cầu nhập lại.\newline
+2b. Người dùng chọn Thoát: hệ thống kết thúc phiên làm việc an toàn. \\ \hline
+\end{tabular}
+\end{frame}
+
+\begin{frame}{II.4. Đặc tả UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{2.9cm}|p{10.6cm}|}
+\hline
+\textbf{\textcolor{hustprimary}{Trường thông tin}} & \textbf{\textcolor{hustprimary}{Đặc tả chi tiết}} \\ \hline
+\textbf{Primary Actor} & Trưởng phòng \\ \hline
+\textbf{Secondary Actor} & -- \\ \hline
+\textbf{Liên kết yêu cầu} & FR-08, RB-4, RB-5, RB-7 \\ \hline
+\textbf{Mô tả} & Thêm mới, xem danh sách và xóa hồ sơ  trong danh mục đối tác. \\ \hline
+\textbf{Tiền điều kiện} & Người dùng chọn vai trò Trưởng phòng. \\ \hline
+\textbf{Hậu điều kiện} & Hồ sơ ChuDauTu hoặc NhaThau được tạo hoặc xóa theo thao tác đã chọn; danh sách đối tác được hiển thị khi tra cứu. \\ \hline
+\textbf{Luồng sự kiện chính} & 1. Trưởng phòng chọn thao tác thêm mới, xem danh sách hoặc xóa hồ sơ đối tác.\newline
+2a. Thêm mới: nhập mã, mã số thuế, tên, địa chỉ, điện thoại, email, người đại diện (thêm lĩnh vực với Nhà thầu).\newline
+2b. Xem danh sách: hệ thống hiển thị các hồ sơ đối tác. Xóa: chọn hồ sơ cần xóa.\newline
+3. Thêm mới: kiểm tra định dạng, tính duy nhất của mã và mã số thuế. Xóa: kiểm tra điều kiện xóa.\newline
+4. Hệ thống thực hiện thao tác đã chọn và hiển thị kết quả. \\ \hline
+\textbf{Luồng thay thế / Ngoại lệ} & 3a. Mã đối tác hoặc mã số thuế bị trùng (không phân biệt hoa thường): thông báo trùng, không ghi nhận thay đổi.\newline
+3b. Đối tác đang được Dự án hoặc Hợp đồng tham chiếu: không thể xóa theo RB-7. \\ \hline
+\end{tabular}
+\end{frame}
+
+
+
+\subsection{Phân tích luồng nghiệp vụ chính bằng Activity Diagram}
+\begin{frame}{II.5. Activity Diagram UC-01: Chọn vai trò làm việc}
+\centering
+\includegraphics[height=0.8\textheight,keepaspectratio]{../prism-uploads/image_4.png}
+\end{frame}
+
+\begin{frame}{II.5. Activity Diagram UC-02: Quản lý Chủ đầu tư và Nhà thầu}
+\centering
+\includegraphics[width=1\linewidth,height=0.72\textheight,keepaspectratio]{../prism-uploads/image_5.png}
+\end{frame}
+
+% =================================================================
+\section{Chương III. Thiết kế hệ thống}
+% =================================================================
+\subsection{Tổng quan thiết kế hệ thống}
+\begin{frame}{III.1. Tổng quan thiết kế hệ thống}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Kiến trúc MVC + Repository + Service}
+\begin{ci}
+  \item \textbf{Model:} 13 lớp thực thể (\texttt{DoiTac} trừu tượng + 12 thực thể), 7 \texttt{Enum} và 6 ngoại lệ tùy chỉnh (\texttt{DomainValidationException} cùng 5 lớp con).
+  \item \textbf{Repository:} \texttt{IRepository<T>}, \texttt{JsonRepository<T>} tách biệt cơ chế lưu trữ tệp khỏi nghiệp vụ.
+  \item \textbf{Service:} \texttt{IBaoCaoService}, \texttt{BaoCaoService} tổng hợp thống kê đa phân hệ (\texttt{FR-16}, \texttt{FR-17}).
+  \item \textbf{View \& Controller:} 7 cặp \texttt{View} (kế thừa \texttt{BaseConsoleView}) và \texttt{Controller} tách giao diện khỏi điều phối theo vai trò (\texttt{FR-01}).
+\end{ci}
+\end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Thiết kế chi tiết các lớp}
+\begin{frame}{III.2. Sơ đồ lớp: Giao diện nền tảng}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_interfaces.pdf}
+
+\vspace{3pt}
+\small Thực thi giao diện \texttt{IEntity} và \texttt{IKiemTraHopLe}
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Đối tác và Quản lý Dự án}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_model_doitac_duan.pdf}
+
+\vspace{3pt}
+\small Tầng Model: \texttt{DoiTac}, \texttt{ChuDauTu}, \texttt{NhaThau} và \texttt{DuAn}
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Quản lý Nhân sự và Tổ chức}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_model_nhansu.pdf}
+
+\vspace{3pt}
+\small Tầng Model: \texttt{PhongBan}, \texttt{ThanhVien} và \texttt{PhanBo}
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Hợp đồng và Thi công Hiện trường}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_model_hopdong_thicong.pdf}
+
+\vspace{3pt}
+\small Tầng Model: \texttt{HopDong}, \texttt{HangMuc}, \texttt{NhatKy} và \texttt{NghiemThu}
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Quản lý Vốn và Giải ngân}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_model_von_giaingan.pdf}
+
+\vspace{3pt}
+\small Tầng Model: \texttt{KeHoachVon} và \texttt{GiaiNgan}
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Data Access và Services}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_data_services.pdf}
+
+\vspace{3pt}
+\small \texttt{IRepository<T>}, \texttt{JsonRepository<T>}, \texttt{IBaoCaoService} và \texttt{BaoCaoService}
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Ngoại lệ nghiệp vụ}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_exceptions.pdf}
+
+\vspace{3pt}
+\small Hệ thống 6 lớp ngoại lệ tùy chỉnh (Custom Exceptions)
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Tầng View}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_view.pdf}
+
+\vspace{3pt}
+\small \texttt{IView}, \texttt{BaseConsoleView} và 7 lớp View phân hệ
+\end{frame}
+
+\begin{frame}{III.2. Sơ đồ lớp: Tầng Controller}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/class_controller.pdf}
+
+\vspace{3pt}
+\small \texttt{MainController} và 6 lớp Controller điều phối phân hệ
+\end{frame}
+
+\subsection{Sơ đồ tuần tự}
+\begin{frame}{III.3. Sơ đồ tuần tự UC-06: Ký kết Hợp đồng}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/seq_uc06_ky_hop_dong.pdf}
+
+\vspace{3pt}
+\small Luồng xử lý chính phân hệ Dự án -- Hợp đồng (\texttt{UC-06})
+\end{frame}
+
+\begin{frame}{III.3. Sơ đồ tuần tự UC-11: Ghi nhận Giải ngân}
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/seq_uc11_giai_ngan.pdf}
+
+\vspace{3pt}
+\small Luồng kiểm soát điều kiện giải ngân phân hệ Tài chính (\texttt{UC-11})
+\end{frame}
+
+\subsection{Thiết kế cơ sở dữ liệu}
+\begin{frame}{III.4. Thiết kế cơ sở dữ liệu}
+\footnotesize
+\textbf{Lưu trữ 12 tệp JSON trong thư mục \texttt{Data/}}:\\[6pt]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{3.5cm}|p{9.2cm}|}
+\hline
+\textbf{\textcolor{hustprimary}{Nhóm dữ liệu}} & \textbf{\textcolor{hustprimary}{Tệp JSON}} \\ \hline
+Đối tác & \texttt{ChuDauTu}, \texttt{NhaThau} \\ \hline
+Nhân sự & \texttt{PhongBan}, \texttt{ThanhVien}, \texttt{PhanBo} \\ \hline
+Dự án -- HĐ & \texttt{DuAn}, \texttt{HopDong} \\ \hline
+Thi công & \texttt{HangMuc}, \texttt{NhatKy}, \texttt{NghiemThu} \\ \hline
+Tài chính & \texttt{KeHoachVon}, \texttt{GiaiNgan} \\ \hline
+\end{tabular}
+
+\end{frame}
+
+\subsection{Thiết kế giao diện}
+\begin{frame}{III.5. Thiết kế giao diện}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\textbf{Quy chuẩn giao diện Console UI}
+\begin{ci}
+  \item \textbf{Bố cục 3 cấp:}
+  \begin{cn}
+    \item Chọn vai trò làm việc (4 vai trò).
+    \item Menu chính theo thẩm quyền + Đổi vai trò.
+    \item Menu chi tiết từng phân hệ nghiệp vụ.
+  \end{cn}
+  \item \textbf{Nhập liệu \& phản hồi:} gợi ý định dạng (\texttt{dd/MM/yyyy}), báo lỗi tức thời khi sai; bỏ trống để giữ giá trị cũ khi cập nhật.
+  \item \textbf{Hiển thị \& màu sắc:} bảng kẻ khung bo tròn căn đều cột; \textbf{xanh lá} (thành công), \textbf{vàng} (cảnh báo), \textbf{đỏ} (lỗi).
+\end{ci}
+\end{column}
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{../../diagrams/test_console.png}
+
+\vspace{3pt}
+\scriptsize Minh họa giao diện chọn vai trò và menu phân quyền
+\end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Mẫu thiết kế (Design Patterns) áp dụng}
+\begin{frame}{III.6. Mẫu thiết kế (Design Patterns) áp dụng}
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{2.1cm}|p{2.7cm}|p{3.9cm}|p{4.1cm}|}
+\hline
+\textbf{\textcolor{hustprimary}{Mẫu thiết kế}} & \textbf{\textcolor{hustprimary}{Thành phần cài đặt}} & \textbf{\textcolor{hustprimary}{Vấn đề}} & \textbf{\textcolor{hustprimary}{Giải quyết}} \\ \hline
+\textbf{Repository Pattern} & \texttt{IRepository<T>}, \texttt{JsonRepository<T>} & 12 thực thể lưu trên 12 tệp JSON; mỗi Controller tự đọc/ghi sẽ lặp code. & Gom CRUD, \texttt{Validate()} và chặn trùng \texttt{Id} vào \texttt{JsonRepository<T>} sau \texttt{IRepository<T>}. \\ \hline
+\textbf{Template Method} & \texttt{BaseConsoleView} và 7 View con & 7 View tự viết nhập chuỗi/ngày, kiểm tra biên, vẽ bảng và tô màu lỗi sẽ rời rạc, thiếu đồng bộ. & \texttt{BaseConsoleView} làm sẵn khung nhập/xuất và bảng; View con chỉ ghi đè \texttt{ShowMenu()}. \\ \hline
+\textbf{Facade Pattern} & \texttt{MainController}, \texttt{BaoCaoService} & Giao diện khó tự gọi 6 Controller theo 4 vai trò; mỗi báo cáo phải ghép dữ liệu từ 7 Repository. & \texttt{MainController} làm cửa ngõ điều phối và bắt lỗi chung; \texttt{BaoCaoService} gom 7 Repository thành 6 hàm báo cáo. \\ \hline
+\end{tabular}
+\end{frame}
+
+% =================================================================
+\section{Chương IV. Cài đặt chương trình}
+% =================================================================
+\subsection{Môi trường và công nghệ sử dụng}
+\begin{frame}{IV.1. Môi trường và công nghệ sử dụng}
+\small
+\begin{ci}
+  \item \textbf{Ngôn ngữ và nền tảng:} C\# trên \textbf{.NET 10.0} (Console Application).
+  \vspace{4pt}
+  \item \textbf{Lưu trữ dữ liệu:} 12 tệp JSON cục bộ tại thư mục \texttt{Data/}, quản lý thống nhất qua \texttt{JsonRepository<T>}.
+  \vspace{4pt}
+  \item \textbf{Thư viện hiển thị:} \texttt{Spectre.Console} (phiên bản \texttt{0.57.2}) dựng bảng kẻ khung bo tròn và tô màu trạng thái.
+  \vspace{4pt}
+  \item \textbf{Công cụ phát triển:} Visual Studio Code, .NET SDK, Git/GitHub.
+\end{ci}
+\end{frame}
+
+\subsection{Cấu trúc tổ chức mã nguồn}
+\begin{frame}[fragile]{IV.2. Cấu trúc tổ chức mã nguồn}
+\begin{codebox}[Cấu trúc thư mục dự án]
+\scriptsize
+\begin{verbatim}
+HeThongQuanLyDuAn/
+|-- Controllers/     # Dieu phoi giua View va Service/Repository
+|-- Data/            # 12 tep du lieu JSON luu tru cuc bo
+|-- docs/            # Tai lieu kien truc he thong
+|-- Enums/           # 7 kieu liet ke (TrangThaiDuAn, VaiTroHeThong...)
+|-- Exceptions/      # 6 lop ngoai le nghiep vu tuy chinh
+|-- Interfaces/      # Giao dien chuan hoa giua cac tang
+|-- Models/          # 13 lop mo hinh (DoiTac truu tuong + 12 thuc the)
+|-- Repositories/    # Truy xuat du lieu JSON tu Data/
+|-- Services/        # Xu ly thong ke va bao cao
+|-- Tests/           # Du an tu kiem thu don vi thuan C# (TestRunner, log)
+|-- Views/           # Giao dien Console (Spectre.Console)
+|-- appsettings.json # Cau hinh thu muc du lieu va dinh dang ngay
+|-- README.md        # Huong dan cai dat, chay va kiem thu
+|-- Program.cs       # Diem khoi chay chuong trinh
+|-- ..csproj         # Cau hinh du an .NET 10.0
++-- ..slnx           # Tep solution
+\end{verbatim}
+\end{codebox}
+\vspace{2pt}
+\footnotesize\textbf{Luồng phụ thuộc chính:} \texttt{Program.cs} $\to$ \texttt{Controllers} $\to$ \texttt{Views} / \texttt{Services} $\to$ \texttt{Repositories}.
+\end{frame}
+
+\subsection{Cài đặt các lớp chính}
+\begin{frame}{IV.3. Tổng quan cài đặt các lớp theo thư mục}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Nền tảng \& Mô hình dữ liệu}
+\begin{ci}
+  \item \nhom{Interfaces/:} \texttt{IEntity}, \texttt{IKiemTraHopLe}, \texttt{IRepository<T>}, \texttt{IBaoCaoService}, \texttt{IView}.
+  \item \nhom{Enums/:} 7 kiểu liệt kê (\texttt{TrangThaiDuAn}, \texttt{TrangThaiHangMuc}, \texttt{KetQuaNghiemThu}, \texttt{VaiTroHeThong}...).
+  \item \nhom{Exceptions/:} \texttt{DomainValidationException} và 5 lớp ngoại lệ nghiệp vụ chuyên biệt.
+  \item \nhom{Models/:} \texttt{DoiTac} trừu tượng cùng 12 thực thể (\texttt{DuAn}, \texttt{HopDong}, \texttt{HangMuc}, \texttt{GiaiNgan}...).
+\end{ci}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Lưu trữ, Nghiệp vụ \& Giao diện}
+\begin{ci}
+  \item \nhom{Repositories/:} \texttt{JsonRepository<T>} chuẩn hóa CRUD, tự \texttt{Validate()}, chặn trùng mã và khóa \texttt{lock}.
+  \item \nhom{Services/:} \texttt{BaoCaoService} tổng hợp 6 báo cáo thống kê đa phân hệ.
+  \item \nhom{Controllers/:} \texttt{MainController} điều phối theo vai trò và 6 Controller phân hệ.
+  \item \nhom{Views/:} \texttt{BaseConsoleView} dùng \texttt{Spectre.Console} và 7 View phân hệ.
+\end{ci}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{IV.3. Cài đặt: \texttt{Interfaces/} và \texttt{Enums/}}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{codebox}[Interfaces/IEntity.cs \& IKiemTraHopLe.cs]
+\tiny
+\begin{verbatim}
+public interface IEntity
+{
+    string Id { get; set; }
+}
+
+public interface IKiemTraHopLe
+{
+    void Validate();
+}
+
+public interface IRepository<T>
+    where T : class, IEntity
+{
+    List<T> GetAll();
+    T? GetById(string id);
+    void Add(T entity);
+    void Update(T entity);
+    bool Delete(string id);
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{codebox}[Enums/TrangThaiDuAn.cs \& VaiTroHeThong.cs]
+\tiny
+\begin{verbatim}
+public enum TrangThaiDuAn
+{
+    ChuanBi,
+    DeXuat,
+    LapKeHoach,
+    PheDuyet,
+    DangThucHien,
+    TamDung,
+    HoanThanh,
+    DongDuAn
+}
+
+public enum VaiTroHeThong
+{
+    LanhDao = 1,
+    TruongPhong = 2,
+    CanBoDuAn = 3,
+    ThanhVien = 4
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{IV.3. Cài đặt: \texttt{Exceptions/}}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\begin{codebox}[Exceptions/DomainValidationException.cs]
+\tiny
+\begin{verbatim}
+public class DomainValidationException : Exception
+{
+    public DomainValidationException(string message)
+        : base(message) { }
+
+    public DomainValidationException(
+        string message, Exception inner)
+        : base(message, inner) { }
+}
+
+public class VuotHanMucVonException
+    : DomainValidationException
+{
+    public VuotHanMucVonException(string message)
+        : base(message) { }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.44\textwidth}
+\footnotesize\textbf{Hệ thống 6 ngoại lệ nghiệp vụ}
+\begin{ci}
+  \item \texttt{DomainValidationException} (lớp cha).
+  \item \texttt{DuAnKhongHopLeException}.
+  \item \texttt{HopDongHetHanException}.
+  \item \texttt{ChuaNghiemThuDatException}.
+  \item \texttt{VuotHanMucVonException}.
+  \item \texttt{DuLieuTrungLapException}.
+\end{ci}
+\vspace{3pt}
+\scriptsize Tất cả được ném từ \texttt{Models}, \texttt{Repositories}, \texttt{Controllers} và bắt tập trung để hiển thị lỗi rõ ràng trên Console.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{IV.3. Cài đặt: \texttt{Models/}}
+\begin{columns}[T]
+\begin{column}{0.51\textwidth}
+\begin{codebox}[Models/DuAn.cs]
+\tiny
+\begin{verbatim}
+public class DuAn : IEntity, IKiemTraHopLe
+{
+    public string Id { get; set; }
+    public string TenDuAn { get; set; }
+    public DateTime NgayBatDau { get; set; }
+    public DateTime NgayKetThuc { get; set; }
+    public decimal TongVonDuToan { get; set; }
+    public string MaChuDauTu { get; set; }
+    public string MaPhong { get; set; }
+
+    public void Validate()
+    {
+        if (string.IsNullOrWhiteSpace(TenDuAn))
+            throw new DuAnKhongHopLeException("...");
+        if (NgayKetThuc < NgayBatDau)
+            throw new DuAnKhongHopLeException("...");
+        if (TongVonDuToan <= 0)
+            throw new DuAnKhongHopLeException("...");
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{codebox}[Models/HangMuc.cs]
+\tiny
+\begin{verbatim}
+public class HangMuc : IEntity, IKiemTraHopLe
+{
+    public string Id { get; set; }
+    public string MaHopDong { get; set; }
+    public string TenHangMuc { get; set; }
+    public decimal KhoiLuongDuToan { get; set; }
+    public decimal DonGiaDuToan { get; set; }
+    public TrangThaiHangMuc TrangThai { get; set; }
+
+    // Thuoc tinh phai sinh tinh dong
+    public decimal ThanhTien => TinhThanhTien();
+    public decimal TinhThanhTien()
+        => KhoiLuongDuToan * DonGiaDuToan;
+
+    public void Validate()
+    {
+        if (KhoiLuongDuToan <= 0)
+            throw new DomainValidationException("...");
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{IV.3. Cài đặt: \texttt{Repositories/} và \texttt{Services/}}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{codebox}[Repositories/JsonRepository.cs]
+\tiny
+\begin{verbatim}
+public class JsonRepository<T> : IRepository<T>
+    where T : class, IEntity
+{
+    public void Add(T entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        lock (_lock)
+        {
+            entity.Id = (entity.Id ?? "").Trim();
+            if (entity is IKiemTraHopLe kt)
+                kt.Validate();
+
+            var list = Load();
+            if (list.Any(e => SameId(e.Id, entity.Id)))
+                throw new DuLieuTrungLapException(
+                    "Ma", entity.Id);
+            list.Add(entity);
+            Save(list);
+        }
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{codebox}[Services/BaoCaoService.cs]
+\tiny
+\begin{verbatim}
+public class BaoCaoService : IBaoCaoService
+{
+    public BaoCaoBang ThongKeVonChuDauTu()
+    {
+        string[] headers = { "Ma CDT", "Ten CDT",
+            "So DA", "Tong von du toan" };
+        var duAns = _duAnRepo.GetAll();
+        var rows = _cdtRepo.GetAll().Select(cdt =>
+        {
+            var ds = duAns.Where(d =>
+                string.Equals(d.MaChuDauTu, cdt.Id,
+                StringComparison.OrdinalIgnoreCase));
+            decimal tong = ds.Sum(d => d.TongVonDuToan);
+            return new[] { cdt.Id, cdt.TenDoiTac,
+                ds.Count().ToString(),
+                FormatMoney(tong) };
+        }).ToList();
+        return new BaoCaoBang(headers, rows);
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{IV.3. Cài đặt: \texttt{Controllers/}}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{codebox}[Controllers/MainController.cs]
+\tiny
+\begin{verbatim}
+public class MainController
+{
+    public void Run()
+    {
+        while (true)
+        {
+            _vaiTroHienTai ??= _view.ChonVaiTro();
+            if (_vaiTroHienTai is null) return;
+
+            var vaiTro = _vaiTroHienTai.Value;
+            _view.ShowMenu(vaiTro);
+            int chon = _view.ChonChucNang(vaiTro);
+            if (chon == 0) return;
+
+            if (!XuLyTheoVaiTro(vaiTro, chon))
+                _vaiTroHienTai = null; // Doi vai tro
+        }
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{codebox}[Controllers/TaiChinhController.cs]
+\tiny
+\begin{verbatim}
+public void TaoGiaiNgan()
+{
+    var gn = _view.NhapGiaiNganMoi();
+    var hd = _hdRepo.GetById(gn.MaHopDong)
+        ?? throw new DomainValidationException("...");
+    var khv = _khvRepo.GetById(gn.MaKeHoachVon)
+        ?? throw new DomainValidationException("...");
+    if (gn.NgayGiaiNgan < hd.NgayKy
+        || gn.NgayGiaiNgan > hd.NgayHetHan)
+        throw new HopDongHetHanException("...");
+    bool dat = _ntRepo.GetAll().Any(nt =>
+        maHmHd.Contains(nt.MaHangMuc)
+        && nt.KetQua == KetQuaNghiemThu.Dat);
+    if (!dat) throw new ChuaNghiemThuDatException("...");
+    if (gn.SoTienGiaiNgan > conLaiHd
+        || gn.SoTienGiaiNgan > conLaiKhv)
+        throw new VuotHanMucVonException("...");
+    _gnRepo.Add(gn);
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{IV.3. Cài đặt: \texttt{Views/}}
+\begin{columns}[T]
+\begin{column}{0.51\textwidth}
+\begin{codebox}[Views/BaseConsoleView.cs]
+\tiny
+\begin{verbatim}
+public abstract class BaseConsoleView : IView
+{
+    public abstract void ShowMenu();
+    public virtual void ShowMessage(string msg)
+        => AnsiConsole.MarkupLine(
+            $"[green]{Markup.Escape(msg)}[/]");
+    public virtual void ShowError(string err)
+        => AnsiConsole.MarkupLine(
+            $"[red][[LOI]] {Markup.Escape(err)}[/]");
+
+    protected void ShowTable(
+        string[] headers, List<string[]> rows)
+    {
+        var table = new Table()
+            .Border(TableBorder.Rounded);
+        foreach (string h in headers)
+            table.AddColumn($"[bold cyan]{h}[/]");
+        foreach (var r in rows) table.AddRow(r);
+        AnsiConsole.Write(table);
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{codebox}[Views/MainView.cs]
+\tiny
+\begin{verbatim}
+public class MainView : BaseConsoleView
+{
+    public VaiTroHeThong? ChonVaiTro()
+    {
+        ShowTitle("Chon vai tro lam viec");
+        // 1. Lanh dao | 2. Truong phong
+        // 3. Can bo du an | 4. Thanh vien
+        int chon = ReadMenuChoice(0, 4);
+        return chon == 0
+            ? null : (VaiTroHeThong)chon;
+    }
+
+    public void ShowMenu(VaiTroHeThong vaiTro)
+    {
+        switch (vaiTro)
+        {
+            case VaiTroHeThong.LanhDao: break;
+            case VaiTroHeThong.TruongPhong: break;
+            case VaiTroHeThong.CanBoDuAn: break;
+            case VaiTroHeThong.ThanhVien: break;
+        }
+    }
+}
+\end{verbatim}
+\end{codebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\hustthankyou
+
+\end{document}

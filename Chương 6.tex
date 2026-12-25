@@ -1,0 +1,33 @@
+\section{Những kiến thức môn Lập trình hướng đối tượng đã được áp dụng trong hệ thống}
+
+Quá trình phân tích, thiết kế và cài đặt Hệ thống thông tin quản lý dự án đầu tư công đã vận dụng xuyên suốt các nguyên lý cốt lõi của lập trình hướng đối tượng trên ngôn ngữ C\#/.NET 10.0.
+
+\subsection{Bốn tính chất cốt lõi của Lập trình hướng đối tượng}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Tính đóng gói (Encapsulation): Toàn bộ 12 lớp thực thể nghiệp vụ trong \texttt{Models/} khai báo các trường dữ liệu ở phạm vi \texttt{private} và truy cập thông qua thuộc tính (property) có chuẩn hóa chuỗi (\texttt{Trim()}). Dữ liệu của đối tượng được bảo vệ thông qua phương thức \texttt{Validate()}, ngăn không cho bản ghi không hợp lệ được lưu vào hệ thống.
+  \item Tính kế thừa (Inheritance): Hệ thống tổ chức cây kế thừa để tái sử dụng mã nguồn và thống nhất hành vi ở ba nhóm lớp:
+  \begin{itemize}[leftmargin=1.8em]
+    \item Nhóm thực thể đối tác: \texttt{ChuDauTu} và \texttt{NhaThau} kế thừa lớp trừu tượng \texttt{DoiTac} (dùng chung mã số thuế, địa chỉ, điện thoại, email, người đại diện; \texttt{NhaThau} bổ sung \texttt{LinhVuc}).
+    \item Nhóm giao diện Console: \texttt{MainView} và 6 lớp View phân hệ kế thừa \texttt{BaseConsoleView} để dùng chung các hàm đọc dữ liệu có kiểm tra định dạng và hiển thị bảng \texttt{Spectre.Console}.
+    \item Nhóm ngoại lệ nghiệp vụ: 5 ngoại lệ chuyên biệt (\texttt{DuAnKhongHopLeException}, \texttt{HopDongHetHanException}, \texttt{ChuaNghiemThuDatException}, \texttt{VuotHanMucVonException}, \texttt{DuLieuTrungLapException}) kế thừa lớp gốc \texttt{DomainValidationException}.
+  \end{itemize}
+  \item Tính đa hình (Polymorphism): Thể hiện rõ qua cơ chế ghi đè (override) và xử lý qua kiểu trừu tượng: mỗi thực thể cài đặt logic kiểm tra riêng cho \texttt{Validate()} theo \texttt{IKiemTraHopLe}, mỗi View con ghi đè \texttt{ShowMenu()} theo chức năng phân hệ, và \texttt{MainController.ThucThiAnToan} bắt thống nhất mọi ngoại lệ nghiệp vụ qua kiểu cha \texttt{DomainValidationException}.
+  \item Tính trừu tượng hóa (Abstraction): Các tương tác giữa các tầng được chuẩn hóa thông qua 5 giao diện (\texttt{IEntity}, \texttt{IKiemTraHopLe}, \texttt{IRepository<T>}, \texttt{IBaoCaoService}, \texttt{IView}) và 2 lớp trừu tượng (\texttt{DoiTac}, \texttt{BaseConsoleView}). Nhờ đó, tầng Controller và Service chỉ làm việc với hợp đồng giao diện mà không phụ thuộc vào chi tiết cài đặt lưu trữ JSON hay hiển thị Console.
+\end{itemize}
+
+\subsection{Lập trình tổng quát, Kiểu liệt kê và Xử lý ngoại lệ}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Lập trình tổng quát (Generics): Cặp \texttt{IRepository<T>} và \texttt{JsonRepository<T>} kèm ràng buộc kiểu \texttt{where T : class, IEntity} cho phép tái sử dụng toàn bộ thao tác CRUD, kiểm tra hợp lệ và kiểm tra trùng mã cho cả 12 thực thể mà không trùng lặp mã nguồn.
+  \item Kiểu liệt kê (Enums): Hệ thống định nghĩa 7 kiểu \texttt{enum} (\texttt{VaiTroHeThong}, \texttt{TrangThaiDuAn}, \texttt{TrangThaiHangMuc}, \texttt{KetQuaNghiemThu}, \texttt{PhuongThucThanhToan}, \texttt{TrangThaiGiaiNgan}, \texttt{VaiTroPhanBo}) nhằm loại bỏ chuỗi ký tự tự do, đảm bảo an toàn kiểu tại thời điểm biên dịch.
+  \item Xử lý ngoại lệ có cấu trúc: Việc phân tách ngoại lệ theo đúng miền nghiệp vụ giúp tầng Controller và View phản hồi rõ nguyên nhân vi phạm (hết hạn hợp đồng, chưa nghiệm thu đạt, vượt hạn mức vốn, trùng mã) mà không làm gián đoạn vòng lặp vận hành chính.
+\end{itemize}
+
+\subsection{Kiến trúc MVC, Tiêm phụ thuộc và Mẫu thiết kế}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Kiến trúc MVC và Tiêm phụ thuộc (Dependency Injection): Toàn bộ Controller, Service và Repository được khởi tạo tập trung tại \texttt{Program.cs} (kết hợp đọc tham số thư mục dữ liệu từ \texttt{appsettings.json}) và truyền vào qua hàm dựng (Constructor Injection), giúp giảm phụ thuộc chặt và tạo điều kiện thuận lợi cho kiểm thử đơn vị độc lập.
+  \item Các mẫu thiết kế (Design Patterns): 3 mẫu thiết kế gồm Repository Pattern (\texttt{IRepository<T>}, \texttt{JsonRepository<T>}), Template Method Pattern (\texttt{BaseConsoleView} và các View con) và Facade Pattern (\texttt{MainController}, \texttt{BaoCaoService}) đã được lựa chọn ngay từ pha thiết kế (Mục 3.1) nhằm giải quyết các vấn đề lặp mã, thiếu đồng bộ giao diện và độ phức tạp điều phối/tổng hợp đa Repository; chương này tổng kết hiệu quả thực tế sau cài đặt.
+  \item Đánh giá hiệu quả và khả năng mở rộng: Nhờ kết hợp các mẫu thiết kế trên với giao diện trừu tượng, việc mở rộng hệ thống hạn chế tối đa sửa đổi mã nguồn cũ. Ví dụ, khi cần bổ sung một thực thể quản lý mới chỉ cần tạo lớp mới thực thi \texttt{IEntity} và \texttt{IKiemTraHopLe} rồi khởi tạo thêm \texttt{JsonRepository<T>} trong \texttt{Program.cs}; khi bổ sung mẫu thống kê thứ 7 chỉ cần thêm phương thức vào \texttt{IBaoCaoService} và \texttt{BaoCaoService}; hoặc khi chuyển đổi từ lưu trữ tệp JSON sang cơ sở dữ liệu quan hệ chỉ cần viết lớp mới cài đặt \texttt{IRepository<T>} mà không phải sửa đổi các lớp thuộc tầng \texttt{Models}, \texttt{Controllers} hay \texttt{Views}.
+\end{itemize}
